@@ -21,12 +21,18 @@
 | `assets/catalog.js` | 상품 데이터 1,398카드(품목 2,443) — 생성 파일 |
 | `assets/prices.js` | 판매 단가 입력 파일 |
 | `assets/detail-data/` | 상품 상세페이지 문구 JSON (3번 스키마) |
-| `assets/img/products/` | 실제 제품 사진 1,044컷(800px JPEG + 400px WebP) |
-| `assets/img/character/` | 브랜드 캐릭터 WebP |
+| `assets/img/character/` | 브랜드 캐릭터 — 그랑쉐프 `쉡`(스텐 들통 요정), 그랜드쿡 `쿡이`(무쇠 냄비 요정) |
 | `assets/app.js` | 라우터·목록·상세·장바구니·요청서·인쇄 |
 | `tools/build_catalog.py` | 회사소개 사이트 카탈로그에서 상품 데이터 생성 |
 | `tools/build_characters.py` | 캐릭터 PNG → 투명 WebP |
 | `tools/check_app.py` | 배포 전 렌더 점검 |
+
+## 상품 사진
+
+제품 사진 1,044컷(카드 760개)은 회사소개 사이트(`https://grandchef.co.kr/assets/img/products/…`)에서
+직접 불러옵니다. 저장소를 가볍게 두고 카탈로그 사진을 한 곳에서 관리하기 위해서입니다.
+사진을 이 저장소에 함께 두려면 `python3 tools/build_catalog.py --copy-images` 후
+`assets/data.js`의 `productImageBase`를 `''`로 바꿉니다.
 
 ## 상품 데이터
 
@@ -68,6 +74,8 @@ window.GC_PRICES = { "8805353176066": 12900 };
   `그랑쉐프 엄선`(그랜드쿡 사이트는 `그랜드쿡`)으로 바뀝니다(`assets/data.js`의 `supplierReplace`).
 - 확인되지 않은 재질·원산지·열원은 표시하지 않습니다.
 - 모바일 390px에서 가로 스크롤이 생기지 않아야 합니다.
+- 상세페이지는 720px 단일 컬럼입니다(4번 설계서): 사진 갤러리 → 브랜드·상품명·배지·가격 →
+  규격·수량 → 특장점 → 규격·재질 표 → 주의사항 → 배송·교환, 하단 고정 바 포함.
 
 ## 아직 정해지지 않은 것
 
