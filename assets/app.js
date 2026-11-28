@@ -44,8 +44,9 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function money(n) { return '₩' + Number(n || 0).toLocaleString('ko-KR'); }
-  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function comma(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function money(n) { return '₩' + comma(n); }
+  function num(n) { return comma(n); }
   function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
   function readJSON(k, f) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -53,8 +54,9 @@
 
   /* 거래처 실명은 화면에 내보내지 않는다 */
   function brandLabel(name) {
+    if (name === 'OWN') return BRAND.supplierLabel || '그랑쉐프 엄선';
     if (Object.prototype.hasOwnProperty.call(SHOP.supplierReplace || {}, name)) {
-      return BRAND.supplierLabel || SHOP.supplierReplace[name] || '그랑쉐프 엄선';
+      return BRAND.supplierLabel || '그랑쉐프 엄선';
     }
     return name;
   }
@@ -85,6 +87,20 @@
   }
 
   /* ── 가격 ─────────────────────────────────────────────── */
+  /* prices.js에 단가가 있으면 상품 옵션 가격을 덮어쓴다.
+     상품코드(바코드) 우선, 없으면 옵션 키. 값이 없으면 카탈로그 값(현재 전부 null)을 쓴다. */
+  function applyPrices() {
+    ITEMS.forEach(function (it) {
+      it.options.forEach(function (o) {
+        var p = PRICES[o.code] || PRICES[o.key];
+        if (typeof p === 'number') { o.price = p; }
+        else if (p && typeof p.price === 'number') {
+          o.price = p.price;
+          if (p.unit) o.unit = p.unit;
+        }
+      });
+    });
+  }
   function priceOfItem(it) {
     var vals = it.options.map(function (o) { return typeof o.price === 'number' ? o.price : null; })
       .filter(function (v) { return v !== null; });
@@ -96,6 +112,7 @@
     if (min === null) return '<span class="price-quote">판매가 별도 안내</span>';
     return '<b>' + money(min) + '</b>' + (it.options.length > 1 ? '<em>부터</em>' : '');
   }
+  function optLabel(o) { return !o || o.label === '규격 미표기' ? '단일 규격' : o.label; }
   function optionPriceText(o) {
     return typeof o.price === 'number' ? money(o.price) : '판매가 별도 안내';
   }
@@ -231,8 +248,8 @@
     var d = detailFor(it);
     var o = d.options[0];
     var spec = d.options.length > 1
-      ? esc(o.label) + ' 외 ' + (d.options.length - 1) + '규격'
-      : esc(o ? o.label : '');
+      ? esc(optLabel(o)) + ' 외 ' + (d.options.length - 1) + '규격'
+      : esc(o ? optLabel(o) : '');
     return '<article class="pcard">' +
       '<a class="pcard-media" href="#/p/' + it.id + '" tabindex="-1" aria-hidden="true">' +
         photoTag(itemPhoto(it), '', '', true, '(max-width: 620px) 45vw, 260px') +
@@ -468,7 +485,7 @@
       var st = typeof o.price === 'number' ? money(o.price) : '견적';
       return '<label class="opt-chip"><input type="radio" name="pdpopt" value="' + i + '"' +
         (i === pdpState.oi ? ' checked' : '') + '>' +
-        '<span class="opt-label">' + esc(o.label) + '</span><span class="opt-price">' + st + '</span></label>';
+        '<span class="opt-label">' + esc(optLabel(o)) + '</span><span class="opt-price">' + st + '</span></label>';
     }).join('');
 
     /* ⑤ 비교표 */
@@ -478,7 +495,7 @@
       compare = '<div class="compare-wrap"><table class="compare-table">' +
         '<caption class="sr">규격별 비교</caption>' +
         '<thead><tr><th scope="col">항목</th>' + cols.map(function (o) {
-          return '<th scope="col" class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(o.label) + '</th>';
+          return '<th scope="col" class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(optLabel(o)) + '</th>';
         }).join('') + '</tr></thead><tbody>' +
         '<tr><th scope="row">상품코드</th>' + cols.map(function (o) {
           return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(o.code || '—') + '</td>';
@@ -499,7 +516,7 @@
     var specRows = [
       ['브랜드', d.brand],
       ['분류', CAT_LABEL[it.cat] || ''],
-      ['규격', op.size_note || op.label],
+      ['규격', op.size_note || (op.label === '규격 미표기' ? '단일 규격' : op.label)],
       ['상품코드', op.code || '—'],
       ['판매 단위', '1' + (op.unit || '개')],
       ['취급', op.inquiry_only ? '재고 확인 후 발주' : '판매 상품']
@@ -535,7 +552,7 @@
     }
 
     var quoteMode = !priced || op.inquiry_only;
-    var sumText = esc(op.label) + ' · ' + pdpState.qty + '개';
+    var sumText = esc(optLabel(op)) + ' · ' + pdpState.qty + '개';
 
     return '<div class="wrap crumbs"><a href="#/">홈</a><span>/</span>' +
         '<a href="#/c/' + it.cat + '">' + esc(CAT_LABEL[it.cat] || '상품') + '</a><span>/</span><span>' + esc(d.name) + '</span></div>' +
@@ -719,7 +736,7 @@
         '<div class="ci-main">' +
           '<p class="ci-sub">' + esc(brandLabel(l.item.brand)) + ' · ' + esc(CAT_LABEL[l.item.cat] || '') + '</p>' +
           '<p class="ci-name"><a href="#/p/' + l.id + '">' + esc(l.item.name) + '</a></p>' +
-          '<p class="ci-opt">' + esc(l.option.label) + (l.option.code ? ' · ' + esc(l.option.code) : '') +
+          '<p class="ci-opt">' + esc(optLabel(l.option)) + (l.option.code ? ' · ' + esc(l.option.code) : '') +
             (l.option.inquiry_only ? ' · 재고 확인 후 발주' : '') + '</p>' +
           '<div class="ci-tools">' +
             '<div class="qty">' +
@@ -1135,7 +1152,7 @@
       at: new Date().toISOString(),
       priced: hasPrice,
       items: lines.map(function (l) {
-        return { id: l.id, name: l.item.name, option: l.option.label, qty: l.qty, price: l.price, img: itemPhoto(l.item) };
+        return { id: l.id, name: l.item.name, option: optLabel(l.option), qty: l.qty, price: l.price, img: itemPhoto(l.item) };
       }),
       subtotal: sub, fee: fee, total: sub + fee,
       pay: d.pay || 'card', payLabel: payLabel,
@@ -1411,6 +1428,7 @@
   }
 
   function render(isRerender) {
+    applyPrices();
     var r = parseHash();
     var parts = r.parts;
     var view = $('#view');

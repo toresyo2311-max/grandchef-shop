@@ -174,6 +174,14 @@ def main():
     assert '영수인터내셔널' not in html, '거래처 실명이 화면에 남았습니다'
     print('상세 데이터 병합·거래처 실명 치환 통과')
 
+    # 단가를 넣으면 결제 흐름으로 바뀌는지
+    ctx4 = load()
+    ctx4.eval("window.GC_PRICES['8805353176066'] = 12900;")
+    html = render(ctx4, '#/p/gc-0001')
+    assert '₩12,900' in html, '단가 입력 후 금액이 표시되지 않습니다'
+    assert '바로 주문' in html or '바로 구매' in html, '단가 입력 후 구매 버튼이 없습니다'
+    print('단가 입력 시 판매 모드 전환 통과')
+
     print('\n모든 점검 통과')
 
 

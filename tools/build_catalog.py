@@ -18,6 +18,9 @@ import os
 import shutil
 import sys
 
+# 공급 거래처 실명은 데이터에도 남기지 않는다. 앱이 사이트 이름으로 바꿔 표시한다.
+SUPPLIERS = {'직영거래처', '영수인터내셔널', '동복무역', '화성연료', '키친플라워', '대원경금속', '대원알미늄'}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOP = os.path.dirname(HERE)
 COMPANY = os.path.abspath(os.path.join(SHOP, '..', 'granshef-company'))
@@ -40,6 +43,14 @@ window.__OUT=JSON.stringify(GROUPS.map(function(g){return {b:g.b,base:g.base,c:g
 })();var R=window.__OUT;R;"""
     )
     return json.loads(quickjs.Context().eval(js))
+
+
+def clean_name(text):
+    """품명에 섞인 공급 거래처 이름은 떼어 낸다. (브랜드는 따로 표시)"""
+    out = text
+    for name in SUPPLIERS:
+        out = out.replace(name + ' ', '').replace(name, '')
+    return out.strip() or text
 
 
 def read_categories():
@@ -80,7 +91,7 @@ def main():
                 'key': f'gc-{idx:04d}-{n}',
                 'code': v['code'],
                 'label': v['label'],
-                'name': v['n'],
+                'name': clean_name(v['n']),
                 'size_note': v['specs'],
                 'price': None,
                 'inquiry_only': bool(v['inq']),
@@ -89,8 +100,8 @@ def main():
         items.append({
             'id': f'gc-{idx:04d}',
             'code': lead['code'] or '',
-            'name': g['base'],
-            'brand': g['b'],
+            'name': clean_name(g['base']),
+            'brand': 'OWN' if g['b'] in SUPPLIERS else g['b'],
             'cat': g['c'],
             'series': bool(g['ser']),
             'subtitle': '',
