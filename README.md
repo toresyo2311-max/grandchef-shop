@@ -20,12 +20,16 @@
 | `assets/data.js` | 회사 정보·배송 정책·분류별 관리 안내 문구 |
 | `assets/catalog.js` | 상품 데이터 1,398카드(품목 2,443) — 생성 파일 |
 | `assets/prices.js` | 판매 단가 입력 파일 |
-| `assets/detail-data/` | 상품 상세페이지 문구 JSON (3번 스키마) |
+| `assets/detail-data/` | 상품 상세페이지 문구 JSON (3번 스키마) + V2 이미지 슬롯 매핑 |
+| `assets/v2-icons.js` · `v2-dimension-svg.js` · `v2-components.css` | V2 열원·재질 배지, 동적 SVG 치수 도식과 그 스타일 |
+| `assets/v2-pdp.css` | V2 상품 상세 레이아웃(데스크톱 2단 히어로·스티키 4탭·슬롯 A/B/C) |
+| `assets/img/presets/` | V2 연출 컷(슬롯별 `scene.webp`)과 트랙 B 디테일 컷 |
 | `assets/img/character/` | 브랜드 캐릭터 — 그랑쉐프 `쉡`(스텐 들통 요정), 그랜드쿡 `쿡이`(무쇠 냄비 요정) |
 | `assets/app.js` | 라우터·목록·상세·장바구니·요청서·인쇄 |
 | `tools/build_catalog.py` | 회사소개 사이트 카탈로그에서 상품 데이터 생성 |
 | `tools/build_characters.py` | 캐릭터 PNG → 투명 WebP |
 | `tools/check_app.py` | 배포 전 렌더 점검 |
+| `tools/build_v2_asset_manifest.py` | 실제 이미지 파일만 담은 V2 로더 매니페스트 생성 |
 
 ## 상품 사진
 
@@ -96,3 +100,38 @@ window.GC_PRICES = {
 
 - 전화 051-892-8930 · 팩스 051-892-8937 (평일 08:30–17:30)
 - grandchef@naver.com · grandcook.com@gmail.com
+
+
+## V2 상품 상세 (2026-11-29)
+
+상세페이지는 4번(@jin_4) V2 시안 §17과 6번(@jin_6) 슬롯 규약, 7번(@no_7) 이미지 패키지로 다시 지었습니다.
+V1의 주소·기능(`#/p/{id}`, 장바구니, 견적 요청서, `?site=` 분기)은 그대로입니다.
+
+- 데스크톱(1024+)은 **좌 갤러리(스티키) + 우 구매 박스 2단**, 모바일은 1단입니다.
+- 상단 **스티키 4탭**(상품정보 · 특장점 · 규격·치수 · 배송·교환)으로 본문을 찾아갑니다.
+- 배지 4~5칸(열원·재질 아이콘), 특장점 2×2 카드, **슬롯 A(실사용 연출) · 슬롯 B(디테일 2컷) · 슬롯 C(SVG 치수 도해)**.
+- 규격을 고르면 가격·합계·비교표·치수 도해·용도 카드·대표 사진이 함께 바뀝니다.
+- 가격이 없는 상품은 `판매가 별도 안내` + `견적 요청서`로, 정가·할인가가 있으면 취소선·할인율·판매가로 표시합니다.
+
+### 이미지 슬롯 파일
+
+| 파일 | 소유 | 내용 |
+|---|---|---|
+| `assets/detail-data/preset_manifest.json` | 7번 | 배포된 `scene.webp` 목록(현재 53종). 추가 제작 시 이 파일만 교체 |
+| `assets/detail-data/visual_slots.json` | 6번 | 슬롯 계약 79개(등급·카테고리·장면/디테일 매핑) |
+| `assets/detail-data/item_preset_map.json` | 6번 | 1,317품목 → `image_preset`·`slot_key`·`detail_asset` |
+| `assets/detail-data/brand_slug_map.json` | 6번 | 브랜드명 → `brand_slug`(tier2) |
+| `assets/detail-data/asset_manifest.json` | 3번 생성 | **실제 존재하는 파일만** 담은 로더 목록 — 404 0 보장 |
+| `assets/detail-data/image_holdlist.json` | 5번 QA | 노출 보류 컷 목록(로더가 무시) |
+
+이미지를 추가·교체한 뒤에는 다음을 실행해 매니페스트를 다시 만듭니다.
+
+```
+python3 tools/build_v2_asset_manifest.py
+```
+
+- `assets/img/presets/{slot_key}/scene.webp` — 연출 컷(6번 슬롯 키)
+- `assets/img/presets/override/{track_b 파일명}.webp` — 디테일 컷(트랙 B, 품목별 매핑은 `item_preset_map.json`)
+- `assets/img/products/{16,26}/…` — Step 0 보정 사진(있으면 로컬, 없으면 회사소개 사이트 원본)
+
+보류 컷은 `image_holdlist.json`에 경로와 사유를 적으면 매니페스트에서 빠지고 화면에도 나오지 않습니다.

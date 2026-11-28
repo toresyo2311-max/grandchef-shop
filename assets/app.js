@@ -84,6 +84,8 @@
   function imgUrl(p) {
     if (!p) return '';
     if (/^https?:/i.test(p)) return p;
+    /* 로컬에 실제 파일이 있으면(Step 0 보정·상세 컷) 저장소 파일을 먼저 쓴다 */
+    if (V2.product[p] || V2.detail[p] || V2.scene[p]) return p;
     if (IMG_BASE && (p.indexOf('assets/img/products/') === 0 || p.indexOf('assets/img/items/') === 0)) return IMG_BASE + p;
     return p;
   }
@@ -249,7 +251,8 @@
       caution: (d.caution && d.caution.length) ? d.caution : (SHOP.care[it.cat] || SHOP.careDefault),
       gallery: gallery.length ? gallery : [itemPhoto(it)],
       policy: SHOP.policies[d.shipping_policy_key] || SHOP.policies.direct_busan_parcel,
-      options: opts
+      options: opts,
+      rec: d
     };
   }
   function defaultBadges(it) {
@@ -547,106 +550,611 @@
     return hero + cats + band + featuredSection + brandSection + b2b;
   }
 
-  /* ── 상품 상세 ─────────────────────────────────────────── */
-  function mascotCard(text, title) {
+  /* ═══ 상품 상세 V2 (4번 시안 §17 · 6번 슬롯맵 · 7번 이미지) ═══════════════ */
+
+  /* ── V2 자산 상태 ──────────────────────────────────────────
+     asset_manifest.json   : assets/img 아래 실파일(연출·디테일·상품사진) — 404 0 보장
+     preset_manifest.json  : 7번이 선언한 scene.webp 목록(추가 제작 시 교체)
+     item_preset_map.json  : 1,317품목 → image_preset·slot_key·detail_asset (6번)
+     visual_slots.json     : 슬롯 계약(79) · brand_slug_map.json : tier2 변환표
+     visual_presets.json   : 화면 팔레트 프리셋 8종 */
+  var V2 = {
+    img: null, presets: null, slots: null, brandSlug: null, itemMap: null,
+    scene: {}, detail: {}, product: {}, loaded: false, loading: false, failed: 0
+  };
+  function v2Mark(list, bucket) { (list || []).forEach(function (p) { if (p) bucket[p] = 1; }); }
+  function v2Absent(path) {
+    return !(V2.scene[path] || V2.detail[path] || V2.product[path]);
+  }
+  function v2Json(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function v2ApplyItemMap() {
+    if (!V2.itemMap || !V2.itemMap.items) return 0;
+    var n = 0;
+    V2.itemMap.items.forEach(function (x) {
+      var rec = DETAILS[x.code];
+      if (!rec) return;
+      rec._img = x;
+      n += 1;
+    });
+    return n;
+  }
+  function v2LoadAssets() {
+    if (V2.loaded || V2.loading || !window.fetch) return;
+    V2.loading = true;
+    Promise.all([
+      v2Json('assets/detail-data/asset_manifest.json'),
+      v2Json('assets/detail-data/preset_manifest.json'),
+      v2Json('assets/detail-data/visual_slots.json'),
+      v2Json('assets/detail-data/brand_slug_map.json'),
+      v2Json('assets/detail-data/visual_presets.json')
+    ]).then(function (r) {
+      V2.img = r[0]; V2.slots = r[2]; V2.brandSlug = r[3]; V2.presets = r[4];
+      if (!V2.img) V2.failed += 1;
+      if (V2.img) {
+        v2Mark(V2.img.scene_files, V2.scene);
+        v2Mark(V2.img.detail_files, V2.detail);
+        v2Mark(V2.img.product_files, V2.product);
+      }
+      /* 7번 매니페스트는 선언 목록을 그대로 신뢰한다(추가 제작분 자동 반영).
+         실파일과 어긋나면 tools/build_v2_asset_manifest.py 점검에서 잡힌다. */
+      if (r[1] && r[1].paths) v2Mark(r[1].paths, V2.scene);
+      /* 5번 QA 보류 컷은 매니페스트에 있어도 쓰지 않는다 */
+      (V2.img && V2.img.held || []).forEach(function (p) {
+        delete V2.scene[p]; delete V2.detail[p]; delete V2.product[p];
+      });
+      V2.loaded = true;
+      V2.loading = false;
+      v2ApplyItemMap();
+      if (/^#\/(p|product)\//.test(location.hash || '')) { v2EnsureItemMap(); render(); }
+    });
+  }
+  /* 품목별 슬롯 매핑(678KB)은 상세페이지에 들어올 때만 받는다 */
+  function v2EnsureItemMap() {
+    if (V2.itemMap || V2.mapLoading || !window.fetch) return;
+    V2.mapLoading = true;
+    v2Json('assets/detail-data/item_preset_map.json').then(function (m) {
+      V2.itemMap = m;
+      V2.mapLoading = false;
+      var n = v2ApplyItemMap();
+      if (n && /^#\/(p|product)\//.test(location.hash || '')) render(true);
+    });
+  }
+
+  /* ── 아이콘 ─────────────────────────────────────────────── */
+  var PDP_SVG = function (inner, cls) {
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  };
+  var PDP_ICON = {
+    food: function () { return PDP_SVG('<path d="M12 3.4 5 6v6c0 4 3 7.3 7 8.6 4-1.3 7-4.6 7-8.6V6l-7-2.6Z"/><path d="m9.2 12 2 2 3.6-3.8"/>'); },
+    pro: function () { return PDP_SVG('<path d="M3 20.4h18"/><path d="M5.6 20.4V9.2h12.8v11.2"/><path d="M9.4 9.2V6.4h5.2v2.8"/><path d="M9.4 14h5.2"/>'); },
+    size: function () { return PDP_SVG('<path d="M3.4 8.2h17.2M3.4 15.8h17.2"/><path d="M7 8.2v7.6M17 8.2v7.6"/>'); },
+    home: function () { return PDP_SVG('<path d="M4 10.4 12 3.6l8 6.8V20H4z"/><path d="M9.6 20v-5.4h4.8V20"/>'); },
+    tag: function () { return PDP_SVG('<path d="M4 4h7.4l8.6 8.6-7.4 7.4L4 11.4z"/><circle cx="8" cy="8" r="1.4"/>'); },
+    layers: function () { return PDP_SVG('<path d="M12 3.4 3.6 7.9 12 12.4l8.4-4.5L12 3.4Z"/><path d="M3.6 12.2 12 16.7l8.4-4.5"/><path d="M3.6 16.4 12 20.9l8.4-4.5"/>'); },
+    heat: function () { return PDP_SVG('<path d="M4 8.2q2.5-2.6 5 0t5 0 5 0"/><path d="M4 12.6q2.5-2.6 5 0t5 0 5 0"/><path d="M4 17q2.5-2.6 5 0t5 0 5 0"/>'); },
+    truck: function () { return PDP_SVG('<path d="M2.8 6.6h9.4v9.6H2.8z"/><path d="M12.2 9.8h3.6l3.4 3.4v3H12.2"/><circle cx="6.6" cy="18.2" r="1.7"/><circle cx="16.4" cy="18.2" r="1.7"/>'); },
+    rivet: function () { return PDP_SVG('<rect x="3.4" y="9" width="3.6" height="6" rx="1.2"/><path d="M7 12h6.4"/><circle cx="16.6" cy="12" r="2.8"/>'); },
+    box: function () { return PDP_SVG('<path d="M12 3.4 4 7.6v8.8l8 4.2 8-4.2V7.6l-8-4.2Z"/><path d="M4 7.6 12 11.8l8-4.2M12 11.8v8.8"/>'); },
+    invoice: function () { return PDP_SVG('<path d="M6.6 3.4h7.2l4 4v13.2H6.6z"/><path d="M13.8 3.4v4h4"/><path d="M9.6 12h5M9.6 15.4h5"/>'); },
+    clock: function () { return PDP_SVG('<circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/>'); },
+    user: function () { return PDP_SVG('<circle cx="12" cy="8.2" r="3.2"/><path d="M5.2 20c0-3.4 3-5.4 6.8-5.4s6.8 2 6.8 5.4"/>'); },
+    users: function () { return PDP_SVG('<circle cx="9.4" cy="8.6" r="2.9"/><path d="M3.4 19.4c0-3 2.7-4.8 6-4.8s6 1.8 6 4.8"/><circle cx="17.4" cy="9.6" r="2.2"/><path d="M14.6 18.8c.3-2.2 2-3.4 4.2-3.4 1.7 0 3 1 3.4 2.5"/>'); },
+    building: function () { return PDP_SVG('<path d="M3.4 20.4h17.2"/><path d="M6 20.4V8.8l6-3.4 6 3.4v11.6"/><path d="M9.6 20.4v-4.8h4.8v4.8"/><path d="M9.4 11.4h1.2M13.4 11.4h1.2"/>'); },
+    spark: function () { return PDP_SVG('<path d="M12 3.4l1.8 4.6 4.8 1.8-4.8 1.8L12 16l-1.8-4.4L5.4 9.8l4.8-1.8z"/><path d="M17.6 16.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'); },
+    chev: function (cls) { return PDP_SVG('<path d="m9 5 7 7-7 7"/>', cls || ''); }
+  };
+  function pdpIcon(name, cls) {
+    if (window.GC_V2_ICONS && window.GC_V2_ICONS.icon) {
+      var set = window.GC_V2_ICONS.ICONS || {};
+      if (set[name]) {
+        var html = window.GC_V2_ICONS.icon(name, cls);
+        if (html) return html;
+      }
+    }
+    var fn = PDP_ICON[name] || PDP_ICON.tag;
+    return fn(cls);
+  }
+  function badgeIcon(text) {
+    var t = String(text || '');
+    if (/인덕션|IH/i.test(t)) return 'ih';
+    if (/가스|직화/.test(t)) return 'gas';
+    if (/식기\s*세척|세척기/.test(t)) return 'dishwasher';
+    if (/스텐|스테인리스/.test(t)) return 'stainless';
+    if (/알루미늄|경질/.test(t)) return 'aluminum';
+    if (/무쇠|주물/.test(t)) return 'cast_iron';
+    if (/유리/.test(t)) return 'glass';
+    if (/나무|원목|옻|죽/.test(t)) return 'wood';
+    if (/실리콘/.test(t)) return 'silicone';
+    if (/멜라민|플라스틱|PP|폴리/.test(t)) return 'plastic';
+    if (/코팅|불소|세라믹/.test(t)) return 'coating';
+    if (/숯|화로/.test(t)) return 'charcoal';
+    if (/업소|급식/.test(t)) return 'pro';
+    if (/식품/.test(t)) return 'food';
+    if (/\d+\s*(cm|mm|호|개입|L|ml)|규격/.test(t)) return 'size';
+    if (/가정|겸용/.test(t)) return 'home';
+    if (/세트|구성/.test(t)) return 'box';
+    return 'tag';
+  }
+
+  /* ── 프리셋(팔레트) ─────────────────────────────────────── */
+  function v2Lum(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (h.length !== 6 || /[^0-9a-f]/i.test(h)) return null;
+    var c = [0, 2, 4].map(function (i) {
+      var v = parseInt(h.substr(i, 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrastOnWhite(hex) {
+    var l = v2Lum(hex);
+    if (l == null) return 0;
+    return (1.05) / (l + 0.05);
+  }
+  function v2MaterialKey(specs) {
+    if (!window.GC_V2_ICONS || !specs) return '';
+    var info = window.GC_V2_ICONS.materialInfo(specs.material || '');
+    return (info && info[0] && info[0].key) || '';
+  }
+  function v2PresetOf(rec, it, d) {
+    var P = V2.presets;
+    if (!P || !P.presets) return null;
+    var key = (rec && rec.visual_preset) || '';
+    if (!key) {
+      var brand = d.brand || brandLabel(it.brand);
+      if (brand && P.by_brand && P.by_brand[brand]) key = P.by_brand[brand];
+      if (!key && P.by_category && P.by_category[it.cat]) key = P.by_category[it.cat];
+      if (!key) {
+        var mk = v2MaterialKey(d.specs);
+        if (mk && P.by_material_family && P.by_material_family[mk]) key = P.by_material_family[mk];
+      }
+    }
+    var def = P.presets[key] || P.presets[P.default];
+    if (!def) return null;
+    return { key: key || P.default, def: def };
+  }
+  function v2StyleAttr(preset) {
+    if (!preset) return '';
+    var pal = preset.def.palette || {};
+    var map = {
+      bg: '--pdp-bg', surface: '--pdp-surface', surface2: '--pdp-surface2',
+      ink: '--pdp-ink', inkSoft: '--pdp-ink-soft', inkMute: '--pdp-ink-mute',
+      accent: '--pdp-accent', accentSoft: '--pdp-accent-soft', line: '--pdp-line',
+      ok: '--pdp-ok', warn: '--pdp-warn'
+    };
+    var out = [];
+    Object.keys(map).forEach(function (k) {
+      if (!pal[k]) return;
+      /* 그랜드쿡은 브랜드 오렌지를 유지한다. 대비 4.5:1 미만이면 브랜드 색을 쓴다. */
+      if (k === 'accent') {
+        if (BRAND.key !== 'grandchef') return;
+        if (contrastOnWhite(pal[k]) < 4.5) return;
+      }
+      out.push(map[k] + ':' + pal[k]);
+    });
+    if (!out.length) return '';
+    return ' style="' + out.join(';') + '" data-preset="' + esc(preset.key) + '"';
+  }
+
+  /* ── 슬롯 이미지 해석 (6번 item_preset_map → 7번 manifest) ── */
+  function v2SceneFor(rec, it) {
+    var map = (rec && rec._img) || null;
+    var cat = (it && it.cat) || (map && map.category) || '';
+    var cands = [];
+    if (map && map.image_preset) cands.push(map.image_preset);
+    if (map && map.slot_key) cands.push(map.slot_key);
+    if (cat) cands.push(cat + '/default');
+    for (var i = 0; i < cands.length; i++) {
+      var p = 'assets/img/presets/' + cands[i] + '/scene.webp';
+      if (V2.scene[p]) return p;
+    }
+    return '';
+  }
+  function v2DetailFor(rec) {
+    var map = (rec && rec._img) || null;
+    if (!map) return [];
+    var cands = [];
+    if (map.detail_asset && map.detail_asset.webp) cands.push(map.detail_asset.webp);
+    var slot = V2.slots && V2.slots.slots && (V2.slots.slots[map.image_preset] || V2.slots.slots[map.slot_key]);
+    if (slot && slot.detail && slot.detail.webp) cands.push(slot.detail.webp);
+    var out = [];
+    cands.forEach(function (w) {
+      var p = 'assets/img/presets/override/' + String(w).split('/').pop();
+      if (V2.detail[p] && out.indexOf(p) < 0) out.push(p);
+    });
+    return out;
+  }
+
+  /* ── 배지 4~5슬롯 ───────────────────────────────────────── */
+  function v2Badges(d, it, op) {
+    var out = [], seen = {};
+    (d.badges || []).forEach(function (b) {
+      var t = typeof b === 'string' ? b : (b && b.text);
+      t = String(t || '').trim();
+      if (!t || seen[t] || t.length > 15) return;
+      seen[t] = 1;
+      out.push({ text: t, icon: badgeIcon(t) });
+    });
+    var sp = d.specs || {};
+    if (out.length < 4 && sp.heat_source && window.GC_V2_ICONS) {
+      var h = window.GC_V2_ICONS.heatSourceInfo(sp.heat_source).filter(function (x) { return x.state !== 'no'; })[0];
+      if (h && !seen[h.label] && h.label.length <= 15) { seen[h.label] = 1; out.push({ text: h.label, icon: h.icon || 'gas' }); }
+    }
+    if (out.length < 4 && sp.material && window.GC_V2_ICONS) {
+      var m = window.GC_V2_ICONS.materialInfo(sp.material)[0];
+      if (m && !seen[m.label] && m.label.length <= 15) { seen[m.label] = 1; out.push({ text: m.label, icon: m.key }); }
+    }
+    if (out.length < 4 && d.options.length > 1) {
+      var t2 = '규격 ' + d.options.length + '종';
+      if (!seen[t2]) { seen[t2] = 1; out.push({ text: t2, icon: 'size' }); }
+    }
+    if (out.length < 4 && sp.capacity && sp.capacity.length <= 15 && !seen[sp.capacity]) {
+      seen[sp.capacity] = 1; out.push({ text: sp.capacity, icon: 'size' });
+    }
+    var optTxt = op && op.label && op.label !== '규격 미표기' ? op.label : '';
+    if (out.length < 4 && optTxt && optTxt.length <= 15 && !seen[optTxt]) {
+      seen[optTxt] = 1; out.push({ text: optTxt, icon: 'size' });
+    }
+    var stTxt = op && typeof op.price === 'number' ? '판매 상품' : '견적 상품';
+    if (out.length < 4 && !seen[stTxt]) { seen[stTxt] = 1; out.push({ text: stTxt, icon: 'tag' }); }
+    if (out.length < 3 && !seen['부산 직출고']) { out.push({ text: '부산 직출고', icon: 'truck' }); }
+    return out.slice(0, 5);
+  }
+
+  /* ── 3 KPI ─────────────────────────────────────────────── */
+  function v2Kpis(d, it) {
+    var rec = d.rec || {};
+    if (rec.kpis && rec.kpis.length) {
+      return rec.kpis.slice(0, 3).map(function (k) { return { b: k.b || '', s: k.s || '' }; });
+    }
+    var out = [], sp = d.specs || {};
+    if (sp.heat_source && window.GC_V2_ICONS) {
+      var h = window.GC_V2_ICONS.heatSourceInfo(sp.heat_source);
+      var on = h.filter(function (x) { return x.state !== 'no'; }).map(function (x) { return x.label; });
+      if (on.length) out.push({ b: on.slice(0, 2).join('·'), s: '사용 가능 열원' });
+    }
+    if (sp.material && window.GC_V2_ICONS) {
+      var m = window.GC_V2_ICONS.materialInfo(sp.material)[0];
+      if (m) out.push({ b: m.label, s: '재질' });
+    }
+    while (out.length < 3) {
+      if (out.length === 0 && d.options.length) {
+        out.push({ b: d.options.length > 1 ? '규격 ' + d.options.length + '종' : '단일 규격', s: '규격·구성 선택' });
+      } else if (out.length < 2) {
+        out.push({ b: '평일 오후 2시 이전', s: '결제 확인 시 당일 출고' });
+      } else {
+        out.push({ b: '세금계산서 발행', s: '업소 정기납품' });
+      }
+    }
+    return out.slice(0, 3);
+  }
+
+  /* ── 갤러리 ───────────────────────────────────────────── */
+  function v2Gallery(d, it, op, scene, details) {
+    var out = [], seen = {};
+    function add(src, cap, tag) {
+      if (!src || seen[src] || out.length >= 8) return;
+      seen[src] = 1;
+      out.push({ src: src, cap: cap, tag: tag });
+    }
+    add(d.gallery[0] || itemPhoto(it), '대표컷', '대표');
+    (d.rec && d.rec.hero_images || []).forEach(function (h) {
+      var src = typeof h === 'string' ? h : (h && h.src);
+      if (src && (/^https?:/.test(src) || V2.product[src] || src === d.rec.img)) add(src, '상품 사진', '사진');
+    });
+    d.gallery.slice(1, 4).forEach(function (g, i) { add(g, '규격·구성 사진 ' + (i + 2), '사진'); });
+    if (scene) add(scene, '실사용 연출', '실사용');
+    (details || []).forEach(function (p) { add(p, '디테일 확대', '디테일'); });
+    return out;
+  }
+
+  /* ── 규격 비교표 (규격별 상세 레코드에서 값을 모은다) ── */
+  function v2CompareRows(d, it) {
+    var cols = d.options.slice(0, 4);
+    var recs = cols.map(function (o) { return optionDetail(it, o) || {}; });
+    var rows = [];
+    function line(label, vals) {
+      if (vals.some(function (v) { return v; })) rows.push([label, vals]);
+    }
+    line('규격', cols.map(function (o, i) { return (recs[i].specs && recs[i].specs.size) || o.size_note || optLabel(o); }));
+    line('용량', cols.map(function (o, i) { return (recs[i].specs && recs[i].specs.capacity) || '—'; }));
+    line('재질', cols.map(function (o, i) { var v = (recs[i].specs && recs[i].specs.material) || ''; return v.length > 12 ? v.slice(0, 12) + '…' : (v || '—'); }));
+    line('상품코드', cols.map(function (o) { return o.code || '—'; }));
+    line('판매가', cols.map(function (o) {
+      return typeof o.price === 'number' ? comma(o.price) : '별도 안내';
+    }));
+    return { cols: cols, rows: rows };
+  }
+
+  /* ── 용도별 추천 카드 (규격 라벨에서 만든다) ── */
+  function v2Usage(d) {
+    if (!d.options || d.options.length < 2) return [];
+    return d.options.slice(0, 3).map(function (o, i) {
+      var price = typeof o.price === 'number' ? money(o.price) : '견적';
+      return {
+        label: optLabel(o),
+        sub: (o.size_note && o.size_note !== optLabel(o) ? o.size_note + ' · ' : '') + price,
+        i: i,
+        icon: i === 0 ? 'user' : (i === 1 ? 'users' : 'building')
+      };
+    });
+  }
+
+  function pdpMascot(text, title) {
     return '<div class="mascot-card">' +
-      '<img class="mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="240" loading="lazy" decoding="async">' +
-      '<p class="mascot-body">' + (title ? '<b class="mascot-title">' + esc(title) + '</b>' : '') + text + '</p>' +
-    '</div>';
+      '<span class="mascot"><img src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="240" loading="lazy" decoding="async"></span>' +
+      '<div class="mascot-body">' + (title ? '<span class="mascot-name">' + esc(title) + '</span>' : '') +
+      '<p>' + text + '</p></div></div>';
   }
   function policyBox(title, body, open) {
     return '<details class="policy-box"' + (open ? ' open' : '') + '><summary>' + esc(title) + '</summary>' +
       '<div class="policy-body">' + body + '</div></details>';
   }
+  function v2HiCards(list) {
+    var icons = ['layers', 'heat', 'rivet', 'truck'];
+    return list.slice(0, 4).map(function (h, i) {
+      var t = typeof h === 'string' ? '' : (h.title || '');
+      var p = typeof h === 'string' ? h : (h.desc || '');
+      return '<li class="hl-card">' +
+        '<span class="hl-num" aria-hidden="true">0' + (i + 1) + '</span>' +
+        '<span class="hl-ico">' + pdpIcon((h && h.icon) || icons[i % icons.length]) + '</span>' +
+        (t ? '<strong>' + esc(t) + '</strong>' : '') + '<p>' + esc(p) + '</p></li>';
+    }).join('');
+  }
+  function v2DetailSections(list, d, it, preset) {
+    if (!list || !list.length) return '';
+    return list.map(function (s) {
+      var body = '';
+      if (s.lead) body += '<p class="ds-lead">' + esc(s.lead) + '</p>';
+      if (s.body) body += '<p>' + esc(s.body) + '</p>';
+      if (s.bullets && s.bullets.length) {
+        body += '<ul class="ds-list">' + s.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
+      }
+      if (s.chips_from_specs) {
+        var chips = [];
+        if (d.specs.material) chips.push(d.specs.material);
+        if (d.specs.heat_source && window.GC_V2_ICONS) {
+          chips = chips.concat(window.GC_V2_ICONS.heatSourceInfo(d.specs.heat_source).map(function (x) { return x.label; }));
+        }
+        if (chips.length) body += '<p class="ds-chips">' + chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</p>';
+      }
+      if (s.dimension_from_specs && window.GC_V2_DIM) {
+        body += '<div class="ds-dim">' + window.GC_V2_DIM.renderDimensionSvg({ name: d.name, specs: d.specs, cat: it.cat, fallback: it.fallback }, {}, { theme: (preset && preset.def.diagram && preset.def.diagram.theme === 'dark') ? 'dark' : 'light' }) + '</div>';
+      }
+      if (s.images && s.images.length) {
+        body += '<div class="ds-imgs">' + s.images.map(function (im) {
+          var src = typeof im === 'string' ? im : im.src;
+          var alt = typeof im === 'string' ? '' : (im.alt || '');
+          if (!src) return '';
+          return '<img src="' + esc(imgUrl(src)) + '" alt="' + esc(alt) + '" width="800" height="800" loading="lazy" decoding="async">';
+        }).join('') + '</div>';
+      }
+      if (s.table && s.table.columns && s.table.rows) {
+        body += '<div class="compare-wrap"><table class="compare-table"><caption class="sr">' + esc(s.title) + '</caption><thead><tr>' +
+          s.table.columns.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          s.table.rows.map(function (row) {
+            return '<tr>' + row.map(function (c, i) {
+              return i === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>';
+            }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      return '<section class="section ds" id="ds-' + esc(s.id || s.kind) + '">' +
+        '<h2 class="sec-title">' + esc(s.title || '') + '</h2>' + body + '</section>';
+    }).join('');
+  }
 
   function renderPDP(id) {
     var it = BY_ID[id];
     if (!it) return notFound();
+    if (V2.loaded && !V2.itemMap) v2EnsureItemMap();
     if (pdpState.id !== id) pdpState = { id: id, oi: 0, qty: 1, shot: 0 };
     var d = detailFor(it, pdpState.oi);
+    if (!d.options.length) d.options = [{ key: 'default', label: '단일 규격', price: null }];
+    pdpState.oi = Math.max(0, Math.min(d.options.length - 1, pdpState.oi));
     var op = d.options[pdpState.oi] || d.options[0];
+    var rec = d.rec || {};
     var priced = typeof op.price === 'number';
     var total = priced ? op.price * pdpState.qty : null;
-    var shot = d.gallery[pdpState.shot] || d.gallery[0];
+    var quoteMode = !priced || op.inquiry_only;
+    var preset = v2PresetOf(rec, it, d);
+
+    /* 슬롯 이미지 */
+    var scene = v2SceneFor(rec, it);
+    var details = v2DetailFor(rec);
+    d.options.forEach(function (o) {
+      var r = optionDetail(it, o);
+      v2DetailFor(r).forEach(function (p) { if (details.indexOf(p) < 0 && details.length < 2) details.push(p); });
+    });
+    var gallery = v2Gallery(d, it, op, scene, details);
+    pdpState.shot = Math.max(0, Math.min(gallery.length - 1, pdpState.shot));
+    var shot = gallery[pdpState.shot] || gallery[0];
 
     /* ① 갤러리 */
-    var thumbs = d.gallery.length > 1 ? '<div class="thumb-row">' + d.gallery.map(function (g, i) {
+    var thumbs = gallery.length > 1 ? '<div class="thumb-row">' + gallery.map(function (g, i) {
       return '<button type="button" class="thumb" data-act="shot" data-i="' + i + '"' +
         (i === pdpState.shot ? ' aria-current="true"' : '') +
-        ' aria-label="사진 ' + (i + 1) + ' 보기">' + photoTag(g, '', '', true, '72px') + '</button>';
+        ' aria-label="' + esc(g.cap) + ' 사진 보기">' + photoTag(g.src, '', '', true, '72px') + '</button>';
     }).join('') + '</div>' : '';
 
-    /* ② 배지 4슬롯 */
-    var badges = d.badges.slice(0, 4).map(function (b) {
-      return '<span class="badge">' + esc(typeof b === 'string' ? b : b.text) + '</span>';
+    /* ② 배지 */
+    var badgeList = v2Badges(d, it, op);
+    var badges = badgeList.map(function (b) {
+      return '<span class="badge" role="listitem">' + pdpIcon(b.icon) + '<span>' + esc(b.text) + '</span></span>';
     }).join('');
 
-    /* ③ 규격 선택 */
+    /* ③ 규격·수량 */
     var opts = d.options.map(function (o, i) {
       var st = typeof o.price === 'number'
-        ? (discountRate(o) ? '<s>' + money(o.original_price) + '</s>' + money(o.price) + ' <b>' + discountRate(o) + '%</b>' : money(o.price))
-        : '견적';
-      return '<label class="opt-chip"><input type="radio" name="pdpopt" value="' + i + '"' +
-        (i === pdpState.oi ? ' checked' : '') + '>' +
-        '<span class="opt-label">' + esc(optLabel(o)) + '</span><span class="opt-price">' + st + '</span></label>';
+        ? (discountRate(o) ? '<small><s>' + money(o.original_price) + '</s> ' + money(o.price) + '</small>' : '<small>' + money(o.price) + '</small>')
+        : '<small class="soldout">' + (o.inquiry_only ? '견적' : '별도 안내') + '</small>';
+      return '<button type="button" class="opt-chip" data-act="optv" data-i="' + i + '" aria-pressed="' + (i === pdpState.oi) + '">' +
+        '<b>' + esc(optLabel(o)) + '</b>' + st + '</button>';
+    }).join('');
+    var sumText = esc(optLabel(op)) + ' · ' + pdpState.qty + '개';
+
+    /* ④ 가격 박스 */
+    var priceBox = priced
+      ? '<div class="price-box"><div class="price-head">' +
+        (discountRate(op) ? '<span class="price-list">' + money(op.original_price) + '</span><span class="price-rate">' + discountRate(op) + '% 할인</span>' : '') +
+        '</div><div class="price-head"><span class="price-sale">' + money(op.price) + '</span>' +
+        '<span class="price-unit">/ ' + esc(op.unit || '개') + '</span></div>' +
+        '<span class="price-sub">부가세 포함 · 5만원 이상 무료배송 · 5만원 미만 3,500원(택배)</span>' +
+        '<span class="price-sub">업소 대량·정기 납품은 별도 견적으로 안내합니다.</span></div>'
+      : '<div class="price-box is-quote"><div class="price-head"><span class="price-sale">판매가 별도 안내</span></div>' +
+        '<span class="price-sub">규격과 수량을 알려주시면 단가와 납기를 정리해 견적 요청서로 회신드립니다.</span>' +
+        '<span class="price-sub">전화 <span class="nowrap">051-892-8930</span> · 평일 <span class="nowrap">08:30–17:30</span></span></div>';
+
+    /* ⑤ CTA (구매 박스) */
+    var cta = quoteMode
+      ? '<button class="btn btn-bronze" type="button" data-act="bar-quote">견적 요청서</button>'
+      : '<button class="btn btn-line" type="button" data-act="bar-cart">장바구니</button>' +
+        '<button class="btn btn-bronze" type="button" data-act="bar-buy">바로 구매</button>' +
+        '<button class="btn btn-line btn-q" type="button" data-act="bar-quote">견적</button>';
+
+    /* ⑥ 브랜드 배너 */
+    var BB = BRAND.key === 'grandcook'
+      ? { kicker: 'GRAND COOK · OFFICIAL STORE', head: '매일 쓰는 주방기물의 표준', sub: '규격과 마감을 다시 정리한 그랜드쿡 — 매일의 조리가 편해지도록.' }
+      : { kicker: 'GRANDCHEF · SINCE 2001', head: '부산 본사에서 직접 출고합니다', sub: '업소 주방 24년 — 그 현장에서 다듬은 주방기물을 가정까지 보냅니다.' };
+    var kpi = v2Kpis(d, it).map(function (k) {
+      return '<li><b>' + esc(k.b) + '</b><small>' + esc(k.s) + '</small></li>';
     }).join('');
 
-    /* ⑤ 비교표 */
-    var maxCols = ((window.innerWidth || 1280) < 480) ? 3 : 4;
-    var cols = d.options.slice(0, maxCols);
-    var compare = '';
-    if (cols.length > 1) {
-      compare = '<div class="compare-wrap"><table class="compare-table">' +
-        '<caption class="sr">규격별 비교</caption>' +
-        '<thead><tr><th scope="col">항목</th>' + cols.map(function (o) {
-          return '<th scope="col" class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(optLabel(o)) + '</th>';
-        }).join('') + '</tr></thead><tbody>' +
-        '<tr><th scope="row">상품코드</th>' + cols.map(function (o) {
-          return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(o.code || '—') + '</td>';
-        }).join('') + '</tr>' +
-        '<tr><th scope="row">판매가</th>' + cols.map(function (o) {
-          return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' +
-            (typeof o.price === 'number' ? wasText(o) + money(o.price) + offText(o) : '별도 안내') + '</td>';
-        }).join('') + '</tr>' +
-        '<tr><th scope="row">취급</th>' + cols.map(function (o) {
-          return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' +
-            (o.inquiry_only ? '재고 확인' : '판매') + '</td>';
-        }).join('') + '</tr>' +
-        '</tbody></table></div>' +
-        (d.options.length > maxCols ? '<p class="pnote">규격 ' + d.options.length + '종 가운데 ' + maxCols + '종만 표시했습니다. 전체 규격은 위 선택 목록에서 확인하실 수 있습니다.</p>' : '');
-    }
+    /* ⑦ 특장점 + 슬롯 A */
+    var hl = v2HiCards(d.highlights);
+    var slotA = scene
+      ? '<figure class="slot-a"><img src="' + esc(scene) + '" alt="' + esc(d.name + ' 실사용 연출') + '" width="900" height="600" loading="lazy" decoding="async">' +
+        '<figcaption class="slot-a-cap"><span class="chip">실사용</span><p>' + esc(optLabel(op)) + ' 기준 연출 컷</p></figcaption></figure>'
+      : '';
 
-    /* ⑤ 스펙 표 */
+    /* ⑧ 슬롯 B (디테일) */
+    var slotB = details.length
+      ? '<section class="section" id="pdp-detail"><div class="sec-head"><h2 class="sec-title">디테일</h2>' +
+        '<span class="sec-hint">마감·구조 확대</span></div><div class="slot-b' + (details.length === 1 ? ' is-one' : '') + '">' +
+        details.map(function (p, i) {
+          return '<figure><img src="' + esc(p) + '" alt="' + esc(d.name + ' 디테일 확대 ' + (i + 1)) + '" width="800" height="800" loading="lazy" decoding="async">' +
+            '<figcaption>' + esc(d.name) + ' 디테일 · ' + (rec._img && rec._img.detail_asset && rec._img.detail_asset.detail_point ? rec._img.detail_asset.detail_point : '표면·손잡이 마감') + '</figcaption></figure>';
+        }).join('') + '</div></section>'
+      : '';
+
+    /* ⑨ 치수 도식 (슬롯 C) */
+    var dimProduct = { name: d.name, specs: d.specs, cat: it.cat, fallback: it.fallback };
+    var dimModel = window.GC_V2_DIM ? window.GC_V2_DIM.dimensionModel(dimProduct, op) : null;
+    var dimInner;
+    if (window.GC_V2_DIM && dimModel && dimModel.kind !== 'fallback') {
+      dimInner = window.GC_V2_DIM.renderDimensionDiagram(dimProduct, op,
+        { theme: preset && preset.def.diagram && preset.def.diagram.theme === 'dark' ? 'dark' : 'light' });
+    } else {
+      var fbChips = (dimModel && (dimModel.chips || []).concat(dimModel.labels || [])) || [];
+      fbChips = fbChips.filter(function (x, i) { return x && fbChips.indexOf(x) === i; }).slice(0, 4);
+      dimInner = '<div class="dim-fb"><b>치수 도면 없이 안내합니다</b>' +
+        '<p>이 상품은 치수 표기가 없어 규격 표와 상품 정보로 확인해 주세요.</p>' +
+        (fbChips.length ? '<p class="dim-fb-chips">' + fbChips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</p>' : '') +
+        '</div>';
+    }
+    var dimBlock = '<div class="sub-title">규격 · 치수</div><div class="dim-card">' + dimInner + '</div>';
+
+    /* ⑩ 사용 열원·재질 (V2 컴포넌트) */
+    var heatChips = (window.GC_V2_ICONS && d.specs.heat_source) ? window.GC_V2_ICONS.renderHeatSourceBadges(d.specs.heat_source, { max: 6, size: 'sm' }) : '';
+    var matChips = (window.GC_V2_ICONS && d.specs.material) ? window.GC_V2_ICONS.renderMaterialChips(d.specs.material, { max: 3, size: 'sm' }) : '';
+    var heatMat = (heatChips || matChips)
+      ? '<div class="sub-title">사용 조건</div><div class="hm-grid">' +
+        (heatChips ? '<div class="hm-box"><h4>사용 가능 열원</h4><div class="gc-heat is-sm">' + heatChips + '</div></div>' : '') +
+        (matChips ? '<div class="hm-box"><h4>재질</h4><div class="gc-mat is-sm">' + matChips + '</div></div>' : '') +
+        '</div>' : '';
+
+    /* ⑪ 용도 추천 */
+    var uses = v2Usage(d);
+    var useBlock = uses.length
+      ? '<div class="sub-title">용도별 추천</div><div class="use-grid" role="group" aria-label="용도별 추천 규격">' +
+        uses.map(function (u) {
+          return '<button type="button" class="use-card" data-act="optv" data-i="' + u.i + '" aria-pressed="' + (u.i === pdpState.oi) + '">' +
+            '<span class="use-ico">' + pdpIcon(u.icon) + '</span><b>' + esc(u.label) + '</b><small>' + esc(u.sub) + '</small></button>';
+        }).join('') + '</div>'
+      : '';
+
+    /* ⑫ 비교표 + 스펙표 */
+    var cmp = v2CompareRows(d, it);
+    var compare = cmp.cols.length > 1
+      ? '<div class="compare-wrap"><table class="compare-table"><caption class="sr">규격별 비교</caption>' +
+        '<thead><tr><th scope="col"><span class="sr">항목</span></th>' + cmp.cols.map(function (o, i) {
+          return '<th scope="col" class="' + (i === pdpState.oi ? 'is-pick' : '') + '">' + esc(optLabel(o)) + '</th>';
+        }).join('') + '</tr></thead><tbody>' +
+        cmp.rows.map(function (r) {
+          return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r[1].map(function (v, i) {
+            return '<td class="' + (i === pdpState.oi ? 'is-pick' : '') + '">' + esc(v) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>' +
+        (d.options.length > 4 ? '<p class="pnote">규격 ' + d.options.length + '종 가운데 4종만 표시했습니다. 전체는 위 선택 목록에서 고르실 수 있습니다.</p>' : '')
+      : '';
+
     var specRows = [];
     if (d.brand) specRows.push(['브랜드', d.brand]);
-    specRows.push(
-      ['분류', CAT_LABEL[it.cat] || ''],
-      ['규격', op.size_note || (op.label === '규격 미표기' ? '단일 규격' : op.label)],
-      ['상품코드', op.code || '—'],
-      ['판매 단위', '1' + (op.unit || '개')],
-      ['취급', op.inquiry_only ? '재고 확인 후 발주' : '판매 상품']
-    );
+    specRows.push(['분류', CAT_LABEL[it.cat] || '']);
+    specRows.push(['규격', op.size_note || (op.label === '규격 미표기' ? '단일 규격' : op.label)]);
+    specRows.push(['상품코드', op.code || '—']);
+    specRows.push(['판매 단위', '1' + (op.unit || '개')]);
+    specRows.push(['취급', op.inquiry_only ? '재고 확인 후 발주' : '판매 상품']);
     var sp = d.specs || {};
     if (sp.size) specRows.push(['크기', sp.size]);
     if (sp.capacity) specRows.push(['용량', sp.capacity]);
     if (sp.material) specRows.push(['재질', sp.material]);
     if (sp.heat_source) specRows.push(['사용 열원', sp.heat_source]);
     if (sp.origin) specRows.push(['제조국', sp.origin]);
-    var specTable = '<table class="spec-table"><caption class="sr">상품 정보</caption><tbody>' +
+    var specTable = '<div class="sub-title">상세 스펙</div><table class="spec-table"><caption class="sr">상품 정보</caption><tbody>' +
       specRows.map(function (r) {
         return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
-      }).join('') + '</tbody></table>';
+      }).join('') + '</tbody></table>' +
+      '<p class="table-note">표시되지 않은 재질·원산지 정보는 확인되지 않아 비워 두었습니다. 정확한 수치는 담당자에게 확인해 주세요.</p>';
 
-    /* ⑦ 정책 */
-    var shipRows = d.policy.rows.map(function (r) {
-      return '<p><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>';
-    }).join('');
+    /* ⑬ 주의사항 + 관리 */
+    var careBlock = '<h2 class="sec-title">사용 시 주의사항</h2>' +
+      '<ul class="caution-list">' + d.caution.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+      policyBox('세척 · 보관 요령', rec.care || ('<p>사용 후 중성세제로 씻고 물기를 완전히 말린 뒤 보관해 주세요. 겹쳐 보관할 때는 젖은 상태로 두지 마세요.</p><p>제품에 동봉된 설명서가 우선합니다.</p>'), true) +
+      pdpMascot('주방 도구는 씻고 말리는 것만으로도 수명이 크게 달라집니다.', BRAND.mascotName + '의 관리 팁');
+
+    /* ⑭ 배송 3단계 + 정책 */
+    var shipRows = d.policy.rows.map(function (r) { return '<p><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>'; }).join('');
     var returnBody = '<p>수령 후 7일 이내에 신청하실 수 있으며, 미사용·포장 훼손이 없어야 합니다.</p>' +
       '<p>상품 불량·오배송은 왕복 배송비를 저희가 부담합니다. 업소용 대형 품목은 설치·사용 흔적이 있으면 반품이 제한될 수 있습니다.</p>' +
       '<p>문의 051-892-8930 · ' + BRAND.email + '</p>';
     var b2bBody = '<p>' + esc(SHOP.orderNote) + '</p><p>품목과 수량을 메일로 보내 주시면 영업일 기준으로 회신드립니다.</p>';
+    var STEPS = [
+      { icon: 'clock', b: '평일 오후 2시 이전 주문·견적', s: '전화·온라인 접수 모두 해당' },
+      { icon: 'box', b: '부산 본사 물류 출고', s: '출고 전 규격·수량 검수' },
+      { icon: 'truck', b: '익일 도착 · B2B 세금계산서', s: '부울경 화물 직배송' }
+    ];
+    var shipBlock = '<div class="sec-head"><h2 class="sec-title">배송 · 교환 안내</h2><span class="sec-hint">평일 오후 2시 기준</span></div>' +
+      '<ol class="ship-steps">' + STEPS.map(function (s, i) {
+        return '<li class="ship-step"><span class="ship-ico" aria-hidden="true">' + pdpIcon(s.icon) + '</span>' +
+          '<span class="ship-txt"><em>STEP ' + (i + 1) + '</em><b>' + esc(s.b) + '</b><small>' + esc(s.s) + '</small></span>' +
+          (i < STEPS.length - 1 ? pdpIcon('chev', 'ship-arrow') : '') + '</li>';
+      }).join('') + '</ol>' +
+      policyBox(d.policy.title || '배송 안내', shipRows, true) +
+      policyBox('교환 · 환불 안내', returnBody, false) +
+      policyBox('B2B 대량 · 정기 납품', b2bBody, false) +
+      pdpMascot('전화 051-892-8930 · 평일 08:30–17:30<br>' + esc(BRAND.email), BRAND.mascotName + '에게 문의');
 
-    /* 관련 상품 */
+    /* ⑮ 스토리·FAQ·상세 섹션 */
+    var story = (rec.story_blocks && rec.story_blocks.length)
+      ? '<section class="section" id="pdp-story"><h2 class="sec-title">이 제품 이야기</h2>' + rec.story_blocks.slice(0, 6).map(function (s) {
+        var img = s.image && (/^https?:/.test(s.image) || V2.product[s.image] || s.image === rec.img)
+          ? '<img class="story-img" src="' + esc(imgUrl(s.image)) + '" alt="' + esc(s.title || '') + '" width="800" height="800" loading="lazy" decoding="async">' : '';
+        return '<div class="story' + (img ? ' has-img align-' + (s.align || 'right') : '') + '">' + img +
+          '<div><h3>' + esc(s.title || '') + '</h3><p>' + esc(s.body || '') + '</p></div></div>';
+      }).join('') + '</section>' : '';
+    var faq = (rec.faq && rec.faq.length)
+      ? '<section class="section" id="pdp-faq"><h2 class="sec-title">자주 묻는 질문</h2>' + rec.faq.slice(0, 10).map(function (f) {
+        return '<details class="policy-box faq"><summary>' + esc(f.q) + '</summary><div class="policy-body"><p>' + esc(f.a) + '</p></div></details>';
+      }).join('') + '</section>' : '';
+    var usageTags = (rec.usage_tags && rec.usage_tags.length)
+      ? '<p class="usage-tags">' + rec.usage_tags.slice(0, 8).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' : '';
+
+    /* ⑯ 관련 상품 */
     var related = ITEMS.filter(function (x) {
       return x.id !== it.id && x.cat === it.cat && (x.brand === it.brand || x.series);
     }).slice(0, 4);
@@ -655,110 +1163,138 @@
         .slice(0, 4 - related.length)
         .forEach(function (x) { if (related.indexOf(x) < 0) related.push(x); });
     }
+    var relatedBlock = related.length
+      ? '<section class="section section--last" id="pdp-related"><h2 class="sec-title">함께 보는 상품</h2>' +
+        '<div class="pgrid pgrid-4">' + related.map(productCard).join('') + '</div></section>' : '';
 
-    var quoteMode = !priced || op.inquiry_only;
-    var sumText = esc(optLabel(op)) + ' · ' + pdpState.qty + '개';
+    /* ⑰ 섹션 순서 (프리셋 section_order 반영, 없는 키는 기본 순서) */
+    var blocks = {
+      highlights: '<section class="section" id="pdp-highlights"><div class="sec-head"><h2 class="sec-title">제품 특장점</h2>' +
+        '<span class="sec-hint">' + Math.min(4, d.highlights.length) + '가지</span></div>' +
+        '<ul class="hl-list">' + hl + '</ul>' + slotA + '</section>',
+      dimension: '<section class="section" id="pdp-dim">' + dimBlock + '</section>',
+      usage: useBlock ? '<section class="section" id="pdp-usage">' + useBlock + '</section>' : '',
+      specs: '<section class="section" id="pdp-specs">' +
+        '<h2 class="sec-title">상세 스펙 · 재질</h2>' + compare + heatMat + specTable + '</section>',
+      detail_extra: v2DetailSections(rec.detail_sections, d, it, preset),
+      story: story,
+      care: '<section class="section" id="pdp-care">' + careBlock + '</section>',
+      faq: faq,
+      shipping: '<section class="section" id="pdp-shipping">' + shipBlock + '</section>',
+      related: relatedBlock
+    };
+    /* 탭(상품정보·특장점·규격·치수·배송·교환)의 순서와 본문이 어긋나지 않도록
+       프리셋의 section_order 는 팔레트·도해 테마에만 쓰고, 본문은 정본 순서로 둔다. */
+    var canonical = ['highlights', 'detail_extra', 'dimension', 'usage', 'specs', 'story', 'care', 'faq', 'shipping', 'related'];
+    var seq = [];
+    canonical.forEach(function (k) { if (blocks[k] && seq.indexOf(k) < 0) seq.push(k); });
+    var body = seq.map(function (k) { return blocks[k]; }).join('');
+
+    var specAnchor = blocks.dimension ? 'pdp-dim' : 'pdp-specs';
+    var tabBtn = function (target, label) {
+      return '<button type="button" class="pdp-tab" data-act="tab" data-target="' + target + '">' + label + '</button>';
+    };
 
     return '<div class="wrap crumbs"><a href="#/">홈</a><span>/</span>' +
         '<a href="#/c/' + it.cat + '">' + esc(CAT_LABEL[it.cat] || '상품') + '</a><span>/</span><span>' + esc(d.name) + '</span></div>' +
 
-      '<div class="page-wrap pdp-page">' +
-        /* ① 갤러리 */
-        '<section class="section gallery">' +
-          '<button type="button" class="main-photo" data-act="zoom" aria-label="사진 크게 보기">' +
-            photoTag(itemPhoto({ img: shot, fallback: it.fallback, cat: it.cat }), d.name, '', false, '(max-width: 760px) 100vw, 560px') +
-            '<span class="photo-count">' + (pdpState.shot + 1) + ' / ' + d.gallery.length + '</span>' +
-          '</button>' +
-          thumbs +
-        '</section>' +
+      '<div class="page-wrap pdp-page"' + v2StyleAttr(preset) + '>' +
+        '<nav class="pdp-tabs" aria-label="상품 정보 목차">' +
+          tabBtn('pdp-info', '상품정보') + tabBtn('pdp-highlights', '특장점') +
+          tabBtn(specAnchor, '규격·치수') + tabBtn('pdp-shipping', '배송·교환') +
+        '</nav>' +
 
-        /* ② 브랜드·이름·카피·배지·가격 */
-        '<section class="section head">' +
-          (d.brand ? '<p class="brand-label"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' : '') +
-          '<h1>' + esc(d.name) + '</h1>' +
-          (d.subtitle ? '<p class="tagline">' + esc(d.subtitle) + '</p>' : '') +
-          '<div class="badge-row">' + badges + '</div>' +
-          '<div class="price-box">' +
-            (priced
-              ? '<p class="price-sale">' + wasText(op) + money(op.price) + '<span class="price-unit">/ ' + esc(op.unit || '개') + '</span>' + offText(op) + '</p>' +
-                '<p class="price-sub">' + (discountRate(op) ? '정가 ' + money(op.original_price) + '에서 ' + discountRate(op) + '% 할인한 판매가입니다. ' : '') +
-                '부가세 포함 판매가입니다. 규격·수량에 따라 달라질 수 있습니다.<br>업소 대량 주문은 견적으로 안내드립니다.</p>'
-              : '<p class="price-sale is-quote">판매가 별도 안내</p>' +
-                '<p class="price-sub">규격과 수량을 알려주시면 단가와 납기를 안내드립니다.<br>대표전화 051-892-8930</p>') +
+        '<section class="pdp-hero" id="pdp-info" aria-labelledby="pdpTitle">' +
+          '<div class="hero-media">' +
+            '<div class="gallery">' +
+              '<button type="button" class="main-photo" data-act="zoom" aria-label="사진 크게 보기">' +
+                photoTag(shot.src, d.name + ' — ' + shot.cap, '', false, '(max-width: 760px) 100vw, 520px') +
+                '<span class="photo-count">' + (pdpState.shot + 1) + ' / ' + gallery.length + '</span>' +
+              '</button>' +
+              '<div class="gallery-cap"><b>' + esc(shot.cap) + '</b><span>' + esc(shot.tag) + '</span></div>' +
+              thumbs +
+            '</div>' +
           '</div>' +
-          mascotCard('규격과 수량을 알려주시면 단가와 납기를 확인해 안내드립니다.', BRAND.mascotSubject + ' 고른 상품') +
-        '</section>' +
 
-        /* ③ 규격·수량 */
-        '<section class="section" id="options">' +
-          '<h2 class="sec-title">규격 선택 <span class="sec-count">' + d.options.length + '종</span></h2>' +
-          '<form class="pdp-form" id="pdpForm" data-id="' + it.id + '">' +
-            '<div class="option-grid">' + opts + '</div>' +
-            '<div class="qty-row"><span class="qty-label">수량</span>' +
-              '<div class="qty">' +
-                '<button type="button" data-act="qty" data-d="-1" aria-label="수량 줄이기">−</button>' +
-                '<input type="number" id="pdpQty" name="qty" value="' + pdpState.qty + '" min="1" max="99" inputmode="numeric" aria-label="수량">' +
-                '<button type="button" data-act="qty" data-d="1" aria-label="수량 늘리기">+</button>' +
+          '<div class="hero-buy">' +
+            (d.brand ? '<p class="brand-label"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' : '') +
+            '<h1 class="prod-title" id="pdpTitle">' + esc(d.name) + '</h1>' +
+            (d.subtitle ? '<p class="tagline">' + esc(d.subtitle) + '</p>' : '') +
+            usageTags +
+            '<div class="badge-row" style="--bc:' + Math.max(3, Math.min(5, badgeList.length)) + '" role="list">' + badges + '</div>' +
+            priceBox +
+            '<div class="trust-strip">' + pdpIcon('building') +
+              '<span>' + (BRAND.key === 'grandcook' ? '그랜드쿡 공식몰 · 매일 쓰는 주방기물의 표준' : '2001년부터 부산 본사 직접 출고') + '</span></div>' +
+
+            '<div class="opt-block">' +
+              '<div class="sec-head"><h2 class="sec-title">규격 · 구성 선택</h2>' +
+                '<span class="sec-hint">' + d.options.length + '종</span></div>' +
+              '<div class="option-grid" role="group" aria-label="규격 선택">' + opts + '</div>' +
+              '<div class="opt-row"><span class="qty-label">수량</span>' +
+                '<div class="qty">' +
+                  '<button type="button" data-act="qty" data-d="-1" aria-label="수량 줄이기">−</button>' +
+                  '<input type="number" id="pdpQty" name="qty" value="' + pdpState.qty + '" min="1" max="99" inputmode="numeric" aria-label="수량">' +
+                  '<button type="button" data-act="qty" data-d="1" aria-label="수량 늘리기">+</button>' +
+                '</div>' +
               '</div>' +
+              '<p class="opt-note" id="pdpNote">' + esc(optLabel(op)) + (op.size_note && op.size_note !== optLabel(op) ? ' · ' + esc(op.size_note) : '') + '</p>' +
+              '<p class="sel-summary" aria-live="polite"><span>' + sumText + '</span><b id="pdpTotal">' + (priced ? money(total) : '견적 안내') + '</b></p>' +
+              '<div class="buy-cta" role="group" aria-label="구매·견적">' + cta + '</div>' +
             '</div>' +
-            '<p class="sel-summary" aria-live="polite">선택 ' + sumText + '<b>' + (priced ? money(total) : '견적 안내') + '</b></p>' +
-            '<div class="pdp-actions">' +
-              '<button class="btn btn-line" type="submit" name="action" value="cart">장바구니</button>' +
-              '<button class="btn btn-dark" type="submit" name="action" value="now">' + (quoteMode ? '견적 요청' : '바로 주문') + '</button>' +
-            '</div>' +
-          '</form>' +
+            pdpMascot('규격과 수량을 알려주시면 단가와 납기를 확인해 안내드립니다.', BRAND.mascotName + ' 고른 상품') +
+          '</div>' +
         '</section>' +
 
-        /* ④ 특장점 */
-        '<section class="section" id="highlights">' +
-          '<h2 class="sec-title">제품 특장점</h2>' +
-          '<ul class="hl-list">' + d.highlights.map(highlightCard).join('') + '</ul>' +
+        '<section class="brand-banner" aria-label="브랜드 안내">' +
+          '<div class="bb-inner">' +
+            '<div class="bb-top"><span class="bb-badge"><img src="' + BRAND.mascotSmall + '" alt="" width="24" height="24" loading="lazy" decoding="async"><b>' + esc(BRAND.mascotName) + '</b></span>' +
+              '<span class="bb-kicker">' + esc(BB.kicker) + '</span></div>' +
+            '<h2 class="bb-head">' + esc(BB.head) + '</h2>' +
+            '<p class="bb-sub">' + esc(BB.sub) + '</p>' +
+            '<ul class="kpi-row">' + kpi + '</ul>' +
+          '</div>' +
         '</section>' +
 
-        /* ⑤ 규격·재질 */
-        '<section class="section" id="specs">' +
-          '<h2 class="sec-title">규격 · 재질</h2>' + compare + specTable +
-          '<p class="pnote">확인되지 않은 재질·원산지 정보는 표시하지 않습니다. 정확한 수치는 담당자에게 확인해 주세요.</p>' +
-        '</section>' +
+        slotB + body +
 
-        /* ⑥ 주의사항 */
-        '<section class="section" id="caution">' +
-          '<h2 class="sec-title">사용 시 주의사항</h2>' +
-          '<ul class="caution-list">' + d.caution.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
-          policyBox('세척 · 보관 요령', '<p>사용 후 중성세제로 씻고 물기를 완전히 말린 뒤 보관해 주세요. 겹쳐 보관할 때는 젖은 상태로 두지 마세요.</p><p>제품에 동봉된 설명서가 우선합니다.</p>', true) +
-          mascotCard('주방 도구는 씻고 말리는 것만으로도 수명이 크게 달라집니다.', BRAND.mascotName + '의 관리 팁') +
-        '</section>' +
-
-        /* ⑦ 배송·교환·B2B */
-        '<section class="section section--last" id="shipping">' +
-          '<h2 class="sec-title">배송 · 교환 안내</h2>' +
-          policyBox('배송 안내', shipRows, true) +
-          policyBox('교환 · 환불 안내', returnBody, false) +
-          policyBox('B2B 대량 · 정기 납품', b2bBody, false) +
-          mascotCard('전화 051-892-8930 · 평일 08:30–17:30<br>' + esc(BRAND.email), BRAND.mascotName + '에게 문의하기') +
-        '</section>' +
-
-        (related.length ? '<section class="section"><h2 class="sec-title">함께 보는 상품</h2><div class="pgrid pgrid-4">' +
-          related.map(productCard).join('') + '</div></section>' : '') +
-      '</div>' +
-
-      /* 하단 고정 바 */
-      '<div class="bottom-bar" role="group" aria-label="구매 동작">' +
-        '<div class="bar-sum"><span>' + sumText + '</span><b>' + (priced ? money(total) : '견적 안내') + '</b></div>' +
-        '<div class="bar-btns">' +
-          '<button class="btn btn-line" type="button" data-act="bar-cart">장바구니</button>' +
-          (quoteMode
-            ? '<button class="btn btn-bronze" type="button" data-act="bar-quote">B2B 견적 문의</button>'
-            : '<button class="btn btn-dark" type="button" data-act="bar-buy">바로 주문</button>') +
+        '<div class="bottom-bar" role="group" aria-label="구매 동작">' +
+          '<div class="bar-sum"><span>' + sumText + '</span><b>' + (priced ? money(total) : '견적 안내') + '</b></div>' +
+          '<div class="bar-btns">' + cta + '</div>' +
         '</div>' +
       '</div>';
   }
 
-  function highlightCard(h) {
-    var title = typeof h === 'string' ? '' : h.title;
-    var body = typeof h === 'string' ? h : (h.desc || '');
-    return '<li class="hl-card">' + (title ? '<p class="hl-title">' + esc(title) + '</p>' : '') +
-      '<p class="hl-body">' + esc(body) + '</p></li>';
+  /* 스티키 탭·하단 바 상태 (PDP 렌더 뒤 1회 호출) */
+  function pdpBind() {
+    try {
+      var head = $('#shopHeader');
+      var tabs = $('.pdp-tabs');
+      var style = document.documentElement.style;
+      if (style && style.setProperty) {
+        style.setProperty('--head-h', ((head && head.offsetHeight) || 0) + 'px');
+        style.setProperty('--pdp-tab-h', ((tabs && tabs.offsetHeight) || 0) + 'px');
+      }
+      pdpScroll();
+    } catch (e) { /* 브라우저 밖(점검 스크립트)에서는 무시 */ }
+  }
+  function pdpScroll() {
+    if (!document.body || !document.body.classList || !document.body.classList.contains('on-pdp')) return;
+    if (typeof getComputedStyle !== 'function') return;
+    var y = window.scrollY || 0;
+    document.body.classList.toggle('bar-on', y > 240);
+    var tabs = $$('.pdp-tab');
+    if (!tabs.length) return;
+    var probe = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 0) +
+      (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pdp-tab-h')) || 0) + 24;
+    var ids = tabs.map(function (t) { return t.dataset.target; });
+    var cur = ids[0], best = -1e9;
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var top = el.getBoundingClientRect().top;
+      if (top - probe <= 0 && top > best) { best = top; cur = id; }
+    });
+    tabs.forEach(function (t) { t.setAttribute('aria-current', t.dataset.target === cur ? 'true' : 'false'); });
   }
 
   function notFound() {
@@ -1336,6 +1872,22 @@
     } else if (act === 'filter-reset') {
       ui = { cat: ui.cat, q: '', brand: '', sort: 'photo', photoOnly: false, shown: SHOT_PAGE };
       go('#/c/' + ui.cat);
+    } else if (act === 'optv') {
+      var yv = window.scrollY;
+      pdpState.oi = Number(t.dataset.i);
+      pdpState.qty = 1;
+      render(true);
+      window.scrollTo(0, yv);
+    } else if (act === 'tab') {
+      var tid = t.dataset.target;
+      var tel = document.getElementById(tid);
+      if (tel) {
+        var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 0;
+        var th = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pdp-tab-h')) || 0;
+        var top = tel.getBoundingClientRect().top + window.scrollY - hh - th + 1;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        $$('.pdp-tab').forEach(function (x) { x.setAttribute('aria-current', x.dataset.target === tid ? 'true' : 'false'); });
+      }
     } else if (act === 'opt') {
       var y = window.scrollY;
       pdpState.oi = Number(t.value);
@@ -1472,7 +2024,9 @@
   window.addEventListener('scroll', function () {
     var h = $('#shopHeader');
     if (h) h.classList.toggle('scrolled', window.scrollY > 8);
+    pdpScroll();
   }, { passive: true });
+  window.addEventListener('resize', function () { if (document.body.classList.contains('on-pdp')) pdpBind(); });
 
   /* ── 브랜드 반영 ──────────────────────────────────────── */
   function applyBrand() {
@@ -1609,6 +2163,8 @@
     }
 
     document.body.classList.toggle('on-pdp', parts[0] === 'p' || parts[0] === 'product');
+    if (parts[0] === 'p' || parts[0] === 'product') pdpBind();
+    else document.body.classList.remove('bar-on');
     syncCartUI();
     var fb = $('#filterBody');
     if (fb && window.matchMedia('(max-width: 900px)').matches) fb.classList.remove('open');
@@ -1727,8 +2283,9 @@
       .then(function (sets) {
         var n = mergeDetailSets(sets);
         if (n) { ITEMS.forEach(function (it) { it._x = null; }); render(); }
+        v2LoadAssets();
       })
-      .catch(function () { /* 상세 파일이 없으면 카탈로그 기본 정보로 표시 */ });
+      .catch(function () { /* 상세 파일이 없으면 카탈로그 기본 정보로 표시 */ v2LoadAssets(); });
   }
 
   /* ── 시작 ─────────────────────────────────────────────── */

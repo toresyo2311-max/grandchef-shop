@@ -1,0 +1,489 @@
+{
+  "version": "2.0",
+  "updated": "2026-11-28",
+  "owner": "3번(@jin_3)",
+  "description": "그랑쉐프몰 V2 상세페이지 비주얼 프리셋. 카테고리·브랜드·재질로 기본 프리셋을 고르고, 상품 레코드의 visual_preset이 있으면 그것이 우선한다. 값은 CSS 변수 이름과 1:1로 대응한다(--gc-bg, --gc-accent …).",
+  "default": "clean_paper",
+  "resolve_order": [
+    "record.visual_preset",
+    "by_brand",
+    "by_category",
+    "by_material_family",
+    "default"
+  ],
+  "palette_keys": [
+    "bg",
+    "surface",
+    "surface2",
+    "ink",
+    "inkSoft",
+    "inkMute",
+    "accent",
+    "accentSoft",
+    "line",
+    "ok",
+    "warn"
+  ],
+  "section_kinds": [
+    "hero",
+    "options",
+    "highlights",
+    "dimension",
+    "specs",
+    "story",
+    "usage",
+    "care",
+    "faq",
+    "related"
+  ],
+  "presets": {
+    "clean_paper": {
+      "label": "기본 지면형",
+      "mood": "도록처럼 정보를 먼저 보여 주는 기본형. 사진과 규격이 주인공이다.",
+      "palette": {
+        "bg": "#f7f3ec",
+        "surface": "#ffffff",
+        "surface2": "#fbf8f3",
+        "ink": "#191714",
+        "inkSoft": "#514c44",
+        "inkMute": "#8b8377",
+        "accent": "#a9824f",
+        "accentSoft": "#f1ece2",
+        "line": "rgba(25,23,20,.13)",
+        "ok": "#3f6b4a",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "serif",
+        "scale": "normal",
+        "title_weight": 600
+      },
+      "hero": {
+        "layout": "split",
+        "image_ratio": "4:5",
+        "badge_style": "outline"
+      },
+      "section_order": [
+        "hero",
+        "options",
+        "highlights",
+        "dimension",
+        "specs",
+        "story",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 14
+      },
+      "chips": {
+        "heat": "outline",
+        "material": "card",
+        "radius": 12
+      }
+    },
+    "steel_atelier": {
+      "label": "스테인리스 아틀리에",
+      "mood": "차갑고 단정한 회색 지면. 스테인리스·업소 주방기물의 위생감을 살린다.",
+      "palette": {
+        "bg": "#f4f4f2",
+        "surface": "#ffffff",
+        "surface2": "#f0f1ef",
+        "ink": "#15181a",
+        "inkSoft": "#47504f",
+        "inkMute": "#818b89",
+        "accent": "#5d6f6c",
+        "accentSoft": "#e7ecea",
+        "line": "rgba(21,24,26,.14)",
+        "ok": "#3f6b4a",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "sans",
+        "scale": "compact",
+        "title_weight": 700
+      },
+      "hero": {
+        "layout": "full",
+        "image_ratio": "1:1",
+        "badge_style": "solid"
+      },
+      "section_order": [
+        "hero",
+        "options",
+        "specs",
+        "dimension",
+        "highlights",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 10
+      },
+      "chips": {
+        "heat": "solid",
+        "material": "card",
+        "radius": 10
+      }
+    },
+    "warm_cookware": {
+      "label": "따뜻한 조리기구",
+      "mood": "크림 바탕에 구리빛 포인트. 알루미늄·코팅 팬처럼 매일 쓰는 조리기구에 맞춘다.",
+      "palette": {
+        "bg": "#fbf5ec",
+        "surface": "#ffffff",
+        "surface2": "#fdf8f1",
+        "ink": "#201a13",
+        "inkSoft": "#5a4c3d",
+        "inkMute": "#93836f",
+        "accent": "#b8742f",
+        "accentSoft": "#f6e8d6",
+        "line": "rgba(32,26,19,.13)",
+        "ok": "#4a6b45",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "serif",
+        "scale": "large",
+        "title_weight": 600
+      },
+      "hero": {
+        "layout": "split",
+        "image_ratio": "3:2",
+        "badge_style": "outline"
+      },
+      "section_order": [
+        "hero",
+        "options",
+        "highlights",
+        "dimension",
+        "story",
+        "specs",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 16
+      },
+      "chips": {
+        "heat": "outline",
+        "material": "card",
+        "radius": 14
+      }
+    },
+    "charcoal_fire": {
+      "label": "숯불·화로",
+      "mood": "먹색 지면에 불씨색 포인트. 숯·화로·그릴 제품은 도식을 어두운 변형으로 그린다.",
+      "palette": {
+        "bg": "#211f1c",
+        "surface": "#2a2724",
+        "surface2": "#302c28",
+        "ink": "#f1ece2",
+        "inkSoft": "#d6cdbd",
+        "inkMute": "#a3988a",
+        "accent": "#c9743a",
+        "accentSoft": "#3a332c",
+        "line": "rgba(241,236,226,.16)",
+        "ok": "#8fae7f",
+        "warn": "#d98a62"
+      },
+      "typography": {
+        "display": "serif",
+        "scale": "large",
+        "title_weight": 500
+      },
+      "hero": {
+        "layout": "full",
+        "image_ratio": "4:5",
+        "badge_style": "solid"
+      },
+      "section_order": [
+        "hero",
+        "highlights",
+        "dimension",
+        "story",
+        "specs",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "dark",
+        "show_caption": true,
+        "corner_radius": 14
+      },
+      "chips": {
+        "heat": "solid",
+        "material": "card",
+        "radius": 12
+      }
+    },
+    "clay_table": {
+      "label": "흙과 상차림",
+      "mood": "모래색 바탕에 흙빛 포인트. 도자기·뚝배기·그릇의 질감을 앞세운다.",
+      "palette": {
+        "bg": "#f7f1e6",
+        "surface": "#fffdf8",
+        "surface2": "#f5eee1",
+        "ink": "#231d17",
+        "inkSoft": "#5c5145",
+        "inkMute": "#96897a",
+        "accent": "#9c5a3c",
+        "accentSoft": "#f0e2d4",
+        "line": "rgba(35,29,23,.13)",
+        "ok": "#4f6b46",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "serif",
+        "scale": "normal",
+        "title_weight": 500
+      },
+      "hero": {
+        "layout": "inset",
+        "image_ratio": "1:1",
+        "badge_style": "outline"
+      },
+      "section_order": [
+        "hero",
+        "story",
+        "options",
+        "highlights",
+        "dimension",
+        "specs",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 18
+      },
+      "chips": {
+        "heat": "outline",
+        "material": "card",
+        "radius": 14
+      }
+    },
+    "wood_dining": {
+      "label": "원목 상차림",
+      "mood": "밝은 나무색 지면. 수저·도마·원목 도구처럼 손에 쥐는 물건에 맞춘다.",
+      "palette": {
+        "bg": "#f8f3ea",
+        "surface": "#ffffff",
+        "surface2": "#f6efe2",
+        "ink": "#221c14",
+        "inkSoft": "#5b4f40",
+        "inkMute": "#948674",
+        "accent": "#8a6a3c",
+        "accentSoft": "#efe4d2",
+        "line": "rgba(34,28,20,.13)",
+        "ok": "#4c6a43",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "serif",
+        "scale": "normal",
+        "title_weight": 600
+      },
+      "hero": {
+        "layout": "split",
+        "image_ratio": "3:2",
+        "badge_style": "outline"
+      },
+      "section_order": [
+        "hero",
+        "highlights",
+        "options",
+        "specs",
+        "dimension",
+        "care",
+        "story",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 14
+      },
+      "chips": {
+        "heat": "outline",
+        "material": "card",
+        "radius": 12
+      }
+    },
+    "pro_kitchen": {
+      "label": "업소 주방",
+      "mood": "정보 밀도를 높인 실무형. 규격·수량·납기를 빨리 확인하는 B2B 고객용.",
+      "palette": {
+        "bg": "#f3f2ef",
+        "surface": "#ffffff",
+        "surface2": "#ecebe7",
+        "ink": "#16181a",
+        "inkSoft": "#4a4f52",
+        "inkMute": "#868b8e",
+        "accent": "#4c5a63",
+        "accentSoft": "#e3e8ea",
+        "line": "rgba(22,24,26,.15)",
+        "ok": "#3f6b4a",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "sans",
+        "scale": "compact",
+        "title_weight": 700
+      },
+      "hero": {
+        "layout": "split",
+        "image_ratio": "1:1",
+        "badge_style": "solid"
+      },
+      "section_order": [
+        "hero",
+        "specs",
+        "dimension",
+        "options",
+        "highlights",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 8
+      },
+      "chips": {
+        "heat": "solid",
+        "material": "inline",
+        "radius": 8
+      }
+    },
+    "appliance_tech": {
+      "label": "주방가전",
+      "mood": "깨끗한 흰 바탕에 차분한 청회색 포인트. 가전은 전원·열원 표기를 또렷하게.",
+      "palette": {
+        "bg": "#f5f7f8",
+        "surface": "#ffffff",
+        "surface2": "#eef2f4",
+        "ink": "#151a1d",
+        "inkSoft": "#455055",
+        "inkMute": "#7f8b91",
+        "accent": "#3f6a7d",
+        "accentSoft": "#e2edf1",
+        "line": "rgba(21,26,29,.14)",
+        "ok": "#3f6b4a",
+        "warn": "#a4452f"
+      },
+      "typography": {
+        "display": "sans",
+        "scale": "normal",
+        "title_weight": 700
+      },
+      "hero": {
+        "layout": "full",
+        "image_ratio": "4:5",
+        "badge_style": "solid"
+      },
+      "section_order": [
+        "hero",
+        "highlights",
+        "specs",
+        "dimension",
+        "usage",
+        "care",
+        "faq",
+        "related"
+      ],
+      "diagram": {
+        "theme": "light",
+        "show_caption": true,
+        "corner_radius": 16
+      },
+      "chips": {
+        "heat": "solid",
+        "material": "card",
+        "radius": 12
+      }
+    }
+  },
+  "by_category": {
+    "pot": "warm_cookware",
+    "pan": "warm_cookware",
+    "kettle": "warm_cookware",
+    "mug": "clay_table",
+    "plate": "clay_table",
+    "cutlery": "wood_dining",
+    "tool": "wood_dining",
+    "storage": "steel_atelier",
+    "living": "clean_paper",
+    "pro": "pro_kitchen",
+    "appliance": "appliance_tech"
+  },
+  "by_brand": {
+    "PN풍년": "steel_atelier",
+    "키친아트": "clean_paper",
+    "해피콜": "warm_cookware",
+    "테팔": "warm_cookware",
+    "퀸센스": "warm_cookware",
+    "키친프리": "clean_paper",
+    "키친플라워": "wood_dining",
+    "토스코(TOSCO)": "warm_cookware",
+    "대원경금속": "warm_cookware",
+    "영진알루미늄": "warm_cookware",
+    "화성연료": "charcoal_fire",
+    "띄움": "clean_paper",
+    "제니얼": "clean_paper",
+    "리빙코리아": "clean_paper",
+    "리빙온": "appliance_tech",
+    "쿡스넷": "pro_kitchen",
+    "한성": "pro_kitchen",
+    "로이첸": "clay_table",
+    "페나테스": "steel_atelier",
+    "진성울트라": "pro_kitchen",
+    "이라이프": "clean_paper",
+    "홈즈": "clean_paper",
+    "레디큐": "clean_paper",
+    "영수인터내셔널": "clean_paper",
+    "동복무역": "clean_paper",
+    "천성": "clean_paper"
+  },
+  "by_material_family": {
+    "stainless": "steel_atelier",
+    "aluminum": "warm_cookware",
+    "coating": "warm_cookware",
+    "cast_iron": "charcoal_fire",
+    "charcoal": "charcoal_fire",
+    "ceramic": "clay_table",
+    "wood": "wood_dining",
+    "glass": "clean_paper",
+    "silicone": "clean_paper",
+    "plastic": "clean_paper",
+    "paper": "clean_paper",
+    "fabric": "clean_paper",
+    "metal": "steel_atelier"
+  },
+  "by_usage_tag": {
+    "업소용": "pro_kitchen",
+    "가정용": "clean_paper",
+    "캠핑": "charcoal_fire",
+    "선물": "clay_table",
+    "대량납품": "pro_kitchen"
+  },
+  "notes": [
+    "brand 값이 비어 있는 19품목은 by_category로 떨어진다.",
+    "by_brand는 상세 데이터의 실제 브랜드 표기 26개를 모두 덮는다. 내부 관리용 표기는 쓰지 않는다.",
+    "diagram.theme=dark 프리셋(charcoal_fire)은 v2-dimension-svg.js의 opts.theme:'dark'와 함께 쓴다."
+  ]
+}

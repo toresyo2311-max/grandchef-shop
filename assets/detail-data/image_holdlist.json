@@ -1,0 +1,54 @@
+{
+  "version": "2026-11-29",
+  "source": "5번(@jin_5) QA팀 1차 검수 · 2번(@jin_2) 경유 전달",
+  "note": "실물 확인·재생성 전까지 이번 배포에서 노출하지 않는 이미지. 파일은 남겨 두되 로더가 쓰지 않는다.",
+  "hold": [
+    {
+      "path": "assets/img/presets/override/happycall_hp-starry-pot-20_lid-rim.webp",
+      "kind": "track_b",
+      "reason": "트랙 B #1027(hp-starry-pot-20) — 유리뚜껑 너머 얼룩 노출. 실물 확인 전 노출 보류",
+      "release_when": "7번 재촬영본 도착"
+    },
+    {
+      "path": "assets/img/products/26/hs_11.jpg",
+      "kind": "step0",
+      "reason": "Step 0 hs_11 — 7번 재보정 중",
+      "release_when": "7번 수정본 도착"
+    },
+    {
+      "path": "assets/img/products/26/hs_11-320.webp",
+      "kind": "step0",
+      "reason": "Step 0 hs_11 파생 — 7번 재보정 중",
+      "release_when": "7번 수정본 도착"
+    },
+    {
+      "path": "assets/img/products/26/hs_11-400.webp",
+      "kind": "step0",
+      "reason": "Step 0 hs_11 파생 — 7번 재보정 중",
+      "release_when": "7번 수정본 도착"
+    },
+    {
+      "path": "assets/img/products/16/8809870750044.jpg",
+      "kind": "step0",
+      "reason": "Step 0 8809870750044 — 7번 재보정 중",
+      "release_when": "7번 수정본 도착"
+    },
+    {
+      "path": "assets/img/products/16/8809870750044-320.webp",
+      "kind": "step0",
+      "reason": "Step 0 8809870750044 파생 — 7번 재보정 중",
+      "release_when": "7번 수정본 도착"
+    },
+    {
+      "path": "assets/img/products/16/8809870750044-400.webp",
+      "kind": "step0",
+      "reason": "Step 0 8809870750044 파생 — 7번 재보정 중",
+      "release_when": "7번 수정본 도착"
+    }
+  ],
+  "checked_no_occurrence": [
+    { "id": "a30", "result": "46+7 scene 패키지에서 사용되지 않음(visual_slots·item_preset_map 참조 0건)" },
+    { "id": "a31", "result": "사용되지 않음" },
+    { "id": "a35", "result": "사용되지 않음" }
+  ]
+}

@@ -1,0 +1,1373 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-29",
+  "field_contract": {
+    "preset_field": "image_preset",
+    "slot_field": "slot_key",
+    "ui_theme_file_separate": "visual_presets.json"
+  },
+  "fallback_order": [
+    "tier1_code_override",
+    "tier2_brand_category",
+    "tier3_category_sub_slot",
+    "tier3_category_default"
+  ],
+  "asset_summary": {
+    "track_a_scenes": 28,
+    "track_b_details": 25,
+    "total_slots": 79,
+    "tier2_brand_slots": 11,
+    "tier3_category_slots": 68
+  },
+  "slots": {
+    "pot/ss-two-handle": {
+      "preset_key": "pot/ss-two-handle",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/ss-tall": {
+      "preset_key": "pot/ss-tall",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/jeongol": {
+      "preset_key": "pot/jeongol",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/ceramic-pot": {
+      "preset_key": "pot/ceramic-pot",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/ss-single": {
+      "preset_key": "pot/ss-single",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a03",
+        "webp": "track_a_scenes/a03_pot_noodle.webp",
+        "jpg": "track_a_scenes/a03_pot_noodle.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/ramen": {
+      "preset_key": "pot/ramen",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a03",
+        "webp": "track_a_scenes/a03_pot_noodle.webp",
+        "jpg": "track_a_scenes/a03_pot_noodle.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/yang-eun": {
+      "preset_key": "pot/yang-eun",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a03",
+        "webp": "track_a_scenes/a03_pot_noodle.webp",
+        "jpg": "track_a_scenes/a03_pot_noodle.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/steamer": {
+      "preset_key": "pot/steamer",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a04",
+        "webp": "track_a_scenes/a04_pot_steam.webp",
+        "jpg": "track_a_scenes/a04_pot_steam.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/pressure": {
+      "preset_key": "pot/pressure",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a05",
+        "webp": "track_a_scenes/a05_pot_pressure.webp",
+        "jpg": "track_a_scenes/a05_pot_pressure.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/ttukbaegi": {
+      "preset_key": "pot/ttukbaegi",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a06",
+        "webp": "track_a_scenes/a06_pot_ttukbaegi.webp",
+        "jpg": "track_a_scenes/a06_pot_ttukbaegi.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pot/default": {
+      "preset_key": "pot/default",
+      "tier": 3,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/fry-coated": {
+      "preset_key": "pan/fry-coated",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/fry-ss": {
+      "preset_key": "pan/fry-ss",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/fry-large": {
+      "preset_key": "pan/fry-large",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/eggroll": {
+      "preset_key": "pan/eggroll",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/gungjung": {
+      "preset_key": "pan/gungjung",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/square-grill": {
+      "preset_key": "pan/square-grill",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a07",
+        "webp": "track_a_scenes/a07_pan_grill.webp",
+        "jpg": "track_a_scenes/a07_pan_grill.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/grill-plate": {
+      "preset_key": "pan/grill-plate",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a07",
+        "webp": "track_a_scenes/a07_pan_grill.webp",
+        "jpg": "track_a_scenes/a07_pan_grill.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/wok": {
+      "preset_key": "pan/wok",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a08",
+        "webp": "track_a_scenes/a08_wok_stirfry.webp",
+        "jpg": "track_a_scenes/a08_wok_stirfry.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pan/default": {
+      "preset_key": "pan/default",
+      "tier": 3,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "kettle/ss": {
+      "preset_key": "kettle/ss",
+      "tier": 3,
+      "category": "kettle",
+      "scene": {
+        "track_a_id": "a09",
+        "webp": "track_a_scenes/a09_kettle_tea.webp",
+        "jpg": "track_a_scenes/a09_kettle_tea.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "kettle/aluminum": {
+      "preset_key": "kettle/aluminum",
+      "tier": 3,
+      "category": "kettle",
+      "scene": {
+        "track_a_id": "a09",
+        "webp": "track_a_scenes/a09_kettle_tea.webp",
+        "jpg": "track_a_scenes/a09_kettle_tea.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "kettle/default": {
+      "preset_key": "kettle/default",
+      "tier": 3,
+      "category": "kettle",
+      "scene": {
+        "track_a_id": "a09",
+        "webp": "track_a_scenes/a09_kettle_tea.webp",
+        "jpg": "track_a_scenes/a09_kettle_tea.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "mug/melamine-pp": {
+      "preset_key": "mug/melamine-pp",
+      "tier": 3,
+      "category": "mug",
+      "scene": {
+        "track_a_id": "a10",
+        "webp": "track_a_scenes/a10_mug_cafe.webp",
+        "jpg": "track_a_scenes/a10_mug_cafe.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "mug/ss": {
+      "preset_key": "mug/ss",
+      "tier": 3,
+      "category": "mug",
+      "scene": {
+        "track_a_id": "a10",
+        "webp": "track_a_scenes/a10_mug_cafe.webp",
+        "jpg": "track_a_scenes/a10_mug_cafe.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "mug/aluminum": {
+      "preset_key": "mug/aluminum",
+      "tier": 3,
+      "category": "mug",
+      "scene": {
+        "track_a_id": "a11",
+        "webp": "track_a_scenes/a11_glass_wine.webp",
+        "jpg": "track_a_scenes/a11_glass_wine.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "mug/default": {
+      "preset_key": "mug/default",
+      "tier": 3,
+      "category": "mug",
+      "scene": {
+        "track_a_id": "a10",
+        "webp": "track_a_scenes/a10_mug_cafe.webp",
+        "jpg": "track_a_scenes/a10_mug_cafe.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "plate/ss": {
+      "preset_key": "plate/ss",
+      "tier": 3,
+      "category": "plate",
+      "scene": {
+        "track_a_id": "a12",
+        "webp": "track_a_scenes/a12_plate_hansang.webp",
+        "jpg": "track_a_scenes/a12_plate_hansang.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "plate/aluminum": {
+      "preset_key": "plate/aluminum",
+      "tier": 3,
+      "category": "plate",
+      "scene": {
+        "track_a_id": "a13",
+        "webp": "track_a_scenes/a13_plate_banquet.webp",
+        "jpg": "track_a_scenes/a13_plate_banquet.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "plate/default": {
+      "preset_key": "plate/default",
+      "tier": 3,
+      "category": "plate",
+      "scene": {
+        "track_a_id": "a12",
+        "webp": "track_a_scenes/a12_plate_hansang.webp",
+        "jpg": "track_a_scenes/a12_plate_hansang.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "cutlery/ss": {
+      "preset_key": "cutlery/ss",
+      "tier": 3,
+      "category": "cutlery",
+      "scene": {
+        "track_a_id": "a14",
+        "webp": "track_a_scenes/a14_cutlery_setting.webp",
+        "jpg": "track_a_scenes/a14_cutlery_setting.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "cutlery/lacquer": {
+      "preset_key": "cutlery/lacquer",
+      "tier": 3,
+      "category": "cutlery",
+      "scene": {
+        "track_a_id": "a15",
+        "webp": "track_a_scenes/a15_cutlery_ottchil.webp",
+        "jpg": "track_a_scenes/a15_cutlery_ottchil.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "cutlery/lacquer-spoon": {
+      "preset_key": "cutlery/lacquer-spoon",
+      "tier": 3,
+      "category": "cutlery",
+      "scene": {
+        "track_a_id": "a15",
+        "webp": "track_a_scenes/a15_cutlery_ottchil.webp",
+        "jpg": "track_a_scenes/a15_cutlery_ottchil.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "cutlery/bamboo": {
+      "preset_key": "cutlery/bamboo",
+      "tier": 3,
+      "category": "cutlery",
+      "scene": {
+        "track_a_id": "a26",
+        "webp": "track_a_scenes/a26_disposable_picnic.webp",
+        "jpg": "track_a_scenes/a26_disposable_picnic.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "cutlery/default": {
+      "preset_key": "cutlery/default",
+      "tier": 3,
+      "category": "cutlery",
+      "scene": {
+        "track_a_id": "a14",
+        "webp": "track_a_scenes/a14_cutlery_setting.webp",
+        "jpg": "track_a_scenes/a14_cutlery_setting.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/knife-scissors": {
+      "preset_key": "tool/knife-scissors",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a16",
+        "webp": "track_a_scenes/a16_board_knife.webp",
+        "jpg": "track_a_scenes/a16_board_knife.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/board": {
+      "preset_key": "tool/board",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a16",
+        "webp": "track_a_scenes/a16_board_knife.webp",
+        "jpg": "track_a_scenes/a16_board_knife.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/turner-tongs": {
+      "preset_key": "tool/turner-tongs",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a17",
+        "webp": "track_a_scenes/a17_tongs_shears.webp",
+        "jpg": "track_a_scenes/a17_tongs_shears.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/ladle": {
+      "preset_key": "tool/ladle",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/colander": {
+      "preset_key": "tool/colander",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/bowl": {
+      "preset_key": "tool/bowl",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a19",
+        "webp": "track_a_scenes/a19_mixing_bowl.webp",
+        "jpg": "track_a_scenes/a19_mixing_bowl.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/utensil-etc": {
+      "preset_key": "tool/utensil-etc",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/mortar": {
+      "preset_key": "tool/mortar",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a16",
+        "webp": "track_a_scenes/a16_board_knife.webp",
+        "jpg": "track_a_scenes/a16_board_knife.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/silicone": {
+      "preset_key": "tool/silicone",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/wood-spoon": {
+      "preset_key": "tool/wood-spoon",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/cover-holder": {
+      "preset_key": "tool/cover-holder",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "tool/default": {
+      "preset_key": "tool/default",
+      "tier": 3,
+      "category": "tool",
+      "scene": {
+        "track_a_id": "a18",
+        "webp": "track_a_scenes/a18_ladle_strainer.webp",
+        "jpg": "track_a_scenes/a18_ladle_strainer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "storage/ss": {
+      "preset_key": "storage/ss",
+      "tier": 3,
+      "category": "storage",
+      "scene": {
+        "track_a_id": "a21",
+        "webp": "track_a_scenes/a21_airtight.webp",
+        "jpg": "track_a_scenes/a21_airtight.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "storage/plastic-silicone": {
+      "preset_key": "storage/plastic-silicone",
+      "tier": 3,
+      "category": "storage",
+      "scene": {
+        "track_a_id": "a20",
+        "webp": "track_a_scenes/a20_sauce_bottle.webp",
+        "jpg": "track_a_scenes/a20_sauce_bottle.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "storage/default": {
+      "preset_key": "storage/default",
+      "tier": 3,
+      "category": "storage",
+      "scene": {
+        "track_a_id": "a21",
+        "webp": "track_a_scenes/a21_airtight.webp",
+        "jpg": "track_a_scenes/a21_airtight.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/grill-torch": {
+      "preset_key": "living/grill-torch",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a22",
+        "webp": "track_a_scenes/a22_bbq_charcoal.webp",
+        "jpg": "track_a_scenes/a22_bbq_charcoal.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/charcoal-fuel": {
+      "preset_key": "living/charcoal-fuel",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a22",
+        "webp": "track_a_scenes/a22_bbq_charcoal.webp",
+        "jpg": "track_a_scenes/a22_bbq_charcoal.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/home-organize": {
+      "preset_key": "living/home-organize",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a23",
+        "webp": "track_a_scenes/a23_lunchbox.webp",
+        "jpg": "track_a_scenes/a23_lunchbox.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/kitchen-rack": {
+      "preset_key": "living/kitchen-rack",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a24",
+        "webp": "track_a_scenes/a24_shelf.webp",
+        "jpg": "track_a_scenes/a24_shelf.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/cleaning-cloth": {
+      "preset_key": "living/cleaning-cloth",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a25",
+        "webp": "track_a_scenes/a25_sink_clean.webp",
+        "jpg": "track_a_scenes/a25_sink_clean.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/trash-bin": {
+      "preset_key": "living/trash-bin",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a25",
+        "webp": "track_a_scenes/a25_sink_clean.webp",
+        "jpg": "track_a_scenes/a25_sink_clean.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/life-etc": {
+      "preset_key": "living/life-etc",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a24",
+        "webp": "track_a_scenes/a24_shelf.webp",
+        "jpg": "track_a_scenes/a24_shelf.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "living/default": {
+      "preset_key": "living/default",
+      "tier": 3,
+      "category": "living",
+      "scene": {
+        "track_a_id": "a24",
+        "webp": "track_a_scenes/a24_shelf.webp",
+        "jpg": "track_a_scenes/a24_shelf.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pro/tray": {
+      "preset_key": "pro/tray",
+      "tier": 3,
+      "category": "pro",
+      "scene": {
+        "track_a_id": "a27",
+        "webp": "track_a_scenes/a27_pro_bain.webp",
+        "jpg": "track_a_scenes/a27_pro_bain.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pro/utensils": {
+      "preset_key": "pro/utensils",
+      "tier": 3,
+      "category": "pro",
+      "scene": {
+        "track_a_id": "a27",
+        "webp": "track_a_scenes/a27_pro_bain.webp",
+        "jpg": "track_a_scenes/a27_pro_bain.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pro/fryer-basket": {
+      "preset_key": "pro/fryer-basket",
+      "tier": 3,
+      "category": "pro",
+      "scene": {
+        "track_a_id": "a27",
+        "webp": "track_a_scenes/a27_pro_bain.webp",
+        "jpg": "track_a_scenes/a27_pro_bain.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "pro/default": {
+      "preset_key": "pro/default",
+      "tier": 3,
+      "category": "pro",
+      "scene": {
+        "track_a_id": "a27",
+        "webp": "track_a_scenes/a27_pro_bain.webp",
+        "jpg": "track_a_scenes/a27_pro_bain.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "appliance/airfryer": {
+      "preset_key": "appliance/airfryer",
+      "tier": 3,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "appliance/ricecooker": {
+      "preset_key": "appliance/ricecooker",
+      "tier": 3,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "appliance/electric-kettle": {
+      "preset_key": "appliance/electric-kettle",
+      "tier": 3,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "appliance/burner-grill": {
+      "preset_key": "appliance/burner-grill",
+      "tier": 3,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "appliance/etc": {
+      "preset_key": "appliance/etc",
+      "tier": 3,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "appliance/default": {
+      "preset_key": "appliance/default",
+      "tier": 3,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/pn-pot": {
+      "preset_key": "brand/pn-pot",
+      "tier": 2,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a05",
+        "webp": "track_a_scenes/a05_pot_pressure.webp",
+        "jpg": "track_a_scenes/a05_pot_pressure.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/pn_8805353176066_stainless-body.webp",
+        "jpg": "track_b_crops/pn_8805353176066_stainless-body.jpg",
+        "detail_point": "브러시드 스텐 몸체·유리뚜껑 테두리·찜판 타공"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/pn-pan": {
+      "preset_key": "brand/pn-pan",
+      "tier": 2,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/pn_8805353172884_lattice-coating.webp",
+        "jpg": "track_b_crops/pn_8805353172884_lattice-coating.jpg",
+        "detail_point": "격자 코팅 패턴·리벳 손잡이"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/happycall-pot": {
+      "preset_key": "brand/happycall-pot",
+      "tier": 2,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/happycall_hp-starry-pot-20_lid-rim.webp",
+        "jpg": "track_b_crops/happycall_hp-starry-pot-20_lid-rim.jpg",
+        "detail_point": "뚜껑 손잡이·유리 테두리·브랜드 각인"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/happycall-pan": {
+      "preset_key": "brand/happycall-pan",
+      "tier": 2,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/happycall_hp-solid-frypan-26_diamond-ring.webp",
+        "jpg": "track_b_crops/happycall_hp-solid-frypan-26_diamond-ring.jpg",
+        "detail_point": "다이아몬드 코팅 링·리벳 결합부"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/tefal-pot": {
+      "preset_key": "brand/tefal-pot",
+      "tier": 2,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/tefal_3168430310094_handle-grip.webp",
+        "jpg": "track_b_crops/tefal_3168430310094_handle-grip.jpg",
+        "detail_point": "유리뚜껑 테두리·용량 눈금·손잡이 결합부"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/tefal-pan": {
+      "preset_key": "brand/tefal-pan",
+      "tier": 2,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/tefal_3168430352827_rivet-coating.webp",
+        "jpg": "track_b_crops/tefal_3168430352827_rivet-coating.jpg",
+        "detail_point": "손잡이 리벳·티어드롭 코팅"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/kitchenflower-pot": {
+      "preset_key": "brand/kitchenflower-pot",
+      "tier": 2,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/kitchenflower-pan": {
+      "preset_key": "brand/kitchenflower-pan",
+      "tier": 2,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a01",
+        "webp": "track_a_scenes/a01_pan_saute.webp",
+        "jpg": "track_a_scenes/a01_pan_saute.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/kitchenflower-appliance": {
+      "preset_key": "brand/kitchenflower-appliance",
+      "tier": 2,
+      "category": "appliance",
+      "scene": {
+        "track_a_id": "a28",
+        "webp": "track_a_scenes/a28_appliance_airfryer.webp",
+        "jpg": "track_a_scenes/a28_appliance_airfryer.jpg"
+      },
+      "detail": null,
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/tosco-pot": {
+      "preset_key": "brand/tosco-pot",
+      "tier": 2,
+      "category": "pot",
+      "scene": {
+        "track_a_id": "a02",
+        "webp": "track_a_scenes/a02_pot_stew.webp",
+        "jpg": "track_a_scenes/a02_pot_stew.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/tosco_8809463470359_handle-rivet.webp",
+        "jpg": "track_b_crops/tosco_8809463470359_handle-rivet.jpg",
+        "detail_point": "핸들 리벳 결합부·뚜껑 테두리"
+      },
+      "size_guide": null,
+      "care_banner": null
+    },
+    "brand/tosco-pan": {
+      "preset_key": "brand/tosco-pan",
+      "tier": 2,
+      "category": "pan",
+      "scene": {
+        "track_a_id": "a08",
+        "webp": "track_a_scenes/a08_wok_stirfry.webp",
+        "jpg": "track_a_scenes/a08_wok_stirfry.jpg"
+      },
+      "detail": {
+        "webp": "track_b_crops/tosco_8809436744081_jeonpan-surface.webp",
+        "jpg": "track_b_crops/tosco_8809436744081_jeonpan-surface.jpg",
+        "detail_point": "전판 스펙클 코팅·테두리"
+      },
+      "size_guide": null,
+      "care_banner": null
+    }
+  },
+  "track_b_code_overrides": {
+    "8809463470359": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pot",
+      "code": "8809463470359",
+      "file_webp": "track_b_crops/tosco_8809463470359_handle-rivet.webp",
+      "file_jpg": "track_b_crops/tosco_8809463470359_handle-rivet.jpg",
+      "detail_point": "핸들 리벳 결합부·뚜껑 테두리"
+    },
+    "8809016412416": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pot",
+      "code": "8809016412416",
+      "file_webp": "track_b_crops/tosco_8809016412416_steamer-clip.webp",
+      "file_jpg": "track_b_crops/tosco_8809016412416_steamer-clip.jpg",
+      "detail_point": "2단 찜솥 손잡이 클립·단 결합부"
+    },
+    "8809016412409": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pot",
+      "code": "8809016412416",
+      "file_webp": "track_b_crops/tosco_8809016412416_steamer-clip.webp",
+      "file_jpg": "track_b_crops/tosco_8809016412416_steamer-clip.jpg",
+      "detail_point": "2단 찜솥 손잡이 클립·단 결합부"
+    },
+    "8809016412423": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pot",
+      "code": "8809016412416",
+      "file_webp": "track_b_crops/tosco_8809016412416_steamer-clip.webp",
+      "file_jpg": "track_b_crops/tosco_8809016412416_steamer-clip.jpg",
+      "detail_point": "2단 찜솥 손잡이 클립·단 결합부"
+    },
+    "8809436744081": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pan",
+      "code": "8809436744081",
+      "file_webp": "track_b_crops/tosco_8809436744081_jeonpan-surface.webp",
+      "file_jpg": "track_b_crops/tosco_8809436744081_jeonpan-surface.jpg",
+      "detail_point": "전판 스펙클 코팅·테두리"
+    },
+    "8809016415561": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pro",
+      "code": "8809016415561",
+      "file_webp": "track_b_crops/tosco_8809016415561_perforation.webp",
+      "file_jpg": "track_b_crops/tosco_8809016415561_perforation.jpg",
+      "detail_point": "타공 쟁반 타공 패턴·모서리"
+    },
+    "8809016415578": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pro",
+      "code": "8809016415561",
+      "file_webp": "track_b_crops/tosco_8809016415561_perforation.webp",
+      "file_jpg": "track_b_crops/tosco_8809016415561_perforation.jpg",
+      "detail_point": "타공 쟁반 타공 패턴·모서리"
+    },
+    "8809016416308": {
+      "brand": "TOSCO",
+      "brand_slug": "tosco",
+      "category": "pot",
+      "code": "8809016416308",
+      "file_webp": "track_b_crops/tosco_8809016416308_guksot-coating.webp",
+      "file_jpg": "track_b_crops/tosco_8809016416308_guksot-coating.jpg",
+      "detail_point": "국솥 코팅 표면·손잡이 결합부"
+    },
+    "8805353176066": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pot",
+      "code": "8805353176066",
+      "file_webp": "track_b_crops/pn_8805353176066_stainless-body.webp",
+      "file_jpg": "track_b_crops/pn_8805353176066_stainless-body.jpg",
+      "detail_point": "브러시드 스텐 몸체·유리뚜껑 테두리·찜판 타공"
+    },
+    "8805353172884": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pan",
+      "code": "8805353172884",
+      "file_webp": "track_b_crops/pn_8805353172884_lattice-coating.webp",
+      "file_jpg": "track_b_crops/pn_8805353172884_lattice-coating.jpg",
+      "detail_point": "격자 코팅 패턴·리벳 손잡이"
+    },
+    "8805353172877": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pan",
+      "code": "8805353172884",
+      "file_webp": "track_b_crops/pn_8805353172884_lattice-coating.webp",
+      "file_jpg": "track_b_crops/pn_8805353172884_lattice-coating.jpg",
+      "detail_point": "격자 코팅 패턴·리벳 손잡이"
+    },
+    "8805353166654": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pan",
+      "code": "8805353166654",
+      "file_webp": "track_b_crops/pn_8805353166654_grill-slot.webp",
+      "file_jpg": "track_b_crops/pn_8805353166654_grill-slot.jpg",
+      "detail_point": "그릴 홈 표면·테두리"
+    },
+    "8805353158550": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pot",
+      "code": "8805353158550",
+      "file_webp": "track_b_crops/pn_8805353158550_glass-lid-knob.webp",
+      "file_jpg": "track_b_crops/pn_8805353158550_glass-lid-knob.jpg",
+      "detail_point": "유리뚜껑 손잡이·레드 몸체 라인"
+    },
+    "8805353179777": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pot",
+      "code": "8805353179777",
+      "file_webp": "track_b_crops/pn_8805353179777_pressure-valve.webp",
+      "file_jpg": "track_b_crops/pn_8805353179777_pressure-valve.jpg",
+      "detail_point": "압력추·밸브 손잡이"
+    },
+    "8805353179753": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pot",
+      "code": "8805353179777",
+      "file_webp": "track_b_crops/pn_8805353179777_pressure-valve.webp",
+      "file_jpg": "track_b_crops/pn_8805353179777_pressure-valve.jpg",
+      "detail_point": "압력추·밸브 손잡이"
+    },
+    "8805353179760": {
+      "brand": "PN풍년",
+      "brand_slug": "pn",
+      "category": "pot",
+      "code": "8805353179777",
+      "file_webp": "track_b_crops/pn_8805353179777_pressure-valve.webp",
+      "file_jpg": "track_b_crops/pn_8805353179777_pressure-valve.jpg",
+      "detail_point": "압력추·밸브 손잡이"
+    },
+    "3168430310094": {
+      "brand": "테팔",
+      "brand_slug": "tefal",
+      "category": "pot",
+      "code": "3168430310094",
+      "file_webp": "track_b_crops/tefal_3168430310094_handle-grip.webp",
+      "file_jpg": "track_b_crops/tefal_3168430310094_handle-grip.jpg",
+      "detail_point": "유리뚜껑 테두리·용량 눈금·손잡이 결합부"
+    },
+    "3168430313514": {
+      "brand": "테팔",
+      "brand_slug": "tefal",
+      "category": "pot",
+      "code": "3168430313514",
+      "file_webp": "track_b_crops/tefal_3168430313514_twin-handle.webp",
+      "file_jpg": "track_b_crops/tefal_3168430313514_twin-handle.jpg",
+      "detail_point": "양손 손잡이·유리뚜껑 테두리"
+    },
+    "3168430352827": {
+      "brand": "테팔",
+      "brand_slug": "tefal",
+      "category": "pan",
+      "code": "3168430352827",
+      "file_webp": "track_b_crops/tefal_3168430352827_rivet-coating.webp",
+      "file_jpg": "track_b_crops/tefal_3168430352827_rivet-coating.jpg",
+      "detail_point": "손잡이 리벳·티어드롭 코팅"
+    },
+    "3168430352834": {
+      "brand": "테팔",
+      "brand_slug": "tefal",
+      "category": "pan",
+      "code": "3168430352827",
+      "file_webp": "track_b_crops/tefal_3168430352827_rivet-coating.webp",
+      "file_jpg": "track_b_crops/tefal_3168430352827_rivet-coating.jpg",
+      "detail_point": "손잡이 리벳·티어드롭 코팅"
+    },
+    "3168430241473": {
+      "brand": "테팔",
+      "brand_slug": "tefal",
+      "category": "tool",
+      "code": "3168430241473",
+      "file_webp": "track_b_crops/tefal_3168430241473_pivot-screw.webp",
+      "file_jpg": "track_b_crops/tefal_3168430241473_pivot-screw.jpg",
+      "detail_point": "가위 축·톱니 결합부"
+    },
+    "3168430241435": {
+      "brand": "테팔",
+      "brand_slug": "tefal",
+      "category": "tool",
+      "code": "3168430241435",
+      "file_webp": "track_b_crops/tefal_3168430241435_blade-bolster.webp",
+      "file_jpg": "track_b_crops/tefal_3168430241435_blade-bolster.jpg",
+      "detail_point": "식도 블레이드·볼스터 결합부"
+    },
+    "8809161184466": {
+      "brand": "해피콜",
+      "brand_slug": "happycall",
+      "category": "pan",
+      "code": "8809161184466",
+      "file_webp": "track_b_crops/happycall_hp-solid-frypan-26_diamond-ring.webp",
+      "file_jpg": "track_b_crops/happycall_hp-solid-frypan-26_diamond-ring.jpg",
+      "detail_point": "다이아몬드 코팅 링·리벳 결합부"
+    },
+    "8809161171558": {
+      "brand": "해피콜",
+      "brand_slug": "happycall",
+      "category": "pan",
+      "code": "8809161171558",
+      "file_webp": "track_b_crops/happycall_8809161171558_edge-seam.webp",
+      "file_jpg": "track_b_crops/happycall_8809161171558_edge-seam.jpg",
+      "detail_point": "양면팬 테두리 이음·코팅"
+    },
+    "8809161184251": {
+      "brand": "해피콜",
+      "brand_slug": "happycall",
+      "category": "pan",
+      "code": "8809161184251",
+      "file_webp": "track_b_crops/happycall_8809161184251_glass-lid.webp",
+      "file_jpg": "track_b_crops/happycall_8809161184251_glass-lid.jpg",
+      "detail_point": "유리뚜껑 손잡이·도트 코팅"
+    },
+    "hp-graphene-pan-28": {
+      "brand": "해피콜",
+      "brand_slug": "happycall",
+      "category": "pan",
+      "code": "hp-graphene-pan-28",
+      "file_webp": "track_b_crops/happycall_hp-graphene-pan-28_wood-grip.webp",
+      "file_jpg": "track_b_crops/happycall_hp-graphene-pan-28_wood-grip.jpg",
+      "detail_point": "우드 손잡이 그립·결합부"
+    },
+    "hp-starry-pot-20": {
+      "brand": "해피콜",
+      "brand_slug": "happycall",
+      "category": "pot",
+      "code": "hp-starry-pot-20",
+      "file_webp": "track_b_crops/happycall_hp-starry-pot-20_lid-rim.webp",
+      "file_jpg": "track_b_crops/happycall_hp-starry-pot-20_lid-rim.jpg",
+      "detail_point": "뚜껑 손잡이·유리 테두리·브랜드 각인"
+    },
+    "8809403570019": {
+      "brand": "대원경금속",
+      "brand_slug": "daewon",
+      "category": "kettle",
+      "code": "8809403570019",
+      "file_webp": "track_b_crops/daewon_8809403570019_spout-joint.webp",
+      "file_jpg": "track_b_crops/daewon_8809403570019_spout-joint.jpg",
+      "detail_point": "주둥이·손잡이 리벳 결합부"
+    },
+    "8809403570347": {
+      "brand": "대원경금속",
+      "brand_slug": "daewon",
+      "category": "pot",
+      "code": "8809403570347",
+      "file_webp": "track_b_crops/daewon_8809403570347_handle-lug.webp",
+      "file_jpg": "track_b_crops/daewon_8809403570347_handle-lug.jpg",
+      "detail_point": "들통 손잡이 고리·테두리"
+    },
+    "8809403570316": {
+      "brand": "대원경금속",
+      "brand_slug": "daewon",
+      "category": "pot",
+      "code": "8809403570316",
+      "file_webp": "track_b_crops/daewon_8809403570316_handle-rivet.webp",
+      "file_jpg": "track_b_crops/daewon_8809403570316_handle-rivet.jpg",
+      "detail_point": "전골 손잡이 리벳·테두리"
+    },
+    "8809403570248": {
+      "brand": "대원경금속",
+      "brand_slug": "daewon",
+      "category": "pot",
+      "code": "8809403570248",
+      "file_webp": "track_b_crops/daewon_8809403570248_handle-joint.webp",
+      "file_jpg": "track_b_crops/daewon_8809403570248_handle-joint.jpg",
+      "detail_point": "편수 손잡이 연결부·뚜껑 테두리"
+    },
+    "8809403570170": {
+      "brand": "대원경금속",
+      "brand_slug": "daewon",
+      "category": "pot",
+      "code": "8809403570170",
+      "file_webp": "track_b_crops/daewon_8809403570170_rim-rivet.webp",
+      "file_jpg": "track_b_crops/daewon_8809403570170_rim-rivet.jpg",
+      "detail_point": "양은 테두리·손잡이 리벳"
+    }
+  }
+}

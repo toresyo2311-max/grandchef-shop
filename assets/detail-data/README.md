@@ -57,3 +57,38 @@
   내부 관리용 표기(`직영거래처`)와 유통 거래처명(`와우예스굳`)은 비우며 화면에서도 표시하지 않습니다.
 - 확인되지 않은 재질·원산지·열원은 비워 둡니다(추정 금지).
 - 번역투·개발자 용어 대신 일반 쇼핑몰에서 쓰는 문장으로 씁니다.
+
+## V2 확장 (2026-11-28, 3번)
+
+V1.1의 11개 필드를 그대로 두고, 아래 필드를 더할 수 있습니다. 규격서는 `notes/grandchef_detail_schema_v2.json`,
+검증은 `python3 work/validate_grandchef_detail_v2.py --all` 로 합니다. 기존 1,317품목은 확장 필드 없이 그대로 통과합니다.
+
+| 필드 | 형 | 설명 |
+|---|---|---|
+| `schema_version` | `"2.0"` | 확장 필드를 쓸 때 적습니다 |
+| `visual_preset` | 문자열 | `visual_presets.json`의 프리셋 키. 없으면 브랜드→카테고리→재질 순으로 자동 선택 |
+| `hero_images` | 배열 | 상단 사진. 문자열 경로 또는 `{src, alt, caption}` |
+| `detail_sections` | 배열 | `kind`(feature·spec_compare·dimension·usage·care·story·gallery·size_guide) + `title` + 본문 |
+| `story_blocks` | 배열 | `{title, body, image?, align?}` |
+| `usage_tags` | 배열 | 쓰임 태그(업소용·가정용·캠핑·선물 …) |
+| `faq` | 배열 | `{q, a}` |
+
+- `detail_sections`에서 `dimension_from_specs: true`를 주면 `specs.size`로 치수 도식을 자동으로 넣고,
+  `chips_from_specs: true`는 `specs.material`·`heat_source`로 아이콘 칩을 자동으로 넣습니다.
+- 화면 부품은 `assets/v2-icons.js`(열원·재질)와 `assets/v2-dimension-svg.js`(치수 도식),
+  스타일은 `assets/v2-components.css`입니다. 2026-11-29 V2 상세페이지 배포부터 `index.html`에 연결되어 있습니다.
+
+## 이미지 슬롯 매핑 (2026-11-29)
+
+| 파일 | 만든 곳 | 역할 |
+|---|---|---|
+| `preset_manifest.json` | 7번(@no_7) | 배포된 `assets/img/presets/{slot}/scene.webp` 목록(53종) |
+| `visual_slots.json` | 6번(@jin_6) | 슬롯 계약 79개 — `{slot: {tier, category, scene, detail}}` |
+| `item_preset_map.json` | 6번(@jin_6) | 1,317품목별 `image_preset`·`slot_key`·`detail_asset` |
+| `brand_slug_map.json` | 6번(@jin_6) | 브랜드명 → `brand_slug` (tier2 키) |
+| `asset_manifest.json` | 3번 생성기 | 로더가 실제로 쓰는 파일 목록(`scene_files`·`detail_files`·`product_files`) |
+| `image_holdlist.json` | 5번 QA | 노출 보류 이미지와 사유 |
+
+- 로더 순서: `item_preset_map.json` → `image_preset` → `slot_key` → `{category}/default` → `preset_manifest.json`/`asset_manifest.json` 에 있는 파일만 사용.
+- 파일을 추가·교체하면 `python3 tools/build_v2_asset_manifest.py` 로 `asset_manifest.json`을 다시 만듭니다.
+- 보류(`image_holdlist.json`)에 올린 경로는 매니페스트에서 빠지고, 6번 매핑에 남아 있어도 화면에 나오지 않습니다.
