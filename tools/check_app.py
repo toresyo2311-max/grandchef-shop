@@ -145,7 +145,8 @@ def main():
     ids = json.loads(ids)
     for pid in ids:
         html = render(ctx, '#/p/' + pid)
-        assert 'class="pdp' in html, f'{pid} 상세 렌더 실패'
+        assert 'class="page-wrap pdp-page"' in html, f'{pid} 상세 렌더 실패'
+        assert 'bottom-bar' in html and 'spec-table' in html
     print('상세 렌더:', len(ids), '건 통과')
 
     render(ctx, '#/cart')

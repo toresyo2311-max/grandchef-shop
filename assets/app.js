@@ -60,14 +60,21 @@
   }
 
   /* ── 상품 사진 ─────────────────────────────────────────── */
+  var IMG_BASE = SHOP.productImageBase || '';
+  function imgUrl(p) {
+    if (!p) return '';
+    if (/^https?:/i.test(p)) return p;
+    if (IMG_BASE && (p.indexOf('assets/img/products/') === 0 || p.indexOf('assets/img/items/') === 0)) return IMG_BASE + p;
+    return p;
+  }
   function itemPhoto(it) {
     if (it.img) return it.img;
     if (it.fallback) return 'assets/img/items/' + it.fallback + '.jpg';
     return 'assets/products/' + (CAT_IMG[it.cat] || 'cat-01-pot') + '.jpg';
   }
   function photoTag(path, alt, cls, lazy, sizes) {
-    var jpg = path;
-    var webp = /\.jpe?g$/i.test(path) ? path.replace(/\.jpe?g$/i, '-400.webp') : '';
+    var jpg = imgUrl(path);
+    var webp = /\.jpe?g$/i.test(path) ? imgUrl(path.replace(/\.jpe?g$/i, '-400.webp')) : '';
     var src = webp || jpg;
     var srcset = webp ? webp + ' 400w, ' + jpg + ' 800w' : '';
     return '<img class="' + (cls || '') + '" src="' + src + '"' +
@@ -420,26 +427,72 @@
   }
 
   /* ── 상품 상세 ─────────────────────────────────────────── */
+  function mascotCard(text, alt) {
+    return '<div class="mascot-card">' +
+      '<img class="mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(alt || BRAND.mascotAlt) + '" width="240" height="240" loading="lazy" decoding="async">' +
+      '<p class="mascot-body">' + text + '</p>' +
+    '</div>';
+  }
+  function policyBox(title, body, open) {
+    return '<details class="policy-box"' + (open ? ' open' : '') + '><summary>' + esc(title) + '</summary>' +
+      '<div class="policy-body">' + body + '</div></details>';
+  }
+
   function renderPDP(id) {
     var it = BY_ID[id];
     if (!it) return notFound();
     if (pdpState.id !== id) pdpState = { id: id, oi: 0, qty: 1, shot: 0 };
     var d = detailFor(it);
     var op = d.options[pdpState.oi] || d.options[0];
-    var priceNum = typeof op.price === 'number';
-    var total = priceNum ? op.price * pdpState.qty : null;
+    var priced = typeof op.price === 'number';
+    var total = priced ? op.price * pdpState.qty : null;
     var shot = d.gallery[pdpState.shot] || d.gallery[0];
 
-    var thumbs = d.gallery.length > 1 ? '<div class="pdp-thumbs">' + d.gallery.map(function (g, i) {
-      return '<button type="button" class="thumb' + (i === pdpState.shot ? ' on' : '') + '" data-act="shot" data-i="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기">' +
-        photoTag(g, '', '', true, '72px') + '</button>';
+    /* ① 갤러리 */
+    var thumbs = d.gallery.length > 1 ? '<div class="thumb-row">' + d.gallery.map(function (g, i) {
+      return '<button type="button" class="thumb" data-act="shot" data-i="' + i + '"' +
+        (i === pdpState.shot ? ' aria-current="true"' : '') +
+        ' aria-label="사진 ' + (i + 1) + ' 보기">' + photoTag(g, '', '', true, '72px') + '</button>';
     }).join('') + '</div>' : '';
 
-    var opts = d.options.map(function (o, i) {
-      return '<label class="opt"><input type="radio" name="pdpopt" value="' + i + '"' + (i === pdpState.oi ? ' checked' : '') + '>' +
-        '<span>' + esc(o.label) + (typeof o.price === 'number' ? '<small>' + money(o.price) + '</small>' : '') + '</span></label>';
+    /* ② 배지 4슬롯 */
+    var badges = d.badges.slice(0, 4).map(function (b) {
+      return '<span class="badge">' + esc(typeof b === 'string' ? b : b.text) + '</span>';
     }).join('');
 
+    /* ③ 규격 선택 */
+    var opts = d.options.map(function (o, i) {
+      var st = typeof o.price === 'number' ? money(o.price) : '견적';
+      return '<label class="opt-chip"><input type="radio" name="pdpopt" value="' + i + '"' +
+        (i === pdpState.oi ? ' checked' : '') + '>' +
+        '<span class="opt-label">' + esc(o.label) + '</span><span class="opt-price">' + st + '</span></label>';
+    }).join('');
+
+    /* ⑤ 비교표 */
+    var cols = d.options.slice(0, 4);
+    var compare = '';
+    if (cols.length > 1) {
+      compare = '<div class="compare-wrap"><table class="compare-table">' +
+        '<caption class="sr">규격별 비교</caption>' +
+        '<thead><tr><th scope="col">항목</th>' + cols.map(function (o) {
+          return '<th scope="col" class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(o.label) + '</th>';
+        }).join('') + '</tr></thead><tbody>' +
+        '<tr><th scope="row">상품코드</th>' + cols.map(function (o) {
+          return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' + esc(o.code || '—') + '</td>';
+        }).join('') + '</tr>' +
+        '<tr><th scope="row">판매가</th>' + cols.map(function (o) {
+          return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' +
+            (typeof o.price === 'number' ? money(o.price) : '별도 안내') + '</td>';
+        }).join('') + '</tr>' +
+        '<tr><th scope="row">취급</th>' + cols.map(function (o) {
+          return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' +
+            (o.inquiry_only ? '재고 확인' : '판매') + '</td>';
+        }).join('') + '</tr>' +
+        '</tbody></table></div>' +
+        (d.options.length > 4 ? '<p class="pnote">규격 ' + d.options.length + '종 가운데 4종만 표시했습니다. 전체 규격은 위 선택 목록에서 확인하실 수 있습니다.</p>' : '');
+    }
+
+    /* ⑤ 스펙 표 */
     var specRows = [
       ['브랜드', d.brand],
       ['분류', CAT_LABEL[it.cat] || ''],
@@ -454,24 +507,21 @@
     if (sp.material) specRows.push(['재질', sp.material]);
     if (sp.heat_source) specRows.push(['사용 열원', sp.heat_source]);
     if (sp.origin) specRows.push(['제조국', sp.origin]);
+    var specTable = '<table class="spec-table"><caption class="sr">상품 정보</caption><tbody>' +
+      specRows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+      }).join('') + '</tbody></table>';
 
-    var specTable = specRows.map(function (r) {
-      return '<div class="srow"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    /* ⑦ 정책 */
+    var shipRows = d.policy.rows.map(function (r) {
+      return '<p><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>';
     }).join('');
+    var returnBody = '<p>수령 후 7일 이내에 신청하실 수 있으며, 미사용·포장 훼손이 없어야 합니다.</p>' +
+      '<p>상품 불량·오배송은 왕복 배송비를 저희가 부담합니다. 업소용 대형 품목은 설치·사용 흔적이 있으면 반품이 제한될 수 있습니다.</p>' +
+      '<p>문의 051-892-8930 · ' + BRAND.email + '</p>';
+    var b2bBody = '<p>' + esc(SHOP.orderNote) + '</p><p>품목과 수량을 메일로 보내 주시면 영업일 기준으로 회신드립니다.</p>';
 
-    var allOptions = d.options.length > 1
-      ? '<div class="otable-wrap"><table class="otable"><caption class="sr">규격별 상품코드와 가격</caption>' +
-        '<thead><tr><th scope="col">규격</th><th scope="col">상품코드</th><th scope="col">판매가</th></tr></thead><tbody>' +
-        d.options.map(function (o) {
-          return '<tr><td>' + esc(o.label) + '</td><td>' + esc(o.code || '—') + '</td><td>' +
-            (typeof o.price === 'number' ? money(o.price) : '별도 안내') + '</td></tr>';
-        }).join('') + '</tbody></table></div>'
-      : '';
-
-    var policyRows = d.policy.rows.map(function (r) {
-      return '<div class="srow"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-    }).join('');
-
+    /* 관련 상품 */
     var related = ITEMS.filter(function (x) {
       return x.id !== it.id && x.cat === it.cat && (x.brand === it.brand || x.series);
     }).slice(0, 4);
@@ -481,75 +531,108 @@
         .forEach(function (x) { if (related.indexOf(x) < 0) related.push(x); });
     }
 
-    var sectionNav = '<nav class="pdp-nav" aria-label="상품 정보 바로가기">' +
-      '<a href="#info">상품 정보</a><a href="#highlights">특장점</a>' +
-      (allOptions ? '<a href="#options">규격</a>' : '') +
-      (d.gallery.length > 1 ? '<a href="#shots">사진</a>' : '') +
-      '<a href="#caution">사용·관리</a><a href="#shipping">배송·교환</a></nav>';
+    var quoteMode = !priced || op.inquiry_only;
+    var sumText = esc(op.label) + ' · ' + pdpState.qty + '개';
 
     return '<div class="wrap crumbs"><a href="#/">홈</a><span>/</span>' +
         '<a href="#/c/' + it.cat + '">' + esc(CAT_LABEL[it.cat] || '상품') + '</a><span>/</span><span>' + esc(d.name) + '</span></div>' +
-      '<div class="wrap pdp">' +
-        '<div class="pdp-grid">' +
-          '<div class="pdp-media">' +
-            '<button type="button" class="gallery-main" data-act="zoom" aria-label="사진 크게 보기">' +
-              photoTag(itemPhoto({ img: shot, fallback: it.fallback, cat: it.cat }), d.name, '', false, '(max-width: 900px) 100vw, 520px') +
-              '<span class="zoom-hint">크게 보기</span>' +
-            '</button>' +
-            thumbs +
+
+      '<div class="page-wrap pdp-page">' +
+        /* ① 갤러리 */
+        '<section class="section gallery">' +
+          '<button type="button" class="main-photo" data-act="zoom" aria-label="사진 크게 보기">' +
+            photoTag(itemPhoto({ img: shot, fallback: it.fallback, cat: it.cat }), d.name, '', false, '(max-width: 760px) 100vw, 560px') +
+            '<span class="photo-count">' + (pdpState.shot + 1) + ' / ' + d.gallery.length + '</span>' +
+          '</button>' +
+          thumbs +
+        '</section>' +
+
+        /* ② 브랜드·이름·카피·배지·가격 */
+        '<section class="section head">' +
+          '<p class="brand-label"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' +
+          '<h1>' + esc(d.name) + '</h1>' +
+          (d.subtitle ? '<p class="tagline">' + esc(d.subtitle) + '</p>' : '') +
+          '<div class="badge-row">' + badges + '</div>' +
+          '<div class="price-box">' +
+            (priced
+              ? '<p class="price-sale">' + money(op.price) + '<span class="price-unit">/ ' + esc(op.unit || '개') + '</span></p>' +
+                '<p class="price-sub">부가세 포함 판매가입니다. 규격·수량에 따라 달라질 수 있습니다.<br>업소 대량 주문은 견적으로 안내드립니다.</p>'
+              : '<p class="price-sale is-quote">판매가 별도 안내</p>' +
+                '<p class="price-sub">규격과 수량을 알려주시면 단가와 납기를 안내드립니다.<br>대표전화 051-892-8930</p>') +
           '</div>' +
-          '<div class="pdp-info">' +
-            '<p class="pdp-brand"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' +
-            '<h1>' + esc(d.name) + '</h1>' +
-            (d.subtitle ? '<p class="pdp-sub">' + esc(d.subtitle) + '</p>' : '') +
-            '<div class="badges">' + d.badges.map(function (b) { return '<span class="badge">' + esc(b) + '</span>'; }).join('') + '</div>' +
-            '<div class="pdp-price">' +
-              (priceNum
-                ? '<p class="amount">' + money(op.price) + '<span class="unit">/ ' + (op.unit || '개') + '</span></p>'
-                : '<p class="amount quote">판매가 별도 안내</p>') +
-              '<p class="price-note">' + (priceNum
-                ? '표시 금액은 부가세 포함 판매가입니다. 규격·수량에 따라 달라질 수 있습니다.'
-                : '규격과 수량을 확인한 뒤 단가를 안내드립니다. 장바구니에 담아 요청하시면 담당자가 회신드립니다.') + '</p>' +
+          mascotCard(esc(BRAND.name) + '이 고른 주방용품입니다. 규격·수량을 확인해 견적으로 안내드립니다.') +
+        '</section>' +
+
+        /* ③ 규격·수량 */
+        '<section class="section" id="options">' +
+          '<h2 class="sec-title">규격 선택 <span class="sec-count">' + d.options.length + '종</span></h2>' +
+          '<form class="pdp-form" id="pdpForm" data-id="' + it.id + '">' +
+            '<div class="option-grid">' + opts + '</div>' +
+            '<div class="qty-row"><span class="qty-label">수량</span>' +
+              '<div class="qty">' +
+                '<button type="button" data-act="qty" data-d="-1" aria-label="수량 줄이기">−</button>' +
+                '<input type="number" id="pdpQty" name="qty" value="' + pdpState.qty + '" min="1" max="99" inputmode="numeric" aria-label="수량">' +
+                '<button type="button" data-act="qty" data-d="1" aria-label="수량 늘리기">+</button>' +
+              '</div>' +
             '</div>' +
-            '<form class="pdp-form" id="pdpForm" data-id="' + it.id + '">' +
-              '<fieldset class="opt-set"><legend>규격 선택 <span>' + d.options.length + '종</span></legend>' +
-                '<div class="opts">' + opts + '</div></fieldset>' +
-              '<div class="qty-row"><label for="pdpQty">수량</label>' +
-                '<div class="qty">' +
-                  '<button type="button" data-act="qty" data-d="-1" aria-label="수량 줄이기">−</button>' +
-                  '<input type="number" id="pdpQty" name="qty" value="' + pdpState.qty + '" min="1" max="99" inputmode="numeric">' +
-                  '<button type="button" data-act="qty" data-d="1" aria-label="수량 늘리기">+</button>' +
-                '</div>' +
-                '<p class="qty-total" id="pdpTotal">' + (priceNum ? money(total) : '견적 안내') + '</p>' +
-              '</div>' +
-              '<div class="pdp-actions">' +
-                '<button class="btn btn-dark" type="submit" name="action" value="cart" data-act="pdp-cart">장바구니 담기</button>' +
-                '<button class="btn btn-bronze" type="submit" name="action" value="now" data-act="pdp-now">바로 요청서 작성</button>' +
-              '</div>' +
-            '</form>' +
-            '<dl class="pdp-meta">' +
-              '<div><dt>배송</dt><dd>' + esc(d.policy.title) + '</dd></div>' +
-              '<div><dt>계산</dt><dd>세금계산서 발행 · 무통장입금</dd></div>' +
-              '<div><dt>문의</dt><dd>051-892-8930 · ' + BRAND.email + '</dd></div>' +
-            '</dl>' +
-          '</div>' +
-        '</div>' +
-        sectionNav +
-        '<section class="psec" id="info"><h2>상품 정보</h2><dl class="stable">' + specTable + '</dl></section>' +
-        '<section class="psec" id="highlights"><h2>특장점</h2><ul class="hlist">' + d.highlights.map(highlightItem).join('') + '</ul></section>' +
-        (allOptions ? '<section class="psec" id="options"><h2>규격 · 상품코드</h2>' + allOptions + '</section>' : '') +
-        (d.gallery.length > 1 ? '<section class="psec" id="shots"><h2>상품 사진</h2><div class="shot-grid">' +
-          d.gallery.map(function (g, i) { return '<button type="button" class="shot" data-act="zoom" data-i="' + i + '">' +
-            photoTag(g, d.name + ' 사진 ' + (i + 1), '', true, '(max-width: 620px) 45vw, 260px') + '</button>'; }).join('') +
-          '</div></section>' : '') +
-        '<section class="psec" id="caution"><h2>사용 · 관리 안내</h2><ul class="clist">' +
-          d.caution.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
-          '<p class="pnote">제품에 동봉된 설명서가 우선합니다. 확인되지 않은 재질·원산지 정보는 표시하지 않습니다.</p></section>' +
-        '<section class="psec" id="shipping"><h2>배송 · 교환 안내</h2><dl class="stable">' + policyRows + '</dl>' +
-          '<a class="text-link" href="#/guide">전체 배송·교환 안내 보기</a></section>' +
-        (related.length ? '<section class="psec" id="related"><h2>함께 보는 상품</h2><div class="pgrid">' +
+            '<p class="sel-summary" aria-live="polite">선택 ' + sumText + '<b>' + (priced ? money(total) : '견적 안내') + '</b></p>' +
+            '<div class="pdp-actions">' +
+              '<button class="btn btn-line" type="submit" name="action" value="cart">장바구니</button>' +
+              '<button class="btn btn-dark" type="submit" name="action" value="now">' + (quoteMode ? '견적 요청' : '바로 주문') + '</button>' +
+            '</div>' +
+          '</form>' +
+        '</section>' +
+
+        /* ④ 특장점 */
+        '<section class="section" id="highlights">' +
+          '<h2 class="sec-title">제품 특장점</h2>' +
+          '<ul class="hl-list">' + d.highlights.map(highlightCard).join('') + '</ul>' +
+        '</section>' +
+
+        /* ⑤ 규격·재질 */
+        '<section class="section" id="specs">' +
+          '<h2 class="sec-title">규격 · 재질</h2>' + compare + specTable +
+          '<p class="pnote">확인되지 않은 재질·원산지 정보는 표시하지 않습니다. 정확한 수치는 담당자에게 확인해 주세요.</p>' +
+        '</section>' +
+
+        /* ⑥ 주의사항 */
+        '<section class="section" id="caution">' +
+          '<h2 class="sec-title">사용 시 주의사항</h2>' +
+          '<ul class="caution-list">' + d.caution.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+          policyBox('세척 · 보관 요령', '<p>사용 후 중성세제로 씻고 물기를 완전히 말린 뒤 보관해 주세요. 겹쳐 보관할 때는 젖은 상태로 두지 마세요.</p><p>제품에 동봉된 설명서가 우선합니다.</p>', true) +
+          mascotCard('주방 도구는 씻고 말리는 것만으로도 수명이 크게 달라집니다.') +
+        '</section>' +
+
+        /* ⑦ 배송·교환·B2B */
+        '<section class="section section--last" id="shipping">' +
+          '<h2 class="sec-title">배송 · 교환 안내</h2>' +
+          policyBox('배송 안내', shipRows, true) +
+          policyBox('교환 · 환불 안내', returnBody, false) +
+          policyBox('B2B 대량 · 정기 납품', b2bBody, false) +
+          mascotCard('전화 051-892-8930 · 평일 08:30–17:30<br>' + esc(BRAND.email)) +
+        '</section>' +
+
+        (related.length ? '<section class="section"><h2 class="sec-title">함께 보는 상품</h2><div class="pgrid pgrid-4">' +
           related.map(productCard).join('') + '</div></section>' : '') +
+      '</div>' +
+
+      /* 하단 고정 바 */
+      '<div class="bottom-bar" role="group" aria-label="구매 동작">' +
+        '<div class="bar-sum"><span>' + sumText + '</span><b>' + (priced ? money(total) : '견적 안내') + '</b></div>' +
+        '<div class="bar-btns">' +
+          '<button class="btn btn-line" type="button" data-act="bar-cart">장바구니</button>' +
+          (quoteMode
+            ? '<button class="btn btn-bronze" type="button" data-act="bar-quote">B2B 견적 문의</button>'
+            : '<button class="btn btn-dark" type="button" data-act="bar-buy">바로 주문</button>') +
+        '</div>' +
       '</div>';
+  }
+
+  function highlightCard(h) {
+    var title = typeof h === 'string' ? '' : h.title;
+    var body = typeof h === 'string' ? h : (h.desc || '');
+    return '<li class="hl-card">' + (title ? '<p class="hl-title">' + esc(title) + '</p>' : '') +
+      '<p class="hl-body">' + esc(body) + '</p></li>';
   }
 
   function notFound() {
@@ -600,7 +683,7 @@
     if (el) { el.textContent = n; el.dataset.empty = n === 0 ? 'true' : 'false'; }
     var bar = $('#cartBar');
     if (bar) {
-      var show = n > 0 && !/^#\/(cart|checkout|complete)/.test(location.hash);
+      var show = n > 0 && !/^#\/(cart|checkout|complete)/.test(location.hash) && !/^#\/(p|product)\//.test(location.hash);
       bar.hidden = !show;
       var bc = $('#barCount'), bt = $('#barTotal');
       if (bc) bc.textContent = n;
@@ -1126,6 +1209,14 @@
       if (confirm('장바구니를 비울까요?')) { cart = []; saveCart(); render(true); }
     } else if (act === 'clear-orders') {
       if (confirm('이 브라우저에 저장된 내역을 모두 지울까요?')) { orders = []; writeJSON(ORDER_KEY, orders); render(); }
+    } else if (act === 'bar-cart' || act === 'bar-buy' || act === 'bar-quote') {
+      var cur = BY_ID[pdpState.id];
+      if (!cur) return;
+      var cd = detailFor(cur);
+      var co = cd.options[pdpState.oi] || cd.options[0];
+      addToCart(cur.id, co.key, pdpState.qty);
+      if (act === 'bar-buy') go('#/checkout');
+      if (act === 'bar-quote') go('#/checkout');
     } else if (act === 'pay') { placeOrder(); }
     else if (act === 'close-modal') { closeModal(); }
     else if (act === 'go-complete') { closeModal(false); go('#/complete/' + t.dataset.no); }
@@ -1298,7 +1389,7 @@
       name: d.name,
       brand: { '@type': 'Brand', name: d.brand },
       sku: it.code || it.id,
-      image: [location.origin + location.pathname.replace(/index\.html$/, '') + itemPhoto(it)],
+      image: [imgUrl(itemPhoto(it))],
       description: d.subtitle,
       offers: {
         '@type': 'Offer',
@@ -1364,6 +1455,7 @@
       setSchema(null);
     }
 
+    document.body.classList.toggle('on-pdp', parts[0] === 'p' || parts[0] === 'product');
     syncCartUI();
     var fb = $('#filterBody');
     if (fb && window.matchMedia('(max-width: 900px)').matches) fb.classList.remove('open');

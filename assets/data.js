@@ -5,6 +5,11 @@
    ※ 원가·마진율·거래처 실명·재무 수치는 어디에도 넣지 않는다.
    ========================================================= */
 window.GC_SHOP = {
+  /* 상품 사진(1,000여 컷, 약 100MB)은 회사소개 사이트에서 직접 불러온다.
+     저장소를 가볍게 두고 카탈로그 사진을 한 곳에서 관리하기 위해서다.
+     사진을 이 저장소에 두려면 tools/build_catalog.py --copy-images 후 빈 문자열로 바꾼다. */
+  productImageBase: 'https://grandchef.co.kr/',
+
   company: {
     name: '(주)그랑쉐프',
     nameEn: 'GRANDCHEF CO., LTD.',
