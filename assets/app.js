@@ -1,585 +1,599 @@
 /* =========================================================
-   그랑쉐프몰 GRANDCHEF MALL — 1차 시안 앱 로직
-   해시 라우팅 · 상품 카탈로그 · 장바구니(localStorage) · 주문서
-   ※ 결제(PG) 미연동: 주문서 저장과 안내 모달까지만 동작합니다.
+   그랑쉐프몰 · 그랜드쿡 — 판매몰 앱
+   해시 라우팅 · 상품 목록/검색 · 상품 상세 · 장바구니 · 주문·견적 요청서
+   ※ 상품 데이터: assets/catalog.js (회사소개 사이트 카탈로그에서 생성)
+   ※ 단가: assets/prices.js / 상세 문구: assets/detail-data/*.json
    ========================================================= */
 (function () {
   'use strict';
 
-  var D = window.GC_DATA;
-  var P = D.products;
-  var CO = D.company;
-  var SHIP = D.shipping;
+  var DATA = window.GC_CATALOG;
+  var ITEMS = (DATA && DATA.items) || [];
+  var CATS = (DATA && DATA.categories) || [];
+  var SHOP = window.GC_SHOP || {};
+  var BRAND = window.GC_BRAND || { name: '그랑쉐프몰', nameEn: 'GRANDCHEF MALL' };
+  var PRICES = window.GC_PRICES || {};
+  var DETAILS = {};
 
-  var CART_KEY = 'gc_cart_v1';
-  var ORDER_KEY = 'gc_orders_v1';
-  var FORM_KEY = 'gc_checkout_v1';
+  var CART_KEY = 'gc_cart_v2';
+  var ORDER_KEY = 'gc_orders_v2';
+  var FORM_KEY = 'gc_checkout_v2';
+  var SHOT_PAGE = 60;
 
-  /* ── 유틸 ─────────────────────────────────────────── */
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  var CAT_LABEL = {}, CAT_ORDER = {}, CAT_DESC = {};
+  CATS.forEach(function (c, i) {
+    CAT_LABEL[c.k] = c.label;
+    CAT_ORDER[c.k] = i;
+    CAT_DESC[c.k] = c.desc || '';
+  });
+  var BY_ID = {};
+  ITEMS.forEach(function (it) { BY_ID[it.id] = it; });
+
+  var CAT_IMG = {
+    pot: 'cat-01-pot', pan: 'cat-02-pan', kettle: 'cat-03-kettle', mug: 'cat-04-mug',
+    plate: 'cat-05-plate', cutlery: 'cat-10-cutlery', tool: 'cat-06-tool',
+    storage: 'cat-07-storage', living: 'cat-08-living', pro: 'pro-01-wok-griddle',
+    appliance: 'cat-09-appliance'
+  };
+
+  /* ── 유틸 ─────────────────────────────────────────────── */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
   function money(n) { return '₩' + Number(n || 0).toLocaleString('ko-KR'); }
-  function readJSON(key, fallback) {
-    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
-    catch (e) { return fallback; }
-  }
-  function writeJSON(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-  }
-  function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
+  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
   function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
-  function todayNo() {
-    var d = new Date();
-    return 'GC' + pad(d.getFullYear() % 100, 2) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) +
-      '-' + pad(Math.floor(Math.random() * 9000) + 1000, 4);
-  }
-  function dateStr(iso) {
-    var d = new Date(iso);
-    return d.getFullYear() + '.' + pad(d.getMonth() + 1, 2) + '.' + pad(d.getDate(), 2) + ' ' +
-      pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2);
+  function readJSON(k, f) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function uniq(a) { var o = [], s = {}; a.forEach(function (x) { if (x && !s[x]) { s[x] = 1; o.push(x); } }); return o; }
+
+  /* 거래처 실명은 화면에 내보내지 않는다 */
+  function brandLabel(name) {
+    if (Object.prototype.hasOwnProperty.call(SHOP.supplierReplace || {}, name)) {
+      return BRAND.supplierLabel || SHOP.supplierReplace[name] || '그랑쉐프 엄선';
+    }
+    return name;
   }
 
-  /* ── 상태 ─────────────────────────────────────────── */
-  var cart = readJSON(CART_KEY, []).filter(function (it) {
-    var p = byId(it.pid);
-    return p && p.options[it.oi] && typeof p.options[it.oi].price === 'number' && it.qty > 0;
-  });
-  var orders = readJSON(ORDER_KEY, []);
-  var savedForm = readJSON(FORM_KEY, {});
-  var ui = { cat: 'all', q: '', sort: 'reco' };
-  var pdpState = { id: null, oi: 0, qty: 1 };
-  var shippingMethod = savedForm.shipping === 'parcel' ? 'parcel' : 'direct';
+  /* ── 상품 사진 ─────────────────────────────────────────── */
+  function itemPhoto(it) {
+    if (it.img) return it.img;
+    if (it.fallback) return 'assets/img/items/' + it.fallback + '.jpg';
+    return 'assets/products/' + (CAT_IMG[it.cat] || 'cat-01-pot') + '.jpg';
+  }
+  function photoTag(path, alt, cls, lazy, sizes) {
+    var jpg = path;
+    var webp = /\.jpe?g$/i.test(path) ? path.replace(/\.jpe?g$/i, '-400.webp') : '';
+    var src = webp || jpg;
+    var srcset = webp ? webp + ' 400w, ' + jpg + ' 800w' : '';
+    return '<img class="' + (cls || '') + '" src="' + src + '"' +
+      (srcset ? ' srcset="' + srcset + '" sizes="' + (sizes || '(max-width: 620px) 45vw, 260px') + '"' : '') +
+      ' width="800" height="800" alt="' + esc(alt || '') + '"' +
+      (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
+  }
 
-  function saveCart() { writeJSON(CART_KEY, cart); syncCartUI(); }
-  function cartCount() { return cart.reduce(function (s, it) { return s + it.qty; }, 0); }
-  function cartLines() {
-    return cart.map(function (it) {
-      var p = byId(it.pid);
-      var op = p.options[it.oi];
-      return { key: it.pid + '::' + it.oi, pid: it.pid, oi: it.oi, qty: it.qty, product: p, option: op, price: op.price, line: op.price * it.qty };
+  /* ── 가격 ─────────────────────────────────────────────── */
+  function priceOfItem(it) {
+    var vals = it.options.map(function (o) { return typeof o.price === 'number' ? o.price : null; })
+      .filter(function (v) { return v !== null; });
+    return vals.length ? Math.min.apply(null, vals) : null;
+  }
+  function anyPriced(it) { return priceOfItem(it) !== null; }
+  function priceText(it) {
+    var min = priceOfItem(it);
+    if (min === null) return '<span class="price-quote">판매가 별도 안내</span>';
+    return '<b>' + money(min) + '</b>' + (it.options.length > 1 ? '<em>부터</em>' : '');
+  }
+  function optionPriceText(o) {
+    return typeof o.price === 'number' ? money(o.price) : '판매가 별도 안내';
+  }
+
+  /* ── 상세 데이터 병합 ─────────────────────────────────── */
+  function detailFor(it) {
+    var d = DETAILS[it.code] || DETAILS[it.id] || {};
+    var gallery = uniq([d.img || '', it.img || ''].concat(d.gallery || [], it.gallery || []));
+    var badges = (d.badges && d.badges.length) ? d.badges.slice() : defaultBadges(it);
+    var hl = d.highlights && d.highlights.length ? d.highlights : defaultHighlights(it);
+    var opts = it.options;
+    if (d.options && d.options.length) {
+      var byCode = {}, byKey = {};
+      d.options.forEach(function (o) { if (o.code) byCode[o.code] = o; if (o.key) byKey[o.key] = o; });
+      opts = opts.map(function (o) {
+        var m = byKey[o.key] || byCode[o.code];
+        if (!m) return o;
+        return {
+          key: o.key, code: o.code, name: o.name,
+          label: m.label || o.label,
+          size_note: m.size_note || o.size_note,
+          price: typeof m.price === 'number' ? m.price : o.price,
+          inquiry_only: m.inquiry_only != null ? m.inquiry_only : o.inquiry_only,
+          img: m.img || o.img
+        };
+      });
+    }
+    return {
+      name: d.name || it.name,
+      brand: brandLabel(d.brand || it.brand),
+      subtitle: d.subtitle || CAT_DESC[it.cat] || '',
+      badges: badges,
+      highlights: hl,
+      specs: d.specs || {},
+      caution: (d.caution && d.caution.length) ? d.caution : (SHOP.care[it.cat] || SHOP.careDefault),
+      gallery: gallery.length ? gallery : [itemPhoto(it)],
+      policy: SHOP.policies[d.shipping_policy_key] || SHOP.policies.direct_busan_parcel,
+      options: opts
+    };
+  }
+  function defaultBadges(it) {
+    var b = [];
+    if (it.options.length > 1) b.push('규격 ' + it.options.length + '종');
+    else if (it.options[0] && it.options[0].size_note) b.push(it.options[0].size_note);
+    if (it.img) b.push('실물 사진');
+    if (it.inquiry_only) b.push('재고 확인 후 발주');
+    return b;
+  }
+  function defaultHighlights(it) {
+    var out = [];
+    if (it.options.length > 1) out.push('규격 ' + it.options.length + '종 가운데 골라 담을 수 있습니다.');
+    out.push('부울경은 화물 직배송, 그 외 지역은 택배로 보냅니다.');
+    out.push('세금계산서 발행과 업소 정기납품을 함께 처리합니다.');
+    if (it.inquiry_only) out.push('재고를 확인한 뒤 발주 일정을 안내드립니다.');
+    return out;
+  }
+  function highlightItem(h) {
+    if (typeof h === 'string') return '<li><p>' + esc(h) + '</p></li>';
+    return '<li><p class="hl-title">' + esc(h.title || '') + '</p>' +
+      (h.desc ? '<p class="hl-desc">' + esc(h.desc) + '</p>' : '') + '</li>';
+  }
+
+  /* ── 검색 ─────────────────────────────────────────────── */
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/후라이팬/g, '프라이팬')
+      .replace(/중화팬|중국팬/g, '웍')
+      .replace(/바트/g, '밧드')
+      .replace(/곰국/g, '곰솥')
+      .replace(/스텐(?!인리스)/g, '스테인리스')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function indexOf(it) {
+    if (it._x) return it._x;
+    var p = [it.name, brandLabel(it.brand), CAT_LABEL[it.cat] || ''];
+    it.options.forEach(function (o) { p.push(o.label, o.name, o.code, o.size_note); });
+    it._x = norm(p.join(' ')).replace(/\s/g, '');
+    it._xn = norm(p.join(' '));
+    return it._x;
+  }
+  function matches(it, q) {
+    if (!q) return true;
+    indexOf(it);
+    var n = norm(q);
+    if (it._xn.indexOf(n) > -1) return true;
+    return it._x.indexOf(n.replace(/\s/g, '')) > -1;
+  }
+
+  /* ── 라우팅 상태 ──────────────────────────────────────── */
+  var ui = { cat: 'all', q: '', brand: '', sort: 'photo', photoOnly: false, shown: SHOT_PAGE };
+  var pdpState = { id: null, oi: 0, qty: 1, shot: 0 };
+
+  function parseHash() {
+    var h = location.hash || '#/';
+    var raw = h.replace(/^#\/?/, '');
+    var qi = raw.indexOf('?');
+    var path = qi >= 0 ? raw.slice(0, qi) : raw;
+    var qs = qi >= 0 ? raw.slice(qi + 1) : '';
+    var params = {};
+    qs.split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      var k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i));
+      params[k] = decodeURIComponent(i < 0 ? '' : kv.slice(i + 1).replace(/\+/g, ' '));
     });
-  }
-  function cartSubtotal() { return cartLines().reduce(function (s, l) { return s + l.line; }, 0); }
-  function shipFee(subtotal, method) {
-    var cfg = SHIP[method] || SHIP.direct;
-    return subtotal >= SHIP.freeOver ? 0 : cfg.fee;
+    return { parts: path.split('/').filter(Boolean), params: params };
   }
 
-  /* ── 공통 조각 ────────────────────────────────────── */
-  function priceLabel(op) {
-    return typeof op.price === 'number' ? money(op.price) : '회원/견적 협의';
-  }
-  function fromPrice(p) {
-    var prices = p.options.map(function (o) { return o.price; }).filter(function (v) { return typeof v === 'number'; });
-    if (!prices.length) return { html: '<b class="quote">회원/견적 협의</b><em>수량·규격 상담</em>' };
-    var min = Math.min.apply(null, prices);
-    var multi = p.options.length > 1;
-    return { html: '<b>' + money(min) + '</b><em>' + (multi ? '시안 예시가 · 최저가 기준' : '시안 예시가') + '</em>' };
-  }
-  function catName(id) { return id === 'biz' ? '업소·식당용' : id === 'home' ? '가정·선물용' : '전체 상품'; }
-
-  function productCard(p) {
-    var f = fromPrice(p);
-    return '' +
-      '<article class="pcard">' +
-        '<a class="pcard-media" href="#/p/' + p.id + '" aria-label="' + esc(p.name) + ' 상세보기">' +
-          '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" width="1100" height="1100">' +
-          '<span class="badge ' + (p.cat === 'biz' ? 'biz' : '') + '">' + catName(p.cat) + '</span>' +
-        '</a>' +
-        '<div class="pcard-body">' +
-          '<p class="pcard-sub">' + esc(p.sub) + '</p>' +
-          '<h3 class="pcard-name"><a href="#/p/' + p.id + '">' + esc(p.name) + '</a></h3>' +
-          '<p class="pcard-spec">' + esc(p.spec) + '</p>' +
-          '<div class="pcard-foot">' +
-            '<span class="price">' + f.html + '</span>' +
-            '<button class="add-btn" data-act="add" data-pid="' + p.id + '" data-oi="0">장바구니 담기</button>' +
-          '</div>' +
-        '</div>' +
-      '</article>';
+  function go(hash) {
+    if (location.hash === hash) { render(); return; }
+    location.hash = hash;
   }
 
-  function filteredProducts() {
-    var q = ui.q.trim().toLowerCase();
-    var list = P.filter(function (p) {
-      if (ui.cat !== 'all' && p.cat !== ui.cat) return false;
-      if (!q) return true;
-      var hay = (p.name + ' ' + p.spec + ' ' + p.sub + ' ' + p.tags).toLowerCase();
-      return hay.indexOf(q) !== -1;
+  /* ── 목록 ─────────────────────────────────────────────── */
+  function filtered() {
+    var q = ui.q.trim();
+    var list = ITEMS.filter(function (it) {
+      if (ui.cat !== 'all' && it.cat !== ui.cat) return false;
+      if (ui.brand && brandLabel(it.brand) !== ui.brand) return false;
+      if (ui.photoOnly && !it.img) return false;
+      if (!matches(it, q)) return false;
+      return true;
     });
-    if (ui.sort === 'low') list.sort(function (a, b) { return minPrice(a) - minPrice(b); });
-    else if (ui.sort === 'high') list.sort(function (a, b) { return minPrice(b) - minPrice(a); });
-    else if (ui.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    if (ui.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    else if (ui.sort === 'brand') list.sort(function (a, b) {
+      var x = brandLabel(a.brand), y = brandLabel(b.brand);
+      return x === y ? a.name.localeCompare(b.name, 'ko') : x.localeCompare(y, 'ko');
+    });
     return list;
   }
-  function minPrice(p) {
-    var prices = p.options.map(function (o) { return o.price; }).filter(function (v) { return typeof v === 'number'; });
-    return prices.length ? Math.min.apply(null, prices) : Infinity;
+
+  function productCard(it) {
+    var d = detailFor(it);
+    var o = d.options[0];
+    var spec = d.options.length > 1
+      ? esc(o.label) + ' 외 ' + (d.options.length - 1) + '규격'
+      : esc(o ? o.label : '');
+    return '<article class="pcard">' +
+      '<a class="pcard-media" href="#/p/' + it.id + '" tabindex="-1" aria-hidden="true">' +
+        photoTag(itemPhoto(it), '', '', true, '(max-width: 620px) 45vw, 260px') +
+      '</a>' +
+      '<div class="pcard-body">' +
+        '<p class="pcard-brand">' + esc(d.brand) + '</p>' +
+        '<h3 class="pcard-name"><a href="#/p/' + it.id + '">' + esc(d.name) + '</a></h3>' +
+        '<p class="pcard-spec">' + spec + '</p>' +
+        '<div class="pcard-foot">' +
+          '<span class="price">' + priceText(Object.assign({}, it, { options: d.options })) + '</span>' +
+          '<button class="add-btn" type="button" data-act="add" data-id="' + it.id + '" data-okey="' + o.key + '">견적 담기</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
   }
 
-  /* ── 홈 ───────────────────────────────────────────── */
+  function categoryChip(k, label, count) {
+    return '<a class="chip' + (ui.cat === k ? ' on' : '') + '" href="#/c/' + k + (ui.q ? '?q=' + encodeURIComponent(ui.q) : '') + '">' +
+      esc(label) + (typeof count === 'number' ? ' <span>' + num(count) + '</span>' : '') + '</a>';
+  }
+
+  function brandOptions() {
+    var count = {};
+    ITEMS.forEach(function (it) { var b = brandLabel(it.brand); count[b] = (count[b] || 0) + 1; });
+    return Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b, 'ko'); })
+      .map(function (b) { return { name: b, count: count[b] }; });
+  }
+
+  function renderListing() {
+    var list = filtered();
+    var shown = list.slice(0, ui.shown);
+    var catName = ui.cat === 'all' ? '전체 상품' : (CAT_LABEL[ui.cat] || '상품');
+    var brands = brandOptions();
+    var active = [];
+    if (ui.brand) active.push(ui.brand);
+    if (ui.photoOnly) active.push('실물 사진만');
+
+    return '<div class="wrap crumbs">' +
+        '<a href="#/">홈</a><span>/</span>' +
+        (ui.cat === 'all' ? '<span>전체 상품</span>' : '<a href="#/c/' + ui.cat + '">' + esc(catName) + '</a><span>/</span><span>' + esc(catName) + '</span>') +
+      '</div>' +
+      '<div class="wrap list-head">' +
+        '<h1>' + esc(catName) + ' <span class="count">' + num(list.length) + '개</span></h1>' +
+        '<p class="lead">' + (ui.q ? '“' + esc(ui.q) + '” 검색 결과입니다. ' : '') +
+          (CAT_DESC[ui.cat] || '업소·가정용 주방용품을 한 곳에서 고르실 수 있습니다.') + '</p>' +
+      '</div>' +
+      '<div class="wrap">' +
+        '<div class="filter-row">' +
+          '<div class="filter-top">' +
+            '<button class="filter-toggle" type="button" data-act="filter-toggle" aria-expanded="false" aria-controls="filterBody">분류·브랜드 필터</button>' +
+            '<p class="filter-sum">' + (active.length ? esc(active.join(' · ')) : '전체 ' + num(ITEMS.length) + '개 품목') + '</p>' +
+          '</div>' +
+          '<div class="filter-body" id="filterBody">' +
+            '<div class="chips" role="group" aria-label="분류">' +
+              categoryChip('all', '전체', ITEMS.length) +
+              CATS.map(function (c) { return categoryChip(c.k, c.label, c.count); }).join('') +
+            '</div>' +
+            '<div class="filter-tools">' +
+              '<label class="fsel"><span>브랜드</span>' +
+                '<select data-act="brand">' +
+                  '<option value="">전체 브랜드</option>' +
+                  brands.map(function (b) {
+                    return '<option value="' + esc(b.name) + '"' + (ui.brand === b.name ? ' selected' : '') + '>' +
+                      esc(b.name) + ' (' + num(b.count) + ')</option>';
+                  }).join('') +
+                '</select>' +
+              '</label>' +
+              '<label class="fsel"><span>정렬</span>' +
+                '<select data-act="sort">' +
+                  '<option value="photo"' + (ui.sort === 'photo' ? ' selected' : '') + '>실물 사진 우선</option>' +
+                  '<option value="name"' + (ui.sort === 'name' ? ' selected' : '') + '>이름순</option>' +
+                  '<option value="brand"' + (ui.sort === 'brand' ? ' selected' : '') + '>브랜드순</option>' +
+                '</select>' +
+              '</label>' +
+              '<label class="fcheck"><input type="checkbox" data-act="photo-only"' + (ui.photoOnly ? ' checked' : '') + '><span>실물 사진 있는 상품만</span></label>' +
+              '<button class="freset" type="button" data-act="filter-reset">필터 초기화</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        (list.length
+          ? '<div class="pgrid">' + shown.map(productCard).join('') + '</div>' +
+            (list.length > shown.length
+              ? '<div class="more-row"><button class="btn btn-line" type="button" data-act="more">상품 더 보기 (' + num(shown.length) + ' / ' + num(list.length) + ')</button></div>'
+              : '<p class="list-end">' + num(list.length) + '개 상품을 모두 보셨습니다.</p>')
+          : '<div class="empty"><h3>찾으시는 상품이 없습니다</h3>' +
+            '<p>다른 이름으로 찾아보시거나, 필요한 품목을 알려주시면 확인해 드립니다.</p>' +
+            '<div class="empty-actions"><button class="btn btn-line" type="button" data-act="filter-reset">필터 초기화</button>' +
+            '<a class="btn btn-dark" href="#/guide?sec=b2b">품목 문의</a></div></div>') +
+      '</div>';
+  }
+
+  /* ── 홈 ───────────────────────────────────────────────── */
   function renderHome() {
-    var list = filteredProducts();
-    var bizCount = P.filter(function (p) { return p.cat === 'biz'; }).length;
-    var homeCount = P.filter(function (p) { return p.cat === 'home'; }).length;
+    var featured = ITEMS.filter(function (it) { return it.img; }).slice(0, 12);
+    var topBrands = brandOptions().slice(0, 14);
+    var withPhoto = ITEMS.filter(function (it) { return it.img; }).length;
 
-    var hero = '' +
-      '<section class="hero">' +
-        '<div class="wrap hero-grid">' +
-          '<div class="hero-copy">' +
-            '<p class="kicker">GRANDCHEF MALL · 주방용품 공식 판매몰</p>' +
-            '<h1>주방의 시작을,<br><span class="accent">그랑쉐프</span>에서.</h1>' +
-            '<p class="hero-lead">식당·급식소의 대형 볶음솥부터 집에서 매일 쓰는 냄비까지. 2001년부터 부산에서 만들고 보내 온 주방용품을 이제 그랑쉐프몰에서 직접 주문하세요.</p>' +
-            '<div class="hero-actions">' +
-              '<a class="btn btn-dark" href="#/c/biz">업소용 상품 보기</a>' +
-              '<a class="btn btn-line" href="#/c/home">가정·선물용 보기</a>' +
-            '</div>' +
-            '<div class="hero-trust">' +
-              '<span>부울경 화물 직배송</span><span>5만원 이상 무료배송</span>' +
-              '<span>세금계산서 발행</span><span>업소 정기납품</span>' +
-            '</div>' +
+    var hero = '<section class="hero">' +
+      '<div class="wrap hero-grid">' +
+        '<div class="hero-copy">' +
+          '<p class="kicker">주방용품 도소매 · 부산 강서</p>' +
+          '<h1>주방에 필요한 것,<br>한 곳에서 갖춥니다.</h1>' +
+          '<p class="hero-lead">식당·급식소 조리기물부터 집에서 쓰는 냄비·식기까지 ' + num(ITEMS.length) + '개 품목을 취급합니다. 규격과 수량을 알려주시면 단가와 납기를 정리해 안내드립니다.</p>' +
+          '<div class="hero-actions">' +
+            '<a class="btn btn-dark" href="#/c/all">상품 보기</a>' +
+            '<a class="btn btn-line" href="#/guide?sec=b2b">납품·견적 문의</a>' +
           '</div>' +
-          '<div class="hero-visual">' +
-            '<figure class="hv hv-main" style="margin:0"><img src="assets/products/pro-01-wok-griddle.jpg" alt="업소용 대형 스테인리스 볶음솥과 전판" width="1100" height="1100" fetchpriority="high"><figcaption class="hv-tag">업소용 대형 볶음솥 · 40~60cm</figcaption></figure>' +
-            '<figure class="hv hv-sub" style="margin:0"><img src="assets/products/pro-02-coated-pan.jpg" alt="업소용 코팅 프라이팬과 웍" loading="lazy" width="1100" height="1100"></figure>' +
-            '<div class="hv hv-card">' +
-              '<small>FOR RESTAURANT</small>' +
-              '<strong>업소용 조리기물<br>한 번에 갖추기</strong>' +
-              '<span>볶음솥 · 코팅팬 · 밧드 · 뚝배기</span>' +
-            '</div>' +
-          '</div>' +
+          '<div class="hero-trust"><span>실물 사진 ' + num(withPhoto) + '컷</span><span>부울경 화물 직배송</span><span>세금계산서 발행</span></div>' +
         '</div>' +
-      '</section>';
-
-    var quick = '' +
-      '<section class="quick">' +
-        '<div class="wrap">' +
-          '<div class="quick-head">' +
-            '<div><p class="kicker" style="margin-bottom:8px">SHOP BY CATEGORY</p><h2 class="sec-title">무엇을 찾으시나요?</h2></div>' +
-            '<a class="link-arrow" href="#/c/all">전체 상품 보기 <span aria-hidden="true">→</span></a>' +
-          '</div>' +
-          '<div class="quick-grid">' +
-            qcard('assets/products/pro-01-wok-griddle.jpg', '업소 조리기물', '볶음솥·전판·국솥', bizCount, 'biz') +
-            qcard('assets/products/pro-03-bat-fryer.jpg', '업소 밧드·식기', '밧드·튀김·뚝배기', bizCount, 'biz') +
-            qcard('assets/products/cat-01-pot.jpg', '가정 냄비·팬', '냄비·압력솥·프라이팬', homeCount, 'home') +
-            qcard('assets/products/cat-05-plate.jpg', '식기·선물', '그릇·머그·선물세트', homeCount, 'home') +
-          '</div>' +
+        '<div class="hero-visual">' +
+          '<a class="hv hv-main" href="#/c/pro">' + photoTag('assets/products/pro-01-wok-griddle.jpg', '업소용 볶음솥과 전판', '', false, '(max-width: 900px) 100vw, 420px') +
+            '<span class="hv-tag">업소용 조리기물</span></a>' +
+          '<a class="hv hv-sub" href="#/c/pot">' + photoTag('assets/products/cat-01-pot.jpg', '스테인리스 냄비', '', true, '(max-width: 900px) 50vw, 200px') + '</a>' +
+          '<a class="hv hv-sub hv-sub-2" href="#/c/plate">' + photoTag('assets/products/cat-05-plate.jpg', '식기', '', true, '(max-width: 900px) 50vw, 200px') + '</a>' +
         '</div>' +
-      '</section>';
+      '</div>' +
+    '</section>';
 
-    var catalog = '' +
-      '<section class="catalog" id="catalog">' +
-        '<div class="wrap">' +
-          '<div class="catalog-head">' +
-            '<h2 class="sec-title">' + catName(ui.cat) + ' <span class="count">' + list.length + '개</span></h2>' +
-            '<p class="sec-lead">' +
-              (ui.q ? '“' + esc(ui.q) + '” 검색 결과입니다. ' : '') +
-              '규격·수량에 따라 가격이 달라지는 품목은 회원/견적 협의로 표시했습니다. 실제 판매가는 확정 후 반영됩니다.' +
-            '</p>' +
-          '</div>' +
-          '<div class="toolbar">' +
-            '<div class="chips" role="group" aria-label="카테고리 필터">' +
-              chip('all', '전체') + chip('biz', '업소·식당용') + chip('home', '가정·선물용') +
-            '</div>' +
-            '<div class="toolbar-right">' +
-              '<label for="sortSel">정렬</label>' +
-              '<select id="sortSel" class="sort" data-act="sort">' +
-                '<option value="reco"' + (ui.sort === 'reco' ? ' selected' : '') + '>추천순</option>' +
-                '<option value="low"' + (ui.sort === 'low' ? ' selected' : '') + '>낮은 가격순</option>' +
-                '<option value="high"' + (ui.sort === 'high' ? ' selected' : '') + '>높은 가격순</option>' +
-                '<option value="name"' + (ui.sort === 'name' ? ' selected' : '') + '>이름순</option>' +
-              '</select>' +
-            '</div>' +
-          '</div>' +
-          (list.length
-            ? '<div class="grid-products">' + list.map(productCard).join('') + '</div>'
-            : '<div class="empty"><h3>찾으시는 상품이 없습니다</h3><p>다른 검색어로 찾아보시거나, 필요한 품목을 견적으로 문의해 주세요.</p><a class="btn btn-line" href="#/c/all">전체 상품 보기</a></div>') +
+    var cats = '<section class="quick">' +
+      '<div class="wrap">' +
+        '<div class="quick-head"><h2 class="sec-title">분류로 찾기</h2>' +
+          '<a class="link-arrow" href="#/c/all">전체 상품 <span aria-hidden="true">→</span></a></div>' +
+        '<div class="cat-grid">' + CATS.map(function (c) {
+          return '<a class="cat-card" href="#/c/' + c.k + '">' +
+            '<span class="cat-name">' + esc(c.label) + '</span>' +
+            '<span class="cat-count">' + num(c.count) + '개</span>' +
+            '<span class="cat-desc">' + esc(c.desc) + '</span>' +
+          '</a>';
+        }).join('') + '</div>' +
+      '</div>' +
+    '</section>';
+
+    var band = '<section class="band">' +
+      '<div class="wrap band-in">' +
+        '<img class="band-mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="300" loading="lazy" decoding="async">' +
+        '<div class="band-txt">' +
+          '<h2>처음 주문하시나요?</h2>' +
+          '<p>' + esc(BRAND.name) + '은 업소 납품과 가정 주문을 같은 창구에서 처리합니다. 규격·수량만 알려주시면 담당자가 단가와 납기를 확인해 회신드립니다.</p>' +
         '</div>' +
-      '</section>';
-
-    var b2b = '' +
-      '<section class="b2b">' +
-        '<div class="wrap b2b-grid">' +
-          '<div>' +
-            '<p class="kicker">FOR RESTAURANT &amp; FOODSERVICE</p>' +
-            '<h2>식당·급식소 납품은<br>견적으로 한 번에 정리합니다.</h2>' +
-            '<p>필요한 품목과 수량을 알려 주시면 규격·단가를 정리해 회신합니다. 부울경은 화물 직배송, 그 외 지역은 택배로 보내며 정기 납품 일정도 함께 맞춥니다.</p>' +
-            '<dl class="b2b-list">' +
-              '<div><dt>DELIVERY</dt><dd>부울경 화물 직배송<br>전국 택배</dd></div>' +
-              '<div><dt>TAX</dt><dd>세금계산서 발행<br>무통장입금</dd></div>' +
-              '<div><dt>STOCK</dt><dd>정기 납품<br>대량 견적</dd></div>' +
-            '</dl>' +
-          '</div>' +
-          '<div class="b2b-card">' +
-            '<h3>대량·정기납품 문의</h3>' +
-            '<p>품목·수량을 메일로 보내 주시면 영업일 기준으로 회신드립니다.</p>' +
-            '<a class="mail" href="mailto:' + CO.emails[0] + '">' + CO.emails[0] + '</a>' +
-            '<a class="mail" href="mailto:' + CO.emails[1] + '">' + CO.emails[1] + '</a>' +
-            '<p class="tel">' + CO.tel + '</p>' +
-            '<p style="margin-bottom:14px">평일 08:30 – 17:30</p>' +
-            '<button class="btn btn-bronze btn-block btn-sm" data-act="quote" data-pid="" data-oi="">견적 요청서 작성</button>' +
-          '</div>' +
+        '<div class="band-links">' +
+          '<a href="#/guide?sec=order">주문·견적 안내</a>' +
+          '<a href="#/guide?sec=b2b">업소 정기납품</a>' +
+          '<a href="#/guide?sec=tax">세금계산서</a>' +
         '</div>' +
-      '</section>';
+      '</div>' +
+    '</section>';
 
-    return hero + quick + catalog + b2b;
+    var featuredSection = '<section class="catalog">' +
+      '<div class="wrap">' +
+        '<div class="catalog-head"><h2 class="sec-title">실물 사진으로 보는 상품</h2>' +
+          '<p class="sec-lead">매장에서 직접 촬영한 사진이 있는 상품부터 보여드립니다.</p></div>' +
+        '<div class="pgrid">' + featured.map(productCard).join('') + '</div>' +
+        '<div class="more-row"><a class="btn btn-line" href="#/c/all">전체 상품 보기</a></div>' +
+      '</div>' +
+    '</section>';
+
+    var brandSection = '<section class="brands">' +
+      '<div class="wrap">' +
+        '<div class="quick-head"><h2 class="sec-title">브랜드로 찾기</h2>' +
+          '<a class="link-arrow" href="#/c/all">브랜드 전체 <span aria-hidden="true">→</span></a></div>' +
+        '<div class="brand-chips">' + topBrands.map(function (b) {
+          return '<a class="brand-chip" href="#/c/all?brand=' + encodeURIComponent(b.name) + '">' +
+            '<strong>' + esc(b.name) + '</strong><span>' + num(b.count) + '</span></a>';
+        }).join('') + '</div>' +
+      '</div>' +
+    '</section>';
+
+    var b2b = '<section class="b2b">' +
+      '<div class="wrap b2b-grid">' +
+        '<div>' +
+          '<p class="kicker">식당 · 급식 · 프랜차이즈</p>' +
+          '<h2>필요한 품목과 수량을<br>한 번에 견적 받으세요.</h2>' +
+          '<p>장바구니에 담아 요청서를 보내시면 담당자가 규격·수량·납기를 확인해 단가와 함께 회신드립니다. 정기 납품은 배송 주기와 품목을 정해 월 단위로 운영합니다.</p>' +
+          '<dl class="b2b-list">' +
+            '<div><dt>배송</dt><dd>부울경 화물 직배송<br>전국 택배</dd></div>' +
+            '<div><dt>계산</dt><dd>세금계산서 발행<br>무통장입금</dd></div>' +
+            '<div><dt>납품</dt><dd>정기 납품<br>대량 견적</dd></div>' +
+          '</dl>' +
+        '</div>' +
+        '<div class="b2b-card">' +
+          '<img class="b2b-mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="300" loading="lazy" decoding="async">' +
+          '<h3>대량·정기납품 문의</h3>' +
+          '<p>품목과 수량을 메일로 보내 주시면 영업일 기준으로 회신드립니다.</p>' +
+          '<a class="mail" href="mailto:' + BRAND.email + '">' + BRAND.email + '</a>' +
+          '<p class="tel">051-892-8930</p>' +
+          '<p class="b2b-hours">평일 08:30 – 17:30</p>' +
+          '<a class="btn btn-bronze btn-block btn-sm" href="#/cart">요청서 작성</a>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+    return hero + cats + band + featuredSection + brandSection + b2b;
   }
 
-  function qcard(img, title, sub, count, cat) {
-    return '<a class="qcard" href="#/c/' + cat + '">' +
-      '<div class="qcard-img"><img src="' + img + '" alt="' + esc(title) + '" loading="lazy" width="1100" height="1100"></div>' +
-      '<div class="qcard-txt"><div><strong>' + title + '</strong><br><span>' + sub + '</span></div><em aria-hidden="true">→</em></div>' +
-      '</a>';
-  }
-  function chip(id, label) {
-    return '<button class="chip" data-act="filter" data-cat="' + id + '" aria-pressed="' + (ui.cat === id) + '">' + label + '</button>';
-  }
-
-  /* ── 상품 상세 ─────────────────────────────────────── */
+  /* ── 상품 상세 ─────────────────────────────────────────── */
   function renderPDP(id) {
-    var p = byId(id);
-    if (!p) return notFound();
-    if (pdpState.id !== id) { pdpState = { id: id, oi: 0, qty: 1 }; }
-    var op = p.options[pdpState.oi] || p.options[0];
-    var isQuote = typeof op.price !== 'number';
-    var total = isQuote ? null : op.price * pdpState.qty;
+    var it = BY_ID[id];
+    if (!it) return notFound();
+    if (pdpState.id !== id) pdpState = { id: id, oi: 0, qty: 1, shot: 0 };
+    var d = detailFor(it);
+    var op = d.options[pdpState.oi] || d.options[0];
+    var priceNum = typeof op.price === 'number';
+    var total = priceNum ? op.price * pdpState.qty : null;
+    var shot = d.gallery[pdpState.shot] || d.gallery[0];
 
-    var opts = p.options.map(function (o, i) {
-      return '<button class="opt" data-act="opt" data-oi="' + i + '" aria-pressed="' + (i === pdpState.oi) + '">' +
-        esc(o.label) + '<small>' + priceLabel(o) + '</small></button>';
+    var thumbs = d.gallery.length > 1 ? '<div class="pdp-thumbs">' + d.gallery.map(function (g, i) {
+      return '<button type="button" class="thumb' + (i === pdpState.shot ? ' on' : '') + '" data-act="shot" data-i="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기">' +
+        photoTag(g, '', '', true, '72px') + '</button>';
+    }).join('') + '</div>' : '';
+
+    var opts = d.options.map(function (o, i) {
+      return '<label class="opt"><input type="radio" name="pdpopt" value="' + i + '"' + (i === pdpState.oi ? ' checked' : '') + '>' +
+        '<span>' + esc(o.label) + (typeof o.price === 'number' ? '<small>' + money(o.price) + '</small>' : '') + '</span></label>';
     }).join('');
 
-    var specs = p.specs.map(function (row) {
-      return '<tr><th>' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>';
+    var specRows = [
+      ['브랜드', d.brand],
+      ['분류', CAT_LABEL[it.cat] || ''],
+      ['규격', op.size_note || op.label],
+      ['상품코드', op.code || '—'],
+      ['판매 단위', '1' + (op.unit || '개')],
+      ['취급', op.inquiry_only ? '재고 확인 후 발주' : '판매 상품']
+    ];
+    var sp = d.specs || {};
+    if (sp.size) specRows.push(['크기', sp.size]);
+    if (sp.capacity) specRows.push(['용량', sp.capacity]);
+    if (sp.material) specRows.push(['재질', sp.material]);
+    if (sp.heat_source) specRows.push(['사용 열원', sp.heat_source]);
+    if (sp.origin) specRows.push(['제조국', sp.origin]);
+
+    var specTable = specRows.map(function (r) {
+      return '<div class="srow"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     }).join('');
 
-    return '' +
-      '<div class="wrap crumbs"><a href="#/">홈</a><span>/</span><a href="#/c/' + p.cat + '">' + catName(p.cat) + '</a><span>/</span><span>' + esc(p.name) + '</span></div>' +
+    var allOptions = d.options.length > 1
+      ? '<div class="otable-wrap"><table class="otable"><caption class="sr">규격별 상품코드와 가격</caption>' +
+        '<thead><tr><th scope="col">규격</th><th scope="col">상품코드</th><th scope="col">판매가</th></tr></thead><tbody>' +
+        d.options.map(function (o) {
+          return '<tr><td>' + esc(o.label) + '</td><td>' + esc(o.code || '—') + '</td><td>' +
+            (typeof o.price === 'number' ? money(o.price) : '별도 안내') + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '';
+
+    var policyRows = d.policy.rows.map(function (r) {
+      return '<div class="srow"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+
+    var related = ITEMS.filter(function (x) {
+      return x.id !== it.id && x.cat === it.cat && (x.brand === it.brand || x.series);
+    }).slice(0, 4);
+    if (related.length < 4) {
+      ITEMS.filter(function (x) { return x.id !== it.id && x.cat === it.cat; })
+        .slice(0, 4 - related.length)
+        .forEach(function (x) { if (related.indexOf(x) < 0) related.push(x); });
+    }
+
+    var sectionNav = '<nav class="pdp-nav" aria-label="상품 정보 바로가기">' +
+      '<a href="#info">상품 정보</a><a href="#highlights">특장점</a>' +
+      (allOptions ? '<a href="#options">규격</a>' : '') +
+      (d.gallery.length > 1 ? '<a href="#shots">사진</a>' : '') +
+      '<a href="#caution">사용·관리</a><a href="#shipping">배송·교환</a></nav>';
+
+    return '<div class="wrap crumbs"><a href="#/">홈</a><span>/</span>' +
+        '<a href="#/c/' + it.cat + '">' + esc(CAT_LABEL[it.cat] || '상품') + '</a><span>/</span><span>' + esc(d.name) + '</span></div>' +
       '<div class="wrap pdp">' +
         '<div class="pdp-grid">' +
           '<div class="pdp-media">' +
-            '<img src="' + p.img + '" alt="' + esc(p.name) + '" width="1100" height="1100">' +
-            '<div class="pdp-media-note"><span>이미지 예시 · 실제 상품과 다를 수 있습니다</span><span>' + esc(p.sub) + '</span></div>' +
+            '<button type="button" class="gallery-main" data-act="zoom" aria-label="사진 크게 보기">' +
+              photoTag(itemPhoto({ img: shot, fallback: it.fallback, cat: it.cat }), d.name, '', false, '(max-width: 900px) 100vw, 520px') +
+              '<span class="zoom-hint">크게 보기</span>' +
+            '</button>' +
+            thumbs +
           '</div>' +
           '<div class="pdp-info">' +
-            '<p class="pdp-cat">' + catName(p.cat) + ' <span>' + esc(p.sub) + '</span></p>' +
-            '<h1>' + esc(p.name) + '</h1>' +
-            '<p class="pdp-spec">' + esc(p.spec) + '</p>' +
+            '<p class="pdp-brand"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' +
+            '<h1>' + esc(d.name) + '</h1>' +
+            (d.subtitle ? '<p class="pdp-sub">' + esc(d.subtitle) + '</p>' : '') +
+            '<div class="badges">' + d.badges.map(function (b) { return '<span class="badge">' + esc(b) + '</span>'; }).join('') + '</div>' +
             '<div class="pdp-price">' +
-              (isQuote
-                ? '<div class="amount">회원/견적 협의</div><span class="unit">수량·규격 확인 후 안내</span>'
-                : '<div class="amount" id="pdpAmount">' + money(op.price) + '</div><span class="unit">/ ' + esc(p.unit) + '</span>') +
-              '<div class="note">※ 시안 예시가 — 실제 판매가 아님</div>' +
+              (priceNum
+                ? '<p class="amount">' + money(op.price) + '<span class="unit">/ ' + (op.unit || '개') + '</span></p>'
+                : '<p class="amount quote">판매가 별도 안내</p>') +
+              '<p class="price-note">' + (priceNum
+                ? '표시 금액은 부가세 포함 판매가입니다. 규격·수량에 따라 달라질 수 있습니다.'
+                : '규격과 수량을 확인한 뒤 단가를 안내드립니다. 장바구니에 담아 요청하시면 담당자가 회신드립니다.') + '</p>' +
             '</div>' +
-            '<p class="pdp-desc">' + esc(p.desc) + '</p>' +
-            '<div class="opt-head"><strong>옵션 선택</strong><span>규격에 따라 가격이 다릅니다</span></div>' +
-            '<div class="opts" role="group" aria-label="옵션">' + opts + '</div>' +
-            '<div class="qty-row"><span>수량</span>' +
-              '<div class="qty">' +
-                '<button data-act="pdpqty" data-d="-1" aria-label="수량 줄이기">−</button>' +
-                '<input type="number" id="pdpQty" value="' + pdpState.qty + '" min="1" max="99" inputmode="numeric" aria-label="수량">' +
-                '<button data-act="pdpqty" data-d="1" aria-label="수량 늘리기">+</button>' +
+            '<form class="pdp-form" id="pdpForm" data-id="' + it.id + '">' +
+              '<fieldset class="opt-set"><legend>규격 선택 <span>' + d.options.length + '종</span></legend>' +
+                '<div class="opts">' + opts + '</div></fieldset>' +
+              '<div class="qty-row"><label for="pdpQty">수량</label>' +
+                '<div class="qty">' +
+                  '<button type="button" data-act="qty" data-d="-1" aria-label="수량 줄이기">−</button>' +
+                  '<input type="number" id="pdpQty" name="qty" value="' + pdpState.qty + '" min="1" max="99" inputmode="numeric">' +
+                  '<button type="button" data-act="qty" data-d="1" aria-label="수량 늘리기">+</button>' +
+                '</div>' +
+                '<p class="qty-total" id="pdpTotal">' + (priceNum ? money(total) : '견적 안내') + '</p>' +
               '</div>' +
-              '<span class="muted" style="font-size:11.5px">최대 99' + esc(p.unit) + '</span>' +
-            '</div>' +
-            '<div class="pdp-total"><span>선택 금액</span><b id="pdpTotal">' + (isQuote ? '견적 협의' : money(total)) + '</b></div>' +
-            '<div class="pdp-actions">' +
-              (isQuote
-                ? '<button class="btn btn-bronze" data-act="quote" data-pid="' + p.id + '" data-oi="' + pdpState.oi + '">견적 요청</button>' +
-                  '<a class="btn btn-line" href="mailto:' + CO.emails[1] + '?subject=' + encodeURIComponent('[그랑쉐프몰] ' + p.name + ' 견적 문의') + '">메일로 문의</a>'
-                : '<button class="btn btn-dark" data-act="add" data-pid="' + p.id + '" data-oi="' + pdpState.oi + '" data-qty="' + pdpState.qty + '">장바구니 담기</button>' +
-                  '<button class="btn btn-bronze" data-act="buynow" data-pid="' + p.id + '" data-oi="' + pdpState.oi + '" data-qty="' + pdpState.qty + '">바로 주문</button>') +
-            '</div>' +
+              '<div class="pdp-actions">' +
+                '<button class="btn btn-dark" type="submit" name="action" value="cart" data-act="pdp-cart">장바구니 담기</button>' +
+                '<button class="btn btn-bronze" type="submit" name="action" value="now" data-act="pdp-now">바로 요청서 작성</button>' +
+              '</div>' +
+            '</form>' +
             '<dl class="pdp-meta">' +
-              '<div><dt>배송</dt><dd>부울경 화물 직배송 / 전국 택배 · 5만원 이상 무료</dd></div>' +
-              '<div><dt>결제</dt><dd>신용카드 · 간편결제 · 무통장입금(세금계산서 발행)</dd></div>' +
-              '<div><dt>문의</dt><dd>' + CO.tel + ' · ' + CO.emails[0] + '</dd></div>' +
+              '<div><dt>배송</dt><dd>' + esc(d.policy.title) + '</dd></div>' +
+              '<div><dt>계산</dt><dd>세금계산서 발행 · 무통장입금</dd></div>' +
+              '<div><dt>문의</dt><dd>051-892-8930 · ' + BRAND.email + '</dd></div>' +
             '</dl>' +
           '</div>' +
         '</div>' +
-        '<div class="pdp-detail">' +
-          '<div><h2>상품 정보</h2><table class="spec-table"><tbody>' + specs + '</tbody></table></div>' +
-          '<div><h2>주문 전 확인</h2><ul>' +
-            '<li>표시 금액은 1차 시안용 예시가이며, 실제 판매가는 확정 후 반영됩니다.</li>' +
-            '<li>업소용 대형 품목(60cm 이상)은 수량·배송 지역에 따라 견적으로 안내합니다.</li>' +
-            '<li>부울경 외 지역은 택배로 발송되며, 도서산간은 배송비가 추가될 수 있습니다.</li>' +
-            '<li>세금계산서 발행이 필요한 경우 주문서에서 무통장입금을 선택하고 사업자 정보를 적어 주세요.</li>' +
-            '<li>현재 결제(PG)는 연동 전이라 주문서 저장까지만 진행됩니다.</li>' +
-          '</ul></div>' +
-        '</div>' +
+        sectionNav +
+        '<section class="psec" id="info"><h2>상품 정보</h2><dl class="stable">' + specTable + '</dl></section>' +
+        '<section class="psec" id="highlights"><h2>특장점</h2><ul class="hlist">' + d.highlights.map(highlightItem).join('') + '</ul></section>' +
+        (allOptions ? '<section class="psec" id="options"><h2>규격 · 상품코드</h2>' + allOptions + '</section>' : '') +
+        (d.gallery.length > 1 ? '<section class="psec" id="shots"><h2>상품 사진</h2><div class="shot-grid">' +
+          d.gallery.map(function (g, i) { return '<button type="button" class="shot" data-act="zoom" data-i="' + i + '">' +
+            photoTag(g, d.name + ' 사진 ' + (i + 1), '', true, '(max-width: 620px) 45vw, 260px') + '</button>'; }).join('') +
+          '</div></section>' : '') +
+        '<section class="psec" id="caution"><h2>사용 · 관리 안내</h2><ul class="clist">' +
+          d.caution.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+          '<p class="pnote">제품에 동봉된 설명서가 우선합니다. 확인되지 않은 재질·원산지 정보는 표시하지 않습니다.</p></section>' +
+        '<section class="psec" id="shipping"><h2>배송 · 교환 안내</h2><dl class="stable">' + policyRows + '</dl>' +
+          '<a class="text-link" href="#/guide">전체 배송·교환 안내 보기</a></section>' +
+        (related.length ? '<section class="psec" id="related"><h2>함께 보는 상품</h2><div class="pgrid">' +
+          related.map(productCard).join('') + '</div></section>' : '') +
       '</div>';
   }
 
   function notFound() {
-    return '<div class="page"><div class="wrap"><div class="empty"><h3>페이지를 찾을 수 없습니다</h3><p>주소가 바뀌었거나 없는 상품입니다.</p><a class="btn btn-dark" href="#/">홈으로</a></div></div></div>';
+    return '<div class="page"><div class="wrap"><div class="empty"><h3>페이지를 찾을 수 없습니다</h3>' +
+      '<p>주소가 바뀌었거나 없는 상품입니다. 상품 목록에서 다시 찾아보세요.</p>' +
+      '<div class="empty-actions"><a class="btn btn-dark" href="#/">홈으로</a>' +
+      '<a class="btn btn-line" href="#/c/all">전체 상품</a></div></div></div></div>';
   }
 
-  /* ── 장바구니 ─────────────────────────────────────── */
-  function renderCart() {
-    var lines = cartLines();
-    if (!lines.length) {
-      return '<div class="page"><div class="wrap">' +
-        '<div class="page-head"><div><h1>장바구니</h1><p>담은 상품이 없습니다.</p></div></div>' +
-        '<div class="empty"><h3>장바구니가 비어 있습니다</h3><p>업소용 조리기물부터 가정용 냄비까지, 필요한 품목을 담아 보세요.</p>' +
-        '<a class="btn btn-dark" href="#/c/all">상품 둘러보기</a></div></div></div>';
-    }
-    var sub = cartSubtotal();
-    var fee = shipFee(sub, 'parcel');
-    var items = lines.map(function (l) {
-      return '<div class="cart-item">' +
-        '<a class="ci-img" href="#/p/' + l.pid + '"><img src="' + l.product.img + '" alt="' + esc(l.product.name) + '" loading="lazy"></a>' +
-        '<div class="ci-main">' +
-          '<p class="ci-sub">' + catName(l.product.cat) + ' · ' + esc(l.product.sub) + '</p>' +
-          '<p class="ci-name"><a href="#/p/' + l.pid + '">' + esc(l.product.name) + '</a></p>' +
-          '<p class="ci-opt">옵션 ' + esc(l.option.label) + ' · ' + priceLabel(l.option) + '</p>' +
-          '<div class="ci-tools">' +
-            '<div class="qty">' +
-              '<button data-act="qty" data-key="' + l.key + '" data-d="-1" aria-label="수량 줄이기">−</button>' +
-              '<input type="number" value="' + l.qty + '" min="1" max="99" data-act="qtyinput" data-key="' + l.key + '" aria-label="수량">' +
-              '<button data-act="qty" data-key="' + l.key + '" data-d="1" aria-label="수량 늘리기">+</button>' +
-            '</div>' +
-            '<button class="ci-remove" data-act="remove" data-key="' + l.key + '">삭제</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ci-price">' + money(l.line) + '<small>' + money(l.price) + ' × ' + l.qty + '</small></div>' +
-      '</div>';
-    }).join('');
+  /* ── 장바구니 ─────────────────────────────────────────── */
+  var cart = readJSON(CART_KEY, []).filter(function (l) {
+    var it = BY_ID[l.id];
+    return it && it.options.some(function (o) { return o.key === l.okey; }) && l.qty > 0;
+  });
+  var orders = readJSON(ORDER_KEY, []);
+  var savedForm = readJSON(FORM_KEY, {});
+  var shipMethod = savedForm.ship === 'parcel' ? 'parcel' : 'direct';
 
-    return '<div class="page"><div class="wrap">' +
-      '<div class="page-head">' +
-        '<div><h1>장바구니</h1><p>담은 상품 ' + lines.length + '종 · 총 ' + cartCount() + '개</p></div>' +
-        '<div class="steps"><b>01 장바구니</b><i>›</i><span>02 주문서</span><i>›</i><span>03 주문 확인</span></div>' +
-      '</div>' +
-      '<div class="cart-layout">' +
-        '<div class="panel">' +
-          '<div class="panel-head"><h2>담은 상품</h2><span>수량 변경 시 합계가 바로 반영됩니다</span></div>' +
-          items +
-          '<div class="cart-foot"><span>배송비는 주문서에서 배송 방법을 고르면 확정됩니다.</span><button data-act="clear">장바구니 비우기</button></div>' +
-        '</div>' +
-        '<aside class="summary"><div class="panel">' +
-          '<div class="panel-head"><h2>결제 예정 금액</h2></div>' +
-          '<div class="panel-body">' +
-            '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
-            '<div class="sum-line"><span>배송비</span><b>' + (fee === 0 ? '<span class="free">무료</span>' : money(fee) + ' (택배 기준)') + '</b></div>' +
-            '<div class="sum-total"><span>합계</span><strong>' + money(sub + fee) + '</strong></div>' +
-            '<p class="sum-note">' + money(SHIP.freeOver) + ' 이상 주문 시 배송비가 무료입니다. 부울경 직배송을 선택하면 화물로 발송됩니다.</p>' +
-            '<a class="btn btn-dark btn-block" href="#/checkout">주문서 작성</a>' +
-            '<a class="btn btn-line btn-block" href="#/c/all" style="margin-top:8px">계속 쇼핑</a>' +
-          '</div>' +
-        '</div></aside>' +
-      '</div></div></div>';
+  function optOf(it, key) {
+    for (var i = 0; i < it.options.length; i++) if (it.options[i].key === key) return it.options[i];
+    return it.options[0];
   }
-
-  /* ── 주문서 ───────────────────────────────────────── */
-  function renderCheckout() {
-    var lines = cartLines();
-    if (!lines.length) {
-      return '<div class="page"><div class="wrap"><div class="empty"><h3>주문할 상품이 없습니다</h3><p>장바구니에 상품을 담은 뒤 주문서를 작성해 주세요.</p><a class="btn btn-dark" href="#/c/all">상품 보기</a></div></div></div>';
-    }
-    var f = savedForm;
-    var sub = cartSubtotal();
-    var directFee = shipFee(sub, 'direct');
-    var parcelFee = shipFee(sub, 'parcel');
-    var method = f.pay || 'card';
-    var fee = shipFee(sub, shippingMethod);
-    var items = lines.map(function (l) {
-      return '<div class="sum-item"><span>' + esc(l.product.name) + '<br><span class="muted">' + esc(l.option.label) + ' × ' + l.qty + '</span></span><b>' + money(l.line) + '</b></div>';
-    }).join('');
-
-    return '<div class="page"><div class="wrap">' +
-      '<div class="page-head">' +
-        '<div><h1>주문서 작성</h1><p>배송지와 결제 수단을 확인해 주세요.</p></div>' +
-        '<div class="steps"><span>01 장바구니</span><i>›</i><b>02 주문서</b><i>›</i><span>03 주문 확인</span></div>' +
-      '</div>' +
-      '<div class="co-layout">' +
-        '<form class="panel" id="checkoutForm" novalidate>' +
-          '<div class="form-sec">' +
-            '<h2><span class="num">01</span> 주문자 정보</h2>' +
-            '<div class="fgrid">' +
-              field('name', '주문자 이름', 'text', f.name, true, '홍길동') +
-              field('phone', '휴대폰 번호', 'tel', f.phone, true, '010-0000-0000') +
-              field('email', '이메일', 'email', f.email, false, 'order@example.com', true) +
-            '</div>' +
-          '</div>' +
-
-          '<div class="form-sec">' +
-            '<h2><span class="num">02</span> 배송지 <span class="must">필수</span></h2>' +
-            '<label class="agree" style="margin-bottom:12px"><input type="checkbox" id="sameAs" ' + (f.sameAs ? 'checked' : '') + '><span>주문자와 동일 (이름·연락처를 그대로 사용)</span></label>' +
-            '<div class="fgrid">' +
-              field('rname', '받는 분', 'text', f.rname, true, '홍길동') +
-              field('rphone', '받는 분 연락처', 'tel', f.rphone, true, '010-0000-0000') +
-              '<div class="field full"><label for="zip">우편번호</label><input type="text" id="zip" name="zip" value="' + esc(f.zip || '') + '" inputmode="numeric" placeholder="46700" autocomplete="postal-code"><span class="hint">주소 검색 없이 직접 입력하는 시안입니다.</span></div>' +
-              field('addr', '주소', 'text', f.addr, true, '부산광역시 강서구 평강로345번길 45', false, 'full') +
-              field('addr2', '상세주소', 'text', f.addr2, false, '동·호수', false, 'full') +
-              '<div class="field full"><label for="memo">배송 요청사항</label><textarea id="memo" name="memo" rows="2" placeholder="예: 오전 중 배송, 경비실에 맡겨 주세요">' + esc(f.memo || '') + '</textarea></div>' +
-            '</div>' +
-          '</div>' +
-
-          '<div class="form-sec">' +
-            '<h2><span class="num">03</span> 배송 방법</h2>' +
-            '<div class="choices" role="radiogroup" aria-label="배송 방법">' +
-              choice('shipping', 'direct', '부울경 직배송', '부산·울산·경남 화물 직배송 · ' + (directFee === 0 ? '무료' : money(directFee)), shippingMethod === 'direct') +
-              choice('shipping', 'parcel', '택배 배송', '전국 택배 · 5만원 이상 무료 (제주·도서산간 별도)', shippingMethod === 'parcel') +
-            '</div>' +
-          '</div>' +
-
-          '<div class="form-sec">' +
-            '<h2><span class="num">04</span> 결제 수단</h2>' +
-            '<div class="choices" role="radiogroup" aria-label="결제 수단">' +
-              choice('pay', 'card', '신용카드', '국내 모든 카드 · PG 연동 예정 (토스페이먼츠/포트원)', method === 'card') +
-              choice('pay', 'easy', '간편결제', '카카오페이 · 네이버페이 · 토스페이', method === 'easy') +
-              choice('pay', 'bank', '무통장입금 · 세금계산서', '입금 확인 후 발송 · 사업자 세금계산서 발행 요청', method === 'bank') +
-            '</div>' +
-            '<div class="tax-box" id="taxBox"' + (method === 'bank' ? '' : ' hidden') + '>' +
-              '<p>세금계산서 발행을 원하시면 사업자 정보를 적어 주세요. 담당자 이메일로 발행됩니다.</p>' +
-              '<div class="fgrid cols-3">' +
-                field('bizName', '상호', 'text', f.bizName, false, '(주)그랑푸드') +
-                field('bizNo', '사업자등록번호', 'text', f.bizNo, false, '000-00-00000') +
-                field('bizCeo', '대표자', 'text', f.bizCeo, false, '홍길동') +
-              '</div>' +
-            '</div>' +
-            '<p class="pay-note"><b>시안 안내</b> — 결제 버튼을 누르면 주문서가 저장되고, PG 실결제 연동 대기 안내가 표시됩니다. 실제 카드 청구·입금 요청은 없습니다.</p>' +
-          '</div>' +
-
-          '<div class="form-sec">' +
-            '<label class="agree"><input type="checkbox" id="agree" ' + (f.agree ? 'checked' : '') + '><span>주문 내용과 결제 조건을 확인했으며, 시안 환경으로 실제 결제가 이루어지지 않음을 이해했습니다. <em style="color:var(--bronze-dp);font-style:normal">(필수)</em></span></label>' +
-          '</div>' +
-        '</form>' +
-
-        '<aside class="summary"><div class="panel">' +
-          '<div class="panel-head"><h2>주문 요약</h2><a href="#/cart" style="font-size:11.5px;text-decoration:underline;color:var(--ink-mute)">수정</a></div>' +
-          '<div class="panel-body">' +
-            '<div class="sum-items">' + items + '</div>' +
-            '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
-            '<div class="sum-line"><span>배송비 <span class="muted" id="feeMode">(' + (shippingMethod === 'direct' ? '직배송' : '택배') + ')</span></span><b id="coFee">' + (fee === 0 ? '<span class="free">무료</span>' : money(fee)) + '</b></div>' +
-            '<div class="sum-total"><span>결제 예정 금액</span><strong id="coTotal">' + money(sub + fee) + '</strong></div>' +
-            '<button type="button" class="btn btn-bronze btn-block" id="payBtn" style="margin-top:16px" data-act="pay">결제하기</button>' +
-            '<p class="co-aside-note">실제 결제는 이루어지지 않습니다.<br>PG(토스페이먼츠/포트원) 연동 대기</p>' +
-          '</div>' +
-        '</div></aside>' +
-      '</div></div></div>';
+  function cartLines() {
+    return cart.map(function (l) {
+      var it = BY_ID[l.id];
+      var o = optOf(it, l.okey);
+      return {
+        key: l.id + '::' + l.okey, id: l.id, okey: l.okey, qty: l.qty,
+        item: it, option: o, price: typeof o.price === 'number' ? o.price : null
+      };
+    });
   }
-
-  function field(name, label, type, value, required, ph, full, cls) {
-    return '<div class="field ' + (cls || '') + (full ? ' full' : '') + '" data-field="' + name + '">' +
-      '<label for="' + name + '">' + label + (required ? ' <em>*</em>' : '') + '</label>' +
-      '<input type="' + type + '" id="' + name + '" name="' + name + '" value="' + esc(value || '') + '" placeholder="' + esc(ph || '') + '"' + (required ? ' required' : '') + '>' +
-      '<span class="err"></span></div>';
+  function cartCount() { return cart.reduce(function (s, l) { return s + l.qty; }, 0); }
+  function cartSubtotal() {
+    return cartLines().reduce(function (s, l) { return s + (l.price ? l.price * l.qty : 0); }, 0);
   }
-  function choice(group, value, title, desc, checked) {
-    return '<label class="choice"><input type="radio" name="' + group + '" value="' + value + '"' + (checked ? ' checked' : '') + '>' +
-      '<span class="choice-txt"><span class="choice-row"><strong>' + title + '</strong></span><span>' + desc + '</span></span></label>';
+  function cartHasPrice() { return cartLines().some(function (l) { return l.price !== null; }); }
+  function shipFee(sub, m) {
+    if (!cartHasPrice()) return 0;
+    var cfg = SHOP.shipping[m] || SHOP.shipping.direct;
+    return sub >= SHOP.shipping.freeOver ? 0 : cfg.fee;
   }
+  function saveCart() { writeJSON(CART_KEY, cart); syncCartUI(); }
 
-  /* ── 주문 완료 ─────────────────────────────────────── */
-  function renderComplete(no) {
-    var o = null;
-    for (var i = 0; i < orders.length; i++) if (orders[i].no === no) o = orders[i];
-    if (!o) {
-      return '<div class="page"><div class="wrap"><div class="empty"><h3>주문 내역을 찾을 수 없습니다</h3><p>주문내역 페이지에서 접수한 주문을 확인할 수 있습니다.</p><a class="btn btn-dark" href="#/orders">주문내역 보기</a></div></div></div>';
-    }
-    var items = o.items.map(function (l) {
-      return '<div class="done-item"><img src="' + l.img + '" alt=""><div class="n"><b>' + esc(l.name) + '</b><span>' + esc(l.option) + ' × ' + l.qty + '</span></div><span class="p">' + money(l.line) + '</span></div>';
-    }).join('');
-
-    return '<div class="page"><div class="wrap done">' +
-      '<div class="done-card">' +
-        '<div class="done-mark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
-        '<h1>주문서가 접수되었습니다</h1>' +
-        '<p class="sub">시안 환경이라 실제 결제와 배송은 진행되지 않습니다. 주문번호와 내용을 확인해 주세요.</p>' +
-        '<div class="done-no">' + esc(o.no) + '</div>' +
-        '<dl class="done-grid">' +
-          '<div><dt>주문일시</dt><dd>' + dateStr(o.at) + '</dd></div>' +
-          '<div><dt>결제수단</dt><dd>' + esc(o.payLabel) + '</dd></div>' +
-          '<div><dt>받는 분</dt><dd>' + esc(o.customer.rname) + ' · ' + esc(o.customer.rphone) + '</dd></div>' +
-          '<div><dt>배송 방법</dt><dd>' + esc(o.shipLabel) + '</dd></div>' +
-          '<div style="grid-column:1/-1"><dt>주소</dt><dd>' + esc((o.customer.zip ? '(' + o.customer.zip + ') ' : '') + o.customer.addr + ' ' + (o.customer.addr2 || '')) + '</dd></div>' +
-        '</dl>' +
-        '<div class="done-items">' + items + '</div>' +
-        '<div class="sum-line" style="margin-top:12px"><span>상품 합계</span><b>' + money(o.subtotal) + '</b></div>' +
-        '<div class="sum-line"><span>배송비</span><b>' + (o.fee === 0 ? '무료' : money(o.fee)) + '</b></div>' +
-        '<div class="sum-total"><span>결제 예정 금액</span><strong>' + money(o.total) + '</strong></div>' +
-        '<p class="done-hint">※ 표시 금액은 시안 예시가 기준입니다. 실제 결제는 PG(토스페이먼츠/포트원) 연동 후 진행되며, 지금은 카드 청구나 입금 요청이 발생하지 않습니다.</p>' +
-        '<div class="done-actions">' +
-          '<button class="btn btn-dark" data-act="print">주문내역서 인쇄</button>' +
-          '<a class="btn btn-line" href="#/orders">주문내역 보기</a>' +
-          '<a class="btn btn-line" href="#/c/all">계속 쇼핑</a>' +
-        '</div>' +
-      '</div>' +
-    '</div></div>';
-  }
-
-  function renderOrders() {
-    if (!orders.length) {
-      return '<div class="page"><div class="wrap"><div class="page-head"><div><h1>주문내역</h1><p>이 브라우저에 저장된 주문서입니다.</p></div></div>' +
-        '<div class="empty"><h3>아직 주문내역이 없습니다</h3><p>상품을 담고 주문서를 작성하면 여기에 저장됩니다.</p><a class="btn btn-dark" href="#/c/all">상품 보기</a></div></div></div>';
-    }
-    var list = orders.slice().reverse().map(function (o) {
-      var lines = o.items.map(function (l) {
-        return '<div class="order-line"><span>' + esc(l.name) + ' · ' + esc(l.option) + ' × ' + l.qty + '</span><b>' + money(l.line) + '</b></div>';
-      }).join('');
-      return '<div class="order-card">' +
-        '<div class="order-top"><span class="no">' + esc(o.no) + '</span><span class="date">' + dateStr(o.at) + '</span><span class="status">시안 접수 (실결제 전)</span></div>' +
-        '<div class="order-body">' + lines +
-          '<div class="order-line" style="border-top:1px solid var(--line-soft);padding-top:8px"><span>' + esc(o.payLabel) + ' · ' + esc(o.shipLabel) + '</span><b>' + money(o.total) + '</b></div>' +
-          '<div class="order-line"><span class="muted">' + esc(o.customer.rname) + ' · ' + esc(o.customer.rphone) + ' · ' + esc(o.customer.addr) + '</span></div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">' +
-            '<a class="btn btn-line btn-sm" href="#/complete/' + encodeURIComponent(o.no) + '">주문내역서 보기</a>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-    return '<div class="page"><div class="wrap"><div class="page-head"><div><h1>주문내역</h1><p>이 브라우저에 저장된 시안 주문서 · 최근 ' + orders.length + '건</p></div>' +
-      '<button class="btn btn-line btn-sm" data-act="clear-orders">내역 비우기</button></div>' +
-      '<div class="orders">' + list + '</div></div></div>';
-  }
-
-  /* ── 안내 ─────────────────────────────────────────── */
-  function renderGuide() {
-    return '<div class="guide">' +
-      '<h1>배송·결제·납품 안내</h1>' +
-      '<p class="lead">그랑쉐프몰 1차 시안의 기준입니다. 실제 운영 정책은 확정 후 다시 안내드립니다.</p>' +
-
-      '<section class="gsec"><h2><span class="num">01</span> 배송</h2>' +
-        '<table><tbody>' +
-          '<tr><th>부울경 직배송</th><td>부산·울산·경남 지역은 화물 직배송 · 5만원 이상 무료, 미만 ' + money(SHIP.direct.fee) + '</td></tr>' +
-          '<tr><th>택배</th><td>전국 택배 · 5만원 이상 무료, 미만 ' + money(SHIP.parcel.fee) + ' (제주·도서산간 별도)</td></tr>' +
-          '<tr><th>출고</th><td>평일 오후 2시 이전 결제 확인분 당일 출고 (재고 상황에 따라 다를 수 있음)</td></tr>' +
-          '<tr><th>대형 품목</th><td>60cm 이상 볶음솥·전판 등은 화물 착불 또는 별도 운임으로 안내</td></tr>' +
-        '</tbody></table></section>' +
-
-      '<section class="gsec"><h2><span class="num">02</span> 교환·반품</h2>' +
-        '<ul><li>수령 후 7일 이내 신청 가능하며, 미사용·포장 훼손 없음이 기준입니다.</li>' +
-        '<li>상품 불량·오배송은 왕복 배송비를 그랑쉐프가 부담합니다.</li>' +
-        '<li>업소용 대형 품목은 설치·사용 흔적이 있으면 반품이 제한될 수 있습니다.</li>' +
-        '<li>교환·반품 문의: ' + CO.tel + ' · ' + CO.emails[0] + '</li></ul></section>' +
-
-      '<section class="gsec" id="tax"><h2><span class="num">03</span> 세금계산서·결제</h2>' +
-        '<ul><li>신용카드·간편결제·무통장입금을 지원할 예정입니다.</li>' +
-        '<li>세금계산서는 무통장입금 주문 시 사업자 정보를 적어 요청하시면 담당자 이메일로 발행됩니다.</li>' +
-        '<li>현금영수증·세금계산서 발행 문의: ' + CO.emails[1] + '</li>' +
-        '<li><strong>1차 시안에서는 PG가 연동되지 않아 실제 결제가 이루어지지 않습니다.</strong></li></ul></section>' +
-
-      '<section class="gsec" id="b2b"><h2><span class="num">04</span> 업소 정기납품·대량 견적</h2>' +
-        '<p>식당·급식소·프랜차이즈에 필요한 품목을 규격·수량별로 정리해 견적을 드립니다. 정기 납품은 배송 주기와 품목을 정해 월 단위로 운영합니다.</p>' +
-        '<table><tbody>' +
-          '<tr><th>이메일</th><td><a class="mail" href="mailto:' + CO.emails[0] + '">' + CO.emails[0] + '</a><br><a class="mail" href="mailto:' + CO.emails[1] + '">' + CO.emails[1] + '</a></td></tr>' +
-          '<tr><th>전화</th><td>' + CO.tel + ' · 팩스 ' + CO.fax + '</td></tr>' +
-          '<tr><th>상담 시간</th><td>' + CO.hours + '</td></tr>' +
-          '<tr><th>회사</th><td>' + CO.name + ' · ' + CO.addr + '</td></tr>' +
-        '</tbody></table>' +
-        '<p style="margin-top:14px"><button class="btn btn-dark btn-sm" data-act="quote" data-pid="" data-oi="">견적 요청서 작성</button></p></section>' +
-
-      '<section class="gsec" id="notice"><h2><span class="num">05</span> 시안 안내</h2>' +
-        '<div class="demo">이 사이트는 <strong>그랑쉐프몰 1차 시안(demo)</strong>입니다. 상품 이미지는 회사소개 홈페이지의 예시 이미지를 사용했고, 표시 금액은 실제 판매가가 아닌 <strong>시안 예시가</strong>입니다. 주문서는 이 브라우저에만 저장되며 서버로 전송되지 않고, 카드 청구·입금 요청도 발생하지 않습니다.</div></section>' +
-    '</div>';
-  }
-
-  /* ── 헤더/장바구니 동기화 ──────────────────────────── */
   function syncCartUI() {
     var n = cartCount();
     var el = $('#cartCount');
@@ -590,11 +604,337 @@
       bar.hidden = !show;
       var bc = $('#barCount'), bt = $('#barTotal');
       if (bc) bc.textContent = n;
-      if (bt) bt.textContent = money(cartSubtotal());
+      if (bt) {
+        var sub = cartSubtotal();
+        bt.textContent = cartHasPrice() ? money(sub) : '판매가 별도 안내';
+      }
     }
   }
 
-  /* ── 토스트 ───────────────────────────────────────── */
+  function renderCart() {
+    var lines = cartLines();
+    if (!lines.length) {
+      return '<div class="page"><div class="wrap">' +
+        '<div class="page-head"><div><h1>장바구니</h1><p>담은 상품이 없습니다.</p></div></div>' +
+        '<div class="empty">' +
+          '<img class="empty-mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="300" loading="lazy" decoding="async">' +
+          '<h3>장바구니가 비어 있습니다</h3>' +
+          '<p>필요한 품목을 담아 두시면 한 번에 견적을 요청하실 수 있습니다.</p>' +
+          '<div class="empty-actions"><a class="btn btn-dark" href="#/c/all">상품 둘러보기</a>' +
+          '<a class="btn btn-line" href="#/guide?sec=b2b">납품 문의</a></div>' +
+        '</div></div></div>';
+    }
+    var hasPrice = cartHasPrice();
+    var sub = cartSubtotal();
+    var fee = shipFee(sub, shipMethod);
+    var items = lines.map(function (l) {
+      return '<div class="cart-item">' +
+        '<a class="ci-img" href="#/p/' + l.id + '">' + photoTag(itemPhoto(l.item), l.item.name, '', true, '86px') + '</a>' +
+        '<div class="ci-main">' +
+          '<p class="ci-sub">' + esc(brandLabel(l.item.brand)) + ' · ' + esc(CAT_LABEL[l.item.cat] || '') + '</p>' +
+          '<p class="ci-name"><a href="#/p/' + l.id + '">' + esc(l.item.name) + '</a></p>' +
+          '<p class="ci-opt">' + esc(l.option.label) + (l.option.code ? ' · ' + esc(l.option.code) : '') +
+            (l.option.inquiry_only ? ' · 재고 확인 후 발주' : '') + '</p>' +
+          '<div class="ci-tools">' +
+            '<div class="qty">' +
+              '<button type="button" data-act="cqty" data-key="' + l.key + '" data-d="-1" aria-label="수량 줄이기">−</button>' +
+              '<input type="number" value="' + l.qty + '" min="1" max="99" data-act="cqtyin" data-key="' + l.key + '" aria-label="수량">' +
+              '<button type="button" data-act="cqty" data-key="' + l.key + '" data-d="1" aria-label="수량 늘리기">+</button>' +
+            '</div>' +
+            '<button class="ci-remove" type="button" data-act="remove" data-key="' + l.key + '">삭제</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ci-price">' + (l.price !== null ? money(l.price * l.qty) + '<small>' + money(l.price) + ' × ' + l.qty + '</small>' : '별도 안내') + '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="page"><div class="wrap">' +
+      '<div class="page-head"><div><h1>장바구니</h1><p>담은 상품 ' + lines.length + '종 · 총 ' + cartCount() + '개</p></div>' +
+        '<div class="steps"><b>01 장바구니</b><i>›</i><span>02 요청서</span><i>›</i><span>03 접수</span></div></div>' +
+      '<div class="cart-layout">' +
+        '<div class="panel">' +
+          '<div class="panel-head"><h2>담은 상품</h2><span>수량을 바꾸면 합계가 바로 반영됩니다</span></div>' +
+          items +
+          '<div class="cart-foot"><span>배송비는 요청서에서 배송 방법을 고르면 확정됩니다.</span>' +
+            '<button type="button" data-act="clear">장바구니 비우기</button></div>' +
+        '</div>' +
+        '<aside class="summary"><div class="panel">' +
+          '<div class="panel-head"><h2>' + (hasPrice ? '결제 예정 금액' : '금액 안내') + '</h2></div>' +
+          '<div class="panel-body">' +
+            (hasPrice
+              ? '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
+                '<div class="sum-line"><span>배송비</span><b>' + (fee === 0 ? '<span class="free">무료</span>' : money(fee)) + '</b></div>' +
+                '<div class="sum-total"><span>합계</span><strong>' + money(sub + fee) + '</strong></div>' +
+                '<p class="sum-note">' + money(SHOP.shipping.freeOver) + ' 이상 주문 시 배송비가 무료입니다.</p>'
+              : '<div class="sum-line"><span>담은 상품</span><b>' + cartCount() + '개</b></div>' +
+                '<div class="sum-line"><span>판매가</span><b>규격·수량 확인 후 안내</b></div>' +
+                '<p class="sum-note">요청서를 보내 주시면 담당자가 단가와 납기를 확인해 회신드립니다. 세금계산서 발행도 함께 처리합니다.</p>') +
+            '<a class="btn btn-dark btn-block" href="#/checkout">' + (hasPrice ? '주문서 작성' : '견적 요청서 작성') + '</a>' +
+            '<a class="btn btn-line btn-block" href="#/c/all" style="margin-top:8px">계속 쇼핑</a>' +
+          '</div>' +
+        '</div></aside>' +
+      '</div></div></div>';
+  }
+
+  /* ── 요청서(주문서) ───────────────────────────────────── */
+  function renderCheckout() {
+    var lines = cartLines();
+    if (!lines.length) {
+      return '<div class="page"><div class="wrap"><div class="empty"><h3>요청할 상품이 없습니다</h3>' +
+        '<p>장바구니에 상품을 담은 뒤 요청서를 작성해 주세요.</p>' +
+        '<div class="empty-actions"><a class="btn btn-dark" href="#/c/all">상품 보기</a></div></div></div></div>';
+    }
+    var f = savedForm;
+    var hasPrice = cartHasPrice();
+    var sub = cartSubtotal();
+    var fee = shipFee(sub, shipMethod);
+    var method = f.pay || 'card';
+    var items = lines.map(function (l) {
+      return '<div class="sum-item"><span>' + esc(l.item.name) + '<br><span class="muted">' + esc(l.option.label) + ' × ' + l.qty + '</span></span>' +
+        '<b>' + (l.price !== null ? money(l.price * l.qty) : '별도') + '</b></div>';
+    }).join('');
+
+    return '<div class="page"><div class="wrap">' +
+      '<div class="page-head"><div><h1>' + (hasPrice ? '주문서 작성' : '주문·견적 요청서') + '</h1>' +
+        '<p>' + (hasPrice ? '배송지와 결제 수단을 확인해 주세요.' : '담당자가 규격·수량을 확인한 뒤 단가와 납기를 안내드립니다.') + '</p></div>' +
+        '<div class="steps"><span>01 장바구니</span><i>›</i><b>02 요청서</b><i>›</i><span>03 접수</span></div></div>' +
+      '<div class="co-layout">' +
+        '<form class="panel" id="checkoutForm" novalidate>' +
+          '<div class="form-sec"><h2><span class="num">01</span>주문자 정보</h2>' +
+            '<div class="fgrid">' +
+              fld('name', '담당자 이름', 'text', f.name, true, '홍길동') +
+              fld('phone', '연락처', 'tel', f.phone, true, '010-0000-0000') +
+              fld('email', '이메일', 'email', f.email, false, 'order@example.com', true) +
+              fld('company', '업체명 (업소·사업자)', 'text', f.company, false, '예: (주)그랑푸드', true) +
+            '</div>' +
+          '</div>' +
+          '<div class="form-sec"><h2><span class="num">02</span>받으실 곳 <span class="must">필수</span></h2>' +
+            '<label class="agree" style="margin-bottom:12px"><input type="checkbox" id="sameAs"' + (f.sameAs ? ' checked' : '') + '><span>주문자와 동일 (이름·연락처를 그대로 사용)</span></label>' +
+            '<div class="fgrid">' +
+              fld('rname', '받는 분', 'text', f.rname, true, '홍길동') +
+              fld('rphone', '받는 분 연락처', 'tel', f.rphone, true, '010-0000-0000') +
+              '<div class="field full"><label for="zip">우편번호</label><input type="text" id="zip" name="zip" value="' + esc(f.zip || '') + '" inputmode="numeric" placeholder="46700" autocomplete="postal-code"></div>' +
+              fld('addr', '주소', 'text', f.addr, true, '부산광역시 강서구 평강로345번길 45', false, 'full') +
+              fld('addr2', '상세주소', 'text', f.addr2, false, '동·호수', true, 'full') +
+              '<div class="field full"><label for="memo">배송 요청사항</label><textarea id="memo" name="memo" rows="2" placeholder="예: 오전 중 배송, 경비실에 맡겨 주세요">' + esc(f.memo || '') + '</textarea></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="form-sec"><h2><span class="num">03</span>배송 방법</h2>' +
+            '<div class="choices" role="radiogroup" aria-label="배송 방법">' +
+              pick('ship', 'direct', '부울경 화물 직배송', '부산·울산·경남 · 화물 배송', shipMethod === 'direct') +
+              pick('ship', 'parcel', '전국 택배', '그 외 지역 · 5만원 이상 무료', shipMethod === 'parcel') +
+            '</div>' +
+          '</div>' +
+          '<div class="form-sec"><h2><span class="num">04</span>납기·요청 사항</h2>' +
+            '<div class="fgrid">' +
+              '<div class="field"><label for="due">희망 납기</label><input type="date" id="due" name="due" value="' + esc(f.due || '') + '"></div>' +
+              '<div class="field"><label for="bizNo">사업자등록번호 (세금계산서)</label><input type="text" id="bizNo" name="bizNo" value="' + esc(f.bizNo || '') + '" placeholder="605-81-47231" inputmode="numeric"></div>' +
+              '<div class="field full"><label for="reqMemo">요청 사항</label><textarea id="reqMemo" name="reqMemo" rows="3" placeholder="규격 확인, 정기납품 주기, 현장 납품 시간 등">' + esc(f.reqMemo || '') + '</textarea></div>' +
+            '</div>' +
+          '</div>' +
+          (hasPrice
+            ? '<div class="form-sec"><h2><span class="num">05</span>결제 수단</h2>' +
+              '<div class="choices" role="radiogroup" aria-label="결제 수단">' +
+                pick('pay', 'card', '신용카드', '국내 모든 카드 · PG 연동 준비 중', method === 'card') +
+                pick('pay', 'easy', '간편결제', '카카오페이 · 네이버페이 · 토스페이', method === 'easy') +
+                pick('pay', 'bank', '무통장입금', '입금 확인 후 발송 · 세금계산서 발행', method === 'bank') +
+              '</div>' +
+              '<p class="pay-note"><b>결제 안내</b> — 카드·간편결제는 PG 연동 준비 중입니다. 지금은 주문서가 접수되고 담당자가 입금·결제 방법을 안내드립니다.</p></div>'
+            : '') +
+          '<div class="form-sec"><label class="agree"><input type="checkbox" id="agree"' + (f.agree ? ' checked' : '') + '>' +
+            '<span>' + (hasPrice ? '주문 내용과 결제 조건을 확인했습니다.' : '요청 내용을 확인했으며, 담당자가 단가·납기를 회신하면 다시 확정하겠습니다.') +
+            ' <em>(필수)</em></span></label></div>' +
+        '</form>' +
+        '<aside class="summary"><div class="panel">' +
+          '<div class="panel-head"><h2>요청 요약</h2><a href="#/cart" class="edit-link">수정</a></div>' +
+          '<div class="panel-body">' +
+            '<div class="sum-items">' + items + '</div>' +
+            (hasPrice
+              ? '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
+                '<div class="sum-line"><span>배송비 <span class="muted" id="feeMode">(' + (shipMethod === 'direct' ? '직배송' : '택배') + ')</span></span><b id="coFee">' + (fee === 0 ? '<span class="free">무료</span>' : money(fee)) + '</b></div>' +
+                '<div class="sum-total"><span>결제 예정 금액</span><strong id="coTotal">' + money(sub + fee) + '</strong></div>'
+              : '<div class="sum-line"><span>담은 상품</span><b>' + cartCount() + '개</b></div>' +
+                '<div class="sum-total"><span>금액</span><strong class="quote-total">규격·수량 확인 후 안내</strong></div>') +
+            '<button type="button" class="btn btn-bronze btn-block" id="payBtn" style="margin-top:16px" data-act="pay">' +
+              (hasPrice ? '주문하기' : '요청서 보내기') + '</button>' +
+            '<p class="co-aside-note">' + SHOP.orderNote + '</p>' +
+          '</div>' +
+        '</div></aside>' +
+      '</div></div></div>';
+  }
+
+  function fld(name, label, type, value, required, ph, full, cls) {
+    return '<div class="field ' + (cls || '') + (full ? ' full' : '') + '" data-field="' + name + '">' +
+      '<label for="' + name + '">' + label + (required ? ' <em>*</em>' : '') + '</label>' +
+      '<input type="' + type + '" id="' + name + '" name="' + name + '" value="' + esc(value || '') + '" placeholder="' + esc(ph || '') + '"' + (required ? ' required' : '') + '>' +
+      '<span class="err"></span></div>';
+  }
+  function pick(group, value, title, desc, checked) {
+    return '<label class="choice"><input type="radio" name="' + group + '" value="' + value + '"' + (checked ? ' checked' : '') + '>' +
+      '<span class="choice-txt"><strong>' + title + '</strong><span>' + desc + '</span></span></label>';
+  }
+
+  /* ── 접수 완료 · 주문내역 ─────────────────────────────── */
+  function brandOrderNo() {
+    var d = new Date();
+    var pre = (BRAND.key === 'grandcook') ? 'GK' : 'GC';
+    return pre + pad(d.getFullYear() % 100, 2) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-' + pad(Math.floor(Math.random() * 9000) + 1000, 4);
+  }
+  function dateStr(iso) {
+    var d = new Date(iso);
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1, 2) + '.' + pad(d.getDate(), 2) + ' ' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2);
+  }
+
+  function renderComplete(no) {
+    var o = null;
+    orders.forEach(function (x) { if (x.no === no) o = x; });
+    if (!o) return notFound();
+    var items = o.items.map(function (l) {
+      return '<div class="done-item">' + photoTag(l.img || 'assets/products/cat-01-pot.jpg', '', '', true, '52px') +
+        '<div class="n"><b>' + esc(l.name) + '</b><span>' + esc(l.option) + ' × ' + l.qty + '</span></div>' +
+        '<span class="p">' + (l.price !== null ? money(l.price * l.qty) : '별도 안내') + '</span></div>';
+    }).join('');
+
+    return '<div class="page"><div class="wrap">' +
+      '<div class="done-sheet">' +
+        '<div class="sheet-head">' +
+          '<p class="sheet-brand">' + esc(BRAND.name) + ' <span>' + esc(BRAND.nameEn) + '</span></p>' +
+          '<h1>' + (o.priced ? '주문서가 접수되었습니다' : '요청서가 접수되었습니다') + '</h1>' +
+          '<p class="sheet-lead">' + (o.priced
+            ? '결제 수단 확인 후 담당자가 연락드립니다.'
+            : '담당자가 규격·수량을 확인한 뒤 단가와 납기를 회신드립니다.') + '</p>' +
+        '</div>' +
+        '<div class="sheet-no"><span>접수번호</span><b>' + esc(o.no) + '</b><i>' + dateStr(o.at) + '</i></div>' +
+        '<dl class="sheet-grid">' +
+          '<div><dt>담당자</dt><dd>' + esc(o.customer.name) + ' · ' + esc(o.customer.phone) + '</dd></div>' +
+          '<div><dt>업체명</dt><dd>' + esc(o.customer.company || '—') + '</dd></div>' +
+          '<div><dt>받는 분</dt><dd>' + esc(o.customer.rname) + ' · ' + esc(o.customer.rphone) + '</dd></div>' +
+          '<div><dt>배송 방법</dt><dd>' + esc(o.shipLabel) + '</dd></div>' +
+          '<div class="wide"><dt>주소</dt><dd>' + esc((o.customer.zip ? '(' + o.customer.zip + ') ' : '') + o.customer.addr + ' ' + (o.customer.addr2 || '')) + '</dd></div>' +
+          (o.customer.due ? '<div><dt>희망 납기</dt><dd>' + esc(o.customer.due) + '</dd></div>' : '') +
+          '<div><dt>계산</dt><dd>' + esc(o.priced ? o.payLabel : '견적 후 확정') + '</dd></div>' +
+        '</dl>' +
+        '<div class="done-items">' + items + '</div>' +
+        (o.priced
+          ? '<div class="sum-line"><span>상품 합계</span><b>' + money(o.subtotal) + '</b></div>' +
+            '<div class="sum-line"><span>배송비</span><b>' + (o.fee === 0 ? '무료' : money(o.fee)) + '</b></div>' +
+            '<div class="sum-total"><span>결제 예정 금액</span><strong>' + money(o.total) + '</strong></div>'
+          : '<div class="sum-total"><span>금액</span><strong class="quote-total">규격·수량 확인 후 안내</strong></div>') +
+        '<p class="sheet-note">' + (o.priced
+          ? '표시 금액은 접수 시점 기준입니다. 실제 결제는 담당자 확인 후 진행됩니다.'
+          : SHOP.orderNote) + '</p>' +
+        '<div class="sheet-foot"><p>' + esc(SHOP.company.name) + ' · ' + esc(SHOP.company.tel) + ' · ' + BRAND.email + '</p></div>' +
+      '</div>' +
+      '<div class="done-actions no-print">' +
+        '<button class="btn btn-dark" type="button" data-act="print">요청서 인쇄 (A4)</button>' +
+        '<a class="btn btn-line" href="#/orders">접수 내역</a>' +
+        '<a class="btn btn-line" href="#/c/all">계속 쇼핑</a>' +
+      '</div></div></div>';
+  }
+
+  function renderOrders() {
+    if (!orders.length) {
+      return '<div class="page"><div class="wrap"><div class="page-head"><div><h1>주문·요청 내역</h1><p>이 브라우저에 저장된 내역입니다.</p></div></div>' +
+        '<div class="empty"><h3>아직 내역이 없습니다</h3><p>상품을 담고 요청서를 보내면 여기에 저장됩니다.</p>' +
+        '<div class="empty-actions"><a class="btn btn-dark" href="#/c/all">상품 보기</a></div></div></div></div>';
+    }
+    var list = orders.slice().reverse().map(function (o) {
+      var lines = o.items.map(function (l) {
+        return '<div class="order-line"><span>' + esc(l.name) + ' · ' + esc(l.option) + ' × ' + l.qty + '</span><b>' +
+          (l.price !== null ? money(l.price * l.qty) : '별도') + '</b></div>';
+      }).join('');
+      return '<div class="order-card">' +
+        '<div class="order-top"><span class="no">' + esc(o.no) + '</span><span class="date">' + dateStr(o.at) + '</span>' +
+          '<span class="status">' + (o.priced ? '주문 접수' : '견적 요청 접수') + '</span></div>' +
+        '<div class="order-body">' + lines +
+          '<div class="order-line total"><span>' + esc(o.customer.rname) + ' · ' + esc(o.shipLabel) + '</span><b>' +
+            (o.priced ? money(o.total) : '견적 안내') + '</b></div>' +
+          '<div><a class="btn btn-line btn-sm" href="#/complete/' + encodeURIComponent(o.no) + '">요청서 보기</a></div>' +
+        '</div></div>';
+    }).join('');
+    return '<div class="page"><div class="wrap"><div class="page-head"><div><h1>주문·요청 내역</h1>' +
+      '<p>이 브라우저에 저장된 내역 · 최근 ' + orders.length + '건</p></div>' +
+      '<button class="btn btn-line btn-sm" type="button" data-act="clear-orders">내역 비우기</button></div>' +
+      '<div class="orders">' + list + '</div></div></div>';
+  }
+
+  /* ── 안내 ─────────────────────────────────────────────── */
+  function renderGuide() {
+    var P = SHOP.policies;
+    var rows = function (r) { return '<div class="srow"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; };
+    return '<div class="guide">' +
+      '<div class="guide-head">' +
+        '<img class="guide-mascot" src="' + BRAND.mascot + '" alt="' + esc(BRAND.mascotAlt) + '" width="480" height="600" loading="lazy" decoding="async">' +
+        '<div><p class="kicker">' + esc(BRAND.nameEn) + '</p>' +
+        '<h1>배송 · 교환 · 결제 안내</h1>' +
+        '<p class="lead">' + esc(BRAND.name) + '에서 주문하실 때 확인하실 내용을 정리했습니다.</p></div>' +
+      '</div>' +
+
+      '<section class="gsec" id="order"><h2><span class="num">01</span>주문과 견적</h2>' +
+        '<ul><li>상품을 장바구니에 담고 요청서를 보내시면 담당자가 규격·수량을 확인합니다.</li>' +
+        '<li>판매가가 표시되지 않은 상품은 확인 후 단가와 납기를 회신드립니다.</li>' +
+        '<li>회신을 받으신 뒤 수량·납기를 확정하시면 됩니다. 요청서 접수만으로 결제가 이루어지지는 않습니다.</li>' +
+        '<li>문의: ' + SHOP.company.tel + ' · ' + BRAND.email + ' (' + SHOP.company.hours + ')</li></ul></section>' +
+
+      '<section class="gsec" id="delivery"><h2><span class="num">02</span>배송</h2>' +
+        '<dl class="stable">' + P.direct_busan_parcel.rows.map(rows).join('') + '</dl>' +
+        '<p class="pnote">60cm 이상 볶음솥·전판·대형 밧드는 화물로 보내며 운임은 주문 전에 안내드립니다.</p></section>' +
+
+      '<section class="gsec" id="return"><h2><span class="num">03</span>교환 · 반품</h2>' +
+        '<ul><li>수령 후 7일 이내 신청하실 수 있으며, 미사용·포장 훼손 없음이 기준입니다.</li>' +
+        '<li>상품 불량·오배송은 왕복 배송비를 저희가 부담합니다.</li>' +
+        '<li>업소용 대형 품목은 설치·사용 흔적이 있으면 반품이 제한될 수 있습니다.</li>' +
+        '<li>교환·반품 문의: ' + SHOP.company.tel + ' · ' + BRAND.email + '</li></ul></section>' +
+
+      '<section class="gsec" id="tax"><h2><span class="num">04</span>결제 · 세금계산서</h2>' +
+        '<ul><li>무통장입금과 세금계산서 발행을 기본으로 합니다. 사업자 정보를 요청서에 적어 주세요.</li>' +
+        '<li>카드·간편결제는 결제 대행사 연동을 준비하고 있으며, 연동 전에는 담당자가 결제 방법을 안내드립니다.</li>' +
+        '<li>세금계산서 발행 문의: ' + SHOP.company.emails[1] + '</li></ul></section>' +
+
+      '<section class="gsec" id="b2b"><h2><span class="num">05</span>업소 정기납품</h2>' +
+        '<p>식당·급식소·프랜차이즈에 필요한 품목을 규격·수량별로 정리해 견적을 드립니다. 정기 납품은 배송 주기와 품목을 정해 월 단위로 운영합니다.</p>' +
+        '<dl class="stable">' +
+          rows(['이메일', SHOP.company.emails[0] + ' / ' + SHOP.company.emails[1]]) +
+          rows(['전화', SHOP.company.tel + ' · 팩스 ' + SHOP.company.fax]) +
+          rows(['상담 시간', SHOP.company.hours]) +
+        '</dl></section>' +
+
+      '<section class="gsec" id="company"><h2><span class="num">06</span>사업자 정보</h2>' +
+        '<dl class="stable">' +
+          rows(['상호', SHOP.company.name + ' (영문 ' + SHOP.company.nameEn + ')']) +
+          rows(['대표이사', SHOP.company.ceo]) +
+          rows(['사업자등록번호', SHOP.company.bizNo]) +
+          rows(['통신판매업 신고번호', SHOP.company.mailOrderNo || '신고 후 게시']) +
+          rows(['주소', SHOP.company.addr + ' (' + SHOP.company.zip + ')']) +
+          rows(['대표전화', SHOP.company.tel + ' (팩스 ' + SHOP.company.fax + ')']) +
+        '</dl>' +
+        '<p class="pnote">가격·재고·규격은 시점에 따라 달라질 수 있습니다. 확인되지 않은 정보는 표시하지 않습니다.</p></section>' +
+    '</div>';
+  }
+
+  /* ── 모달 · 토스트 ─────────────────────────────────────── */
+  var modalRoot = $('#modalRoot');
+  var modalReturn = null;
+  function openModal(html, opts) {
+    opts = opts || {};
+    modalRoot.innerHTML = '<div class="modal' + (opts.wide ? ' wide' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(opts.label || '안내') + '">' + html + '</div>';
+    modalRoot.hidden = false;
+    modalReturn = opts.onClose || null;
+    document.body.style.overflow = 'hidden';
+    var f = modalRoot.querySelector('[data-autofocus]') || modalRoot.querySelector('button, a, input');
+    if (f) f.focus();
+  }
+  function closeModal(runReturn) {
+    modalRoot.hidden = true;
+    modalRoot.innerHTML = '';
+    document.body.style.overflow = '';
+    var fn = modalReturn;
+    modalReturn = null;
+    if (runReturn !== false && fn) fn();
+  }
+  modalRoot.addEventListener('click', function (e) { if (e.target === modalRoot) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modalRoot.hidden) closeModal(); });
+
   var toastTimer = null;
   function toast(msg) {
     var el = $('#toast');
@@ -611,134 +951,72 @@
     toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
   }
 
-  /* ── 모달 ─────────────────────────────────────────── */
-  var modalRoot = $('#modalRoot');
-  var modalReturn = null;
-  function openModal(html, opts) {
-    opts = opts || {};
-    modalRoot.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(opts.label || '안내') + '">' + html + '</div>';
-    modalRoot.hidden = false;
-    modalReturn = opts.onClose || null;
-    document.body.style.overflow = 'hidden';
-    var focusEl = modalRoot.querySelector('[data-autofocus]') || modalRoot.querySelector('button, a, input');
-    if (focusEl) focusEl.focus();
+  function openZoom(src, alt) {
+    openModal('<div class="zoom-wrap"><button class="modal-x zoom-x" type="button" data-act="close-modal" aria-label="닫기">×</button>' +
+      photoTag(src, alt, 'zoom-img', false, '100vw') + '</div>', { label: '사진 크게 보기' });
   }
-  function closeModal(runReturn) {
-    modalRoot.hidden = true;
-    modalRoot.innerHTML = '';
-    document.body.style.overflow = '';
-    var fn = modalReturn;
-    modalReturn = null;
-    if (runReturn !== false && fn) fn();
-  }
-  modalRoot.addEventListener('click', function (e) {
-    if (e.target === modalRoot) closeModal();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modalRoot.hidden) closeModal();
-  });
 
-  /* ── 장바구니 조작 ────────────────────────────────── */
-  function addToCart(pid, oi, qty) {
-    var p = byId(pid);
-    if (!p) return;
-    var op = p.options[oi] || p.options[0];
-    if (typeof op.price !== 'number') { openQuote(pid, oi); return; }
+  /* ── 장바구니 동작 ────────────────────────────────────── */
+  function addToCart(id, okey, qty) {
+    var it = BY_ID[id];
+    if (!it) return;
+    var o = optOf(it, okey);
     qty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
-    var key = pid + '::' + oi;
+    var key = id + '::' + o.key;
     var found = null;
-    cart.forEach(function (it) { if (it.pid + '::' + it.oi === key) found = it; });
+    cart.forEach(function (l) { if (l.id + '::' + l.okey === key) found = l; });
     if (found) found.qty = Math.min(99, found.qty + qty);
-    else cart.push({ pid: pid, oi: Number(oi) || 0, qty: qty });
+    else cart.push({ id: id, okey: o.key, qty: qty });
     saveCart();
-    toast('<span><b>' + esc(p.name) + '</b> ' + esc(op.label) + ' ' + qty + '개를 담았습니다</span>');
+    toast('<span><b>' + esc(it.name) + '</b> ' + esc(o.label) + ' ' + qty + '개를 담았습니다</span>');
   }
-  function changeQty(key, d) {
-    cart.forEach(function (it) {
-      if (it.pid + '::' + it.oi === key) it.qty = Math.max(1, Math.min(99, it.qty + d));
+  function cartQty(key, d, abs) {
+    cart.forEach(function (l) {
+      if (l.id + '::' + l.okey !== key) return;
+      l.qty = abs != null ? abs : Math.max(1, Math.min(99, l.qty + d));
     });
     saveCart();
-    rerenderCartArea();
+    if (/^#\/(cart|checkout)/.test(location.hash)) render(true);
   }
-  function setQty(key, val) {
-    var q = Math.max(1, Math.min(99, parseInt(val, 10) || 1));
-    cart.forEach(function (it) { if (it.pid + '::' + it.oi === key) it.qty = q; });
+  function removeLine(key) {
+    cart = cart.filter(function (l) { return l.id + '::' + l.okey !== key; });
     saveCart();
-    rerenderCartArea();
-  }
-  function removeItem(key) {
-    cart = cart.filter(function (it) { return it.pid + '::' + it.oi !== key; });
-    saveCart();
-    rerenderCartArea();
-  }
-  function rerenderCartArea() {
-    if (/^#\/cart/.test(location.hash) || location.hash === '' || location.hash === '#/') render(true);
-    else if (/^#\/checkout/.test(location.hash)) render(true);
-    else syncCartUI();
+    render(true);
   }
 
-  /* ── 견적 요청 모달 ───────────────────────────────── */
-  function openQuote(pid, oi) {
-    var p = pid ? byId(pid) : null;
-    var op = p ? (p.options[oi] || p.options[0]) : null;
-    var title = p ? esc(p.name) + (op ? ' · ' + esc(op.label) : '') : '대량·정기납품 견적';
-    openModal('' +
-      '<div class="modal-head"><h2>견적 요청</h2><button class="modal-x" data-act="close-modal" aria-label="닫기">×</button></div>' +
-      '<div class="modal-body">' +
-        '<p style="margin-top:0"><strong>' + title + '</strong>의 견적을 요청합니다. 수량과 납품 지역을 적어 주세요.</p>' +
-        '<div class="fgrid">' +
-          '<div class="field"><label for="qName">업체·성함 <em>*</em></label><input id="qName" type="text" placeholder="(주)그랑푸드 / 홍길동"></div>' +
-          '<div class="field"><label for="qPhone">연락처 <em>*</em></label><input id="qPhone" type="tel" placeholder="010-0000-0000"></div>' +
-        '</div>' +
-        '<div class="fgrid" style="margin-top:10px">' +
-          '<div class="field"><label for="qQty">수량</label><input id="qQty" type="text" placeholder="예: 20개"></div>' +
-          '<div class="field"><label for="qArea">납품 지역</label><input id="qArea" type="text" placeholder="예: 부산 강서구"></div>' +
-        '</div>' +
-        '<div class="field" style="margin-top:10px"><label for="qMemo">요청사항</label><textarea id="qMemo" rows="3" placeholder="규격·희망 납기·정기납품 주기 등"></textarea></div>' +
-        '<p class="pay-note">시안 환경이라 이 요청서는 실제로 전송되지 않습니다. 아래 연락처로 직접 보내 주시면 담당자가 확인합니다.<br><b>' + CO.emails[0] + ' · ' + CO.emails[1] + ' · ' + CO.tel + '</b></p>' +
-      '</div>' +
-      '<div class="modal-foot">' +
-        '<button class="btn btn-line" data-act="close-modal">닫기</button>' +
-        '<button class="btn btn-dark" data-act="quote-submit" data-title="' + esc(title) + '">요청서 정리</button>' +
-      '</div>', { label: '견적 요청' });
-  }
-
-  /* ── 주문 처리 ────────────────────────────────────── */
+  /* ── 요청서 처리 ──────────────────────────────────────── */
   function collectForm() {
     var form = $('#checkoutForm');
     if (!form) return null;
-    var data = {};
+    var out = {};
     $$('input, textarea', form).forEach(function (el) {
-      if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; return; }
-      if (el.type === 'checkbox') { if (el.id) data[el.id] = el.checked; return; }
+      if (el.type === 'radio') { if (el.checked) out[el.name] = el.value; return; }
+      if (el.type === 'checkbox') { if (el.id) out[el.id] = el.checked; return; }
       if (!el.name) return;
-      data[el.name] = el.value.trim();
+      out[el.name] = el.value.trim();
     });
-    return data;
+    return out;
   }
   function persistForm() {
     var d = collectForm();
     if (!d) return;
-    delete d.agree;    // 동의 체크는 매 주문마다 다시 받는다
-    delete d.sameAs;
+    delete d.agree; delete d.sameAs;
     writeJSON(FORM_KEY, d);
   }
   function validate(d) {
-    var errors = [];
-    function mark(name, msg) {
-      var wrap = $('[data-field="' + name + '"]');
-      if (wrap) {
-        wrap.classList.add('has-err');
-        var err = $('.err', wrap);
-        var inp = $('input, textarea', wrap);
-        if (err) err.textContent = msg;
-        if (inp) inp.setAttribute('aria-invalid', 'true');
+    var errs = [];
+    function mark(n, msg) {
+      var w = $('[data-field="' + n + '"]');
+      if (w) {
+        w.classList.add('has-err');
+        var e = $('.err', w), i = $('input, textarea', w);
+        if (e) e.textContent = msg;
+        if (i) i.setAttribute('aria-invalid', 'true');
       }
-      errors.push(name);
+      errs.push(n);
     }
     $$('.field').forEach(function (w) { w.classList.remove('has-err'); var i = $('input, textarea', w); if (i) i.removeAttribute('aria-invalid'); });
-
-    if (!d.name) mark('name', '주문자 이름을 입력해 주세요.');
+    if (!d.name) mark('name', '담당자 이름을 입력해 주세요.');
     if (!d.phone) mark('phone', '연락처를 입력해 주세요.');
     else if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(d.phone.replace(/\s/g, ''))) mark('phone', '전화번호 형식을 확인해 주세요.');
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) mark('email', '이메일 형식을 확인해 주세요.');
@@ -746,13 +1024,8 @@
     if (!d.rphone) mark('rphone', '받는 분 연락처를 입력해 주세요.');
     else if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(d.rphone.replace(/\s/g, ''))) mark('rphone', '전화번호 형식을 확인해 주세요.');
     if (!d.addr) mark('addr', '주소를 입력해 주세요.');
-    if (!d.agree) {
-      var box = $('#agree');
-      if (box) box.focus();
-      toast('<span>주문 내용 확인에 동의해 주세요.</span>');
-      errors.push('agree');
-    }
-    return errors;
+    if (!d.agree) { toast('<span>요청 내용 확인에 동의해 주세요.</span>'); if ($('#agree')) $('#agree').focus(); errs.push('agree'); }
+    return errs;
   }
 
   function placeOrder() {
@@ -767,68 +1040,280 @@
     }
     var lines = cartLines();
     if (!lines.length) { toast('장바구니가 비어 있습니다.'); return; }
+    var hasPrice = cartHasPrice();
     var sub = cartSubtotal();
-    var fee = shipFee(sub, shippingMethod);
-    var payLabel = d.pay === 'card' ? '신용카드' : d.pay === 'easy' ? '간편결제' : '무통장입금(세금계산서)';
-    var shipLabel = SHIP[shippingMethod].label;
+    var fee = shipFee(sub, shipMethod);
+    var payLabel = d.pay === 'easy' ? '간편결제' : d.pay === 'bank' ? '무통장입금' : '신용카드';
     var order = {
-      no: todayNo(),
+      no: brandOrderNo(),
       at: new Date().toISOString(),
+      priced: hasPrice,
       items: lines.map(function (l) {
-        return { pid: l.pid, name: l.product.name, option: l.option.label, qty: l.qty, price: l.price, line: l.line, img: l.product.img };
+        return { id: l.id, name: l.item.name, option: l.option.label, qty: l.qty, price: l.price, img: itemPhoto(l.item) };
       }),
       subtotal: sub, fee: fee, total: sub + fee,
-      pay: d.pay || 'card', payLabel: payLabel, ship: shippingMethod, shipLabel: shipLabel,
-      tax: d.pay === 'bank' ? { bizName: d.bizName || '', bizNo: d.bizNo || '', bizCeo: d.bizCeo || '' } : null,
+      pay: d.pay || 'card', payLabel: payLabel,
+      ship: shipMethod, shipLabel: SHOP.shipping[shipMethod].label,
       customer: {
-        name: d.name, phone: d.phone, email: d.email || '',
-        rname: d.rname, rphone: d.rphone, zip: d.zip || '', addr: d.addr, addr2: d.addr2 || '', memo: d.memo || ''
-      },
-      status: '시안 접수 (실결제 전)'
+        name: d.name, phone: d.phone, email: d.email || '', company: d.company || '',
+        rname: d.rname, rphone: d.rphone, zip: d.zip || '', addr: d.addr, addr2: d.addr2 || '',
+        memo: d.memo || '', due: d.due || '', reqMemo: d.reqMemo || '', bizNo: d.bizNo || ''
+      }
     };
     orders.push(order);
     writeJSON(ORDER_KEY, orders);
     cart = [];
     saveCart();
-    try { sessionStorage.setItem('gc_last_order', order.no); } catch (e) {}
 
-    openModal('' +
-      '<div class="modal-head"><h2>주문서가 접수되었습니다</h2><button class="modal-x" data-act="close-modal" aria-label="닫기">×</button></div>' +
+    openModal('<div class="modal-head"><h2>' + (hasPrice ? '주문서가 접수되었습니다' : '요청서가 접수되었습니다') + '</h2>' +
+        '<button class="modal-x" type="button" data-act="close-modal" aria-label="닫기">×</button></div>' +
       '<div class="modal-body">' +
-        '<div class="alert">' +
-          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg>' +
-          '<span><b>시안 주문서 확인 · PG 실결제 연동 대기</b><br>토스페이먼츠/포트원 연동 전이라 실제 결제(카드 청구·입금 요청)는 이루어지지 않았습니다.</span>' +
-        '</div>' +
+        '<p style="margin-top:0">' + (hasPrice
+          ? '결제·배송은 담당자 확인 후 안내드립니다.'
+          : '담당자가 규격·수량을 확인한 뒤 단가와 납기를 회신드립니다.') + '</p>' +
         '<dl class="order-brief">' +
-          '<div><dt>주문번호</dt><dd>' + order.no + '</dd></div>' +
-          '<div><dt>주문 상품</dt><dd>' + order.items.length + '종 ' + order.items.reduce(function (s, i) { return s + i.qty; }, 0) + '개</dd></div>' +
-          '<div><dt>결제 수단</dt><dd>' + order.payLabel + '</dd></div>' +
+          '<div><dt>접수번호</dt><dd>' + order.no + '</dd></div>' +
+          '<div><dt>담은 상품</dt><dd>' + order.items.length + '종 ' + order.items.reduce(function (s, i) { return s + i.qty; }, 0) + '개</dd></div>' +
           '<div><dt>배송 방법</dt><dd>' + order.shipLabel + '</dd></div>' +
           '<div><dt>받는 분</dt><dd>' + esc(order.customer.rname) + '</dd></div>' +
-          '<div class="grand"><dt>결제 예정 금액</dt><dd>' + money(order.total) + '</dd></div>' +
+          '<div class="grand"><dt>' + (hasPrice ? '결제 예정 금액' : '금액') + '</dt><dd>' + (hasPrice ? money(order.total) : '견적 안내') + '</dd></div>' +
         '</dl>' +
-        '<p style="margin:0;font-size:12px">주문서는 이 브라우저의 주문내역에 저장되었습니다.</p>' +
+        '<p style="margin:0;font-size:12px">접수 내역은 이 브라우저에 저장됩니다. 요청서는 인쇄하거나 담당자에게 메일로 보내실 수 있습니다.</p>' +
       '</div>' +
-      '<div class="modal-foot">' +
-        '<button class="btn btn-line" data-act="close-modal">닫기</button>' +
-        '<button class="btn btn-dark" data-act="go-complete" data-no="' + order.no + '">주문내역서 보기</button>' +
-      '</div>', { label: '주문 접수 안내', onClose: function () { go('#/complete/' + order.no); } });
+      '<div class="modal-foot"><button class="btn btn-line" type="button" data-act="close-modal">닫기</button>' +
+        '<button class="btn btn-dark" type="button" data-act="go-complete" data-no="' + order.no + '">요청서 보기</button></div>',
+      { label: '접수 안내', onClose: function () { go('#/complete/' + order.no); } });
   }
 
-  /* ── 라우터 ───────────────────────────────────────── */
-  function parseHash() {
-    var h = location.hash || '#/';
-    var raw = h.replace(/^#\/?/, '');
-    var qi = raw.indexOf('?');
-    var path = qi >= 0 ? raw.slice(0, qi) : raw;
-    var qs = qi >= 0 ? raw.slice(qi + 1) : '';
-    var params = {};
-    qs.split('&').forEach(function (kv) {
-      if (!kv) return;
-      var i = kv.indexOf('=');
-      params[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = decodeURIComponent(i < 0 ? '' : kv.slice(i + 1));
-    });
-    return { parts: path.split('/').filter(Boolean), params: params };
+  /* ── 이벤트 ───────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.dataset.act;
+
+    if (act === 'add') { e.preventDefault(); addToCart(t.dataset.id, t.dataset.okey, 1); }
+    else if (act === 'more') { ui.shown += SHOT_PAGE; render(true); keepScroll(); }
+    else if (act === 'filter-toggle') {
+      var body = $('#filterBody');
+      var open = t.getAttribute('aria-expanded') !== 'true';
+      t.setAttribute('aria-expanded', String(open));
+      if (body) body.classList.toggle('open', open);
+    } else if (act === 'filter-reset') {
+      ui = { cat: ui.cat, q: '', brand: '', sort: 'photo', photoOnly: false, shown: SHOT_PAGE };
+      go('#/c/' + ui.cat);
+    } else if (act === 'opt') {
+      var y = window.scrollY;
+      pdpState.oi = Number(t.value);
+      pdpState.qty = 1;
+      render(true);
+      window.scrollTo(0, y);
+    } else if (act === 'qty') {
+      var y2 = window.scrollY;
+      pdpState.qty = Math.max(1, Math.min(99, pdpState.qty + Number(t.dataset.d)));
+      render(true);
+      window.scrollTo(0, y2);
+    } else if (act === 'shot') {
+      pdpState.shot = Number(t.dataset.i);
+      render(true);
+    } else if (act === 'zoom') {
+      var it = BY_ID[pdpState.id];
+      var d = it ? detailFor(it) : null;
+      var src = t.dataset.i != null ? d.gallery[Number(t.dataset.i)] : d.gallery[pdpState.shot];
+      openZoom(src, d ? d.name : '');
+    } else if (act === 'cqty') { cartQty(t.dataset.key, Number(t.dataset.d)); }
+    else if (act === 'remove') { removeLine(t.dataset.key); }
+    else if (act === 'clear') {
+      if (confirm('장바구니를 비울까요?')) { cart = []; saveCart(); render(true); }
+    } else if (act === 'clear-orders') {
+      if (confirm('이 브라우저에 저장된 내역을 모두 지울까요?')) { orders = []; writeJSON(ORDER_KEY, orders); render(); }
+    } else if (act === 'pay') { placeOrder(); }
+    else if (act === 'close-modal') { closeModal(); }
+    else if (act === 'go-complete') { closeModal(false); go('#/complete/' + t.dataset.no); }
+    else if (act === 'print') { window.print(); }
+  });
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset && t.dataset.act === 'brand') { ui.brand = t.value; ui.shown = SHOT_PAGE; go(listHash()); }
+    if (t.dataset && t.dataset.act === 'sort') { ui.sort = t.value; ui.shown = SHOT_PAGE; go(listHash()); }
+    if (t.dataset && t.dataset.act === 'photo-only') { ui.photoOnly = t.checked; ui.shown = SHOT_PAGE; go(listHash()); }
+    if (t.dataset && t.dataset.act === 'cqtyin') { cartQty(t.dataset.key, 0, Math.max(1, Math.min(99, parseInt(t.value, 10) || 1))); }
+    if (t.name === 'pdpopt') {
+      var y0 = window.scrollY;
+      pdpState.oi = Number(t.value);
+      pdpState.qty = 1;
+      render(true);
+      window.scrollTo(0, y0);
+    }
+    if (t.id === 'pdpQty') {
+      var it = BY_ID[pdpState.id];
+      if (!it) return;
+      var d = detailFor(it), o = d.options[pdpState.oi];
+      pdpState.qty = Math.max(1, Math.min(99, parseInt(t.value, 10) || 1));
+      var el = $('#pdpTotal');
+      if (el) el.textContent = typeof o.price === 'number' ? money(o.price * pdpState.qty) : '견적 안내';
+    }
+  });
+
+  /* 상품 상세 폼 */
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (form.id === 'pdpForm') {
+      e.preventDefault();
+      var action = (e.submitter && e.submitter.value) || 'cart';
+      var item = BY_ID[form.dataset.id];
+      var checked = form.querySelector('input[name="pdpopt"]:checked');
+      var oi = checked ? Number(checked.value) : 0;
+      pdpState.oi = oi;
+      addToCart(item.id, item.options[oi].key, pdpState.qty);
+      if (action === 'now') go('#/checkout');
+      return;
+    }
+    if (form.id === 'checkoutForm') {
+      e.preventDefault();
+      return;
+    }
+    if (form.id === 'searchForm' || form.id === 'searchFormMobile') {
+      e.preventDefault();
+      var input = form.querySelector('input[type="search"]');
+      ui.q = (input ? input.value : '').trim();
+      ui.cat = 'all';
+      ui.shown = SHOT_PAGE;
+      go('#/c/all' + (ui.q ? '?q=' + encodeURIComponent(ui.q) : ''));
+      closePanels();
+    }
+  });
+
+  function listHash() {
+    var p = [];
+    if (ui.q) p.push('q=' + encodeURIComponent(ui.q));
+    if (ui.brand) p.push('brand=' + encodeURIComponent(ui.brand));
+    if (ui.sort !== 'photo') p.push('sort=' + ui.sort);
+    if (ui.photoOnly) p.push('photo=1');
+    return '#/c/' + ui.cat + (p.length ? '?' + p.join('&') : '');
+  }
+
+  function keepScroll() {
+    var y = window.scrollY;
+    window.requestAnimationFrame(function () { window.scrollTo(0, y); });
+  }
+
+  /* 헤더 검색·메뉴 */
+  function closePanels() {
+    ['searchPanel', 'mobileNav'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
+    var st = $('#searchToggle'), bg = $('#burger');
+    if (st) st.setAttribute('aria-expanded', 'false');
+    if (bg) { bg.setAttribute('aria-expanded', 'false'); bg.classList.remove('open'); }
+  }
+  var searchToggle = $('#searchToggle');
+  if (searchToggle) searchToggle.addEventListener('click', function () {
+    var p = $('#searchPanel');
+    var open = p.hidden;
+    closePanels();
+    p.hidden = !open;
+    searchToggle.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(function () { var i = $('#searchInputMobile'); if (i) i.focus(); }, 30);
+  });
+  var burger = $('#burger');
+  if (burger) burger.addEventListener('click', function () {
+    var m = $('#mobileNav');
+    var open = m.hidden;
+    closePanels();
+    m.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.classList.toggle('open', open);
+  });
+  var mobileNav = $('#mobileNav');
+  if (mobileNav) mobileNav.addEventListener('click', function (e) { if (e.target.closest('a')) closePanels(); });
+
+  window.addEventListener('scroll', function () {
+    var h = $('#shopHeader');
+    if (h) h.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  /* ── 브랜드 반영 ──────────────────────────────────────── */
+  function applyBrand() {
+    document.documentElement.setAttribute('data-site', BRAND.key);
+    document.documentElement.setAttribute('data-brand', BRAND.key);
+    var logo = $('#brandLogo'), mark = $('#brandMark');
+    if (BRAND.logo.type === 'image') {
+      logo.hidden = false;
+      logo.src = BRAND.logo.src;
+      logo.alt = BRAND.logo.alt;
+      if (mark) mark.hidden = true;
+    } else {
+      logo.hidden = true;
+      if (mark) mark.hidden = false;
+    }
+    $('#brandName').textContent = BRAND.name;
+    $('#brandNameEn').textContent = BRAND.nameEn;
+    document.title = BRAND.title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', BRAND.description);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute('content', BRAND.name + ' | ' + BRAND.nameEn);
+    var ogs = document.querySelector('meta[property="og:site_name"]');
+    if (ogs) ogs.setAttribute('content', BRAND.name);
+
+    $('#brandHome').setAttribute('aria-label', BRAND.name + ' 홈');
+    $('#noticeText').textContent = SHOP.notice;
+    $('#footerTagline').innerHTML = BRAND.footerLine + '<br>업소용·가정용 주방용품을 직접 골라 보냅니다.';
+    $('#footerNote').textContent = BRAND.name + '은 ' + SHOP.company.name + '가 운영합니다.';
+
+    var footerLogo = $('#footerLogo'), footerMark = $('#footerMark');
+    if (BRAND.logo.type === 'image') {
+      footerLogo.hidden = false; footerLogo.src = BRAND.logo.src; footerLogo.alt = BRAND.logo.alt;
+      if (footerMark) footerMark.hidden = true;
+    } else {
+      footerLogo.hidden = true; if (footerMark) footerMark.hidden = false;
+    }
+
+    $('#mobileNavCats').innerHTML = CATS.map(function (c) {
+      return '<a href="#/c/' + c.k + '">' + esc(c.label) + ' <span>' + num(c.count) + '</span></a>';
+    }).join('') + '<a href="#/c/all">전체 상품 <span>' + num(ITEMS.length) + '</span></a>';
+  }
+
+  /* ── 렌더 ─────────────────────────────────────────────── */
+  function titleFor(parts) {
+    if (!parts.length) return BRAND.title;
+    if (parts[0] === 'p') { var it = BY_ID[parts[1]]; return (it ? it.name : '상품') + ' | ' + BRAND.name; }
+    if (parts[0] === 'c') return (ui.cat === 'all' ? '전체 상품' : (CAT_LABEL[ui.cat] || '상품')) + ' | ' + BRAND.name;
+    if (parts[0] === 'cart') return '장바구니 | ' + BRAND.name;
+    if (parts[0] === 'checkout') return '주문·견적 요청서 | ' + BRAND.name;
+    if (parts[0] === 'complete') return '접수 완료 | ' + BRAND.name;
+    if (parts[0] === 'orders') return '주문·요청 내역 | ' + BRAND.name;
+    if (parts[0] === 'guide') return '배송·교환·결제 안내 | ' + BRAND.name;
+    return BRAND.name;
+  }
+
+  function setSchema(it) {
+    var old = document.getElementById('pdpSchema');
+    if (old) old.remove();
+    if (!it) return;
+    var d = detailFor(it);
+    var priced = d.options.filter(function (o) { return typeof o.price === 'number'; });
+    var data = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: d.name,
+      brand: { '@type': 'Brand', name: d.brand },
+      sku: it.code || it.id,
+      image: [location.origin + location.pathname.replace(/index\.html$/, '') + itemPhoto(it)],
+      description: d.subtitle,
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'KRW',
+        availability: 'https://schema.org/InStock',
+        seller: { '@type': 'Organization', name: SHOP.company.name }
+      }
+    };
+    if (priced.length) data.offers.price = Math.min.apply(null, priced.map(function (o) { return o.price; }));
+    else delete data.offers.price;
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = 'pdpSchema';
+    s.textContent = JSON.stringify(data);
+    document.head.appendChild(s);
   }
 
   function render(isRerender) {
@@ -838,64 +1323,95 @@
     var scrollTarget = null;
 
     if (!parts.length) {
-      if (r.params.cat) ui.cat = r.params.cat;
-      if (r.params.q != null) ui.q = r.params.q;
+      ui = { cat: 'all', q: r.params.q || '', brand: '', sort: 'photo', photoOnly: false, shown: SHOT_PAGE };
       view.innerHTML = renderHome();
       syncSearchInputs();
+      setSchema(null);
     } else if (parts[0] === 'c') {
-      ui.cat = parts[1] || 'all';
-      if (['all', 'biz', 'home'].indexOf(ui.cat) < 0) ui.cat = 'all';
+      var cat = parts[1] || 'all';
+      ui.cat = CAT_LABEL[cat] ? cat : 'all';
       ui.q = r.params.q || '';
-      ui.sort = r.params.sort || ui.sort;
-      view.innerHTML = renderHome();
+      ui.brand = r.params.brand || '';
+      ui.sort = r.params.sort || 'photo';
+      ui.photoOnly = r.params.photo === '1';
+      if (!isRerender) ui.shown = SHOT_PAGE;
+      view.innerHTML = renderListing();
       syncSearchInputs();
-      scrollTarget = '#catalog';
-    } else if (parts[0] === 'p') {
+      scrollTarget = '.list-head';
+      setSchema(null);
+    } else if (parts[0] === 'p' || parts[0] === 'product') {
       view.innerHTML = renderPDP(parts[1]);
+      setSchema(BY_ID[parts[1]] || null);
     } else if (parts[0] === 'cart') {
       view.innerHTML = renderCart();
+      setSchema(null);
     } else if (parts[0] === 'checkout') {
       view.innerHTML = renderCheckout();
       bindCheckout();
+      setSchema(null);
     } else if (parts[0] === 'complete') {
       view.innerHTML = renderComplete(decodeURIComponent(parts[1] || ''));
+      setSchema(null);
     } else if (parts[0] === 'orders') {
       view.innerHTML = renderOrders();
+      setSchema(null);
     } else if (parts[0] === 'guide') {
       view.innerHTML = renderGuide();
       if (r.params.sec) scrollTarget = '#' + r.params.sec;
+      setSchema(null);
     } else {
       view.innerHTML = notFound();
+      setSchema(null);
     }
 
     syncCartUI();
+    var fb = $('#filterBody');
+    if (fb && window.matchMedia('(max-width: 900px)').matches) fb.classList.remove('open');
+
     if (!isRerender) {
       if (scrollTarget) {
         var el = $(scrollTarget);
-        if (el) { setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); }
-        else window.scrollTo({ top: 0, behavior: 'auto' });
+        if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+        else window.scrollTo(0, 0);
       } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo(0, 0);
       }
     }
-    document.title = titleFor(parts) + ' | 그랑쉐프몰';
+    if (!parts[0] || parts[0] !== 'p') document.title = titleFor(parts);
+    else {
+      var it = BY_ID[parts[1]];
+      document.title = (it ? detailFor(it).name : '상품') + ' | ' + BRAND.name;
+    }
   }
 
-  function titleFor(parts) {
-    if (!parts.length) return '업소용·가정용 주방용품 공식 판매몰';
-    if (parts[0] === 'p') { var p = byId(parts[1]); return p ? p.name : '상품'; }
-    if (parts[0] === 'c') return catName(parts[1]);
-    if (parts[0] === 'cart') return '장바구니';
-    if (parts[0] === 'checkout') return '주문서 작성';
-    if (parts[0] === 'complete') return '주문 완료';
-    if (parts[0] === 'orders') return '주문내역';
-    if (parts[0] === 'guide') return '배송·결제·납품 안내';
-    return '그랑쉐프몰';
+  function bindCheckout() {
+    var form = $('#checkoutForm');
+    if (!form) return;
+    form.addEventListener('input', function () {
+      persistForm();
+      var d = collectForm();
+      if (d && d.sameAs) {
+        if ($('#rname') && document.activeElement !== $('#rname')) $('#rname').value = d.name || '';
+        if ($('#rphone') && document.activeElement !== $('#rphone')) $('#rphone').value = d.phone || '';
+      }
+    });
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'ship') { shipMethod = t.value; refreshTotals(); }
+      if (t.id === 'sameAs' && t.checked) {
+        if ($('#rname')) $('#rname').value = $('#name').value;
+        if ($('#rphone')) $('#rphone').value = $('#phone').value;
+      }
+      persistForm();
+    });
   }
-
-  function go(hash) {
-    if (location.hash === hash) { render(); return; }
-    location.hash = hash;
+  function refreshTotals() {
+    var sub = cartSubtotal();
+    var fee = shipFee(sub, shipMethod);
+    var f = $('#coFee'), t = $('#coTotal'), m = $('#feeMode');
+    if (f) f.innerHTML = fee === 0 ? '<span class="free">무료</span>' : money(fee);
+    if (t) t.textContent = money(sub + fee);
+    if (m) m.textContent = '(' + (shipMethod === 'direct' ? '직배송' : '택배') + ')';
   }
 
   function syncSearchInputs() {
@@ -904,186 +1420,50 @@
     if (b) b.value = ui.q;
   }
 
-  /* ── 주문서 동작 ──────────────────────────────────── */
-  function bindCheckout() {
-    var form = $('#checkoutForm');
-    if (!form) return;
-    form.addEventListener('input', function () {
-      persistForm();
-      var d = collectForm();
-      if (d && d.sameAs) {
-        if (d.name !== undefined && $('#rname') && document.activeElement !== $('#rname')) $('#rname').value = d.name;
-        if ($('#rphone') && document.activeElement !== $('#rphone')) $('#rphone').value = d.phone;
-        persistForm();
-      }
-    });
-    form.addEventListener('change', function (e) {
-      var t = e.target;
-      if (t.name === 'shipping') {
-        shippingMethod = t.value;
-        refreshTotals();
-      }
-      if (t.name === 'pay') {
-        var tax = $('#taxBox');
-        if (tax) tax.hidden = t.value !== 'bank';
-      }
-      if (t.id === 'sameAs' && t.checked) {
-        if ($('#name')) $('#rname').value = $('#name').value;
-        if ($('#phone')) $('#rphone').value = $('#phone').value;
-      }
-      persistForm();
-    });
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
+  /* ── 상세 데이터 불러오기 (3번 스키마 파일) ────────────── */
+  function loadDetailData() {
+    if (!window.fetch) return;
+    fetch('assets/detail-data/index.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        var files = (m && m.files) || [];
+        return Promise.all(files.map(function (f) {
+          return fetch('assets/detail-data/' + f, { cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .catch(function () { return []; });
+        }));
+      })
+      .then(function (sets) {
+        var n = 0;
+        sets.forEach(function (arr) {
+          (Array.isArray(arr) ? arr : []).forEach(function (rec) {
+            if (!rec || (!rec.code && !rec.id)) return;
+            DETAILS[rec.code || rec.id] = rec;
+            if (rec.id) DETAILS[rec.id] = rec;
+            n += 1;
+          });
+        });
+        if (n) { ITEMS.forEach(function (it) { it._x = null; }); render(); }
+      })
+      .catch(function () { /* 상세 파일이 없으면 카탈로그 기본 정보로 표시 */ });
   }
 
-  function refreshTotals() {
-    var sub = cartSubtotal();
-    var fee = shipFee(sub, shippingMethod);
-    var fEl = $('#coFee'), tEl = $('#coTotal'), mEl = $('#feeMode');
-    if (fEl) fEl.innerHTML = fee === 0 ? '<span class="free">무료</span>' : money(fee);
-    if (tEl) tEl.textContent = money(sub + fee);
-    if (mEl) mEl.textContent = '(' + (shippingMethod === 'direct' ? '직배송' : '택배') + ')';
-  }
+  /* ── 시작 ─────────────────────────────────────────────── */
+  applyBrand();
 
-  /* ── 이벤트 ───────────────────────────────────────── */
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-act]');
-    if (!t) return;
-    var act = t.dataset.act;
-
-    if (act === 'add') {
-      e.preventDefault();
-      addToCart(t.dataset.pid, Number(t.dataset.oi || 0), Number(t.dataset.qty || 1));
-    } else if (act === 'buynow') {
-      e.preventDefault();
-      var pid = t.dataset.pid, oi = Number(t.dataset.oi || 0), qty = Number(t.dataset.qty || 1);
-      addToCart(pid, oi, qty);
-      go('#/checkout');
-    } else if (act === 'qty') {
-      changeQty(t.dataset.key, Number(t.dataset.d));
-    } else if (act === 'remove') {
-      removeItem(t.dataset.key);
-    } else if (act === 'clear') {
-      if (confirm('장바구니를 비울까요?')) { cart = []; saveCart(); rerenderCartArea(); }
-    } else if (act === 'clear-orders') {
-      if (confirm('이 브라우저에 저장된 주문내역을 모두 지울까요?')) { orders = []; writeJSON(ORDER_KEY, orders); render(); }
-    } else if (act === 'opt') {
-      var y0 = window.scrollY;
-      pdpState.oi = Number(t.dataset.oi);
-      pdpState.qty = 1;
-      render(true);
-      window.scrollTo(0, y0);
-    } else if (act === 'pdpqty') {
-      var y1 = window.scrollY;
-      pdpState.qty = Math.max(1, Math.min(99, pdpState.qty + Number(t.dataset.d)));
-      render(true);
-      window.scrollTo(0, y1);
-    } else if (act === 'filter') {
-      ui.cat = t.dataset.cat;
-      ui.q = '';
-      go('#/c/' + ui.cat);
-    } else if (act === 'quote') {
-      openQuote(t.dataset.pid || '', Number(t.dataset.oi || 0));
-    } else if (act === 'quote-submit') {
-      var name = $('#qName'), phone = $('#qPhone');
-      if (!name.value.trim() || !phone.value.trim()) {
-        toast('<span>업체·성함과 연락처를 입력해 주세요.</span>');
-        (!name.value.trim() ? name : phone).focus();
-        return;
-      }
-      var summary = '<strong>' + esc(t.dataset.title) + '</strong><br>' +
-        esc(name.value.trim()) + ' · ' + esc(phone.value.trim()) +
-        ($('#qQty').value ? '<br>수량 ' + esc($('#qQty').value) : '') +
-        ($('#qArea').value ? ' · ' + esc($('#qArea').value) : '');
-      openModal('' +
-        '<div class="modal-head"><h2>견적 요청서를 정리했습니다</h2><button class="modal-x" data-act="close-modal" aria-label="닫기">×</button></div>' +
-        '<div class="modal-body">' +
-          '<div class="alert"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg>' +
-          '<span>시안 환경이라 요청서는 실제로 전송되지 않았습니다. 아래 연락처로 보내 주시면 담당자가 확인합니다.</span></div>' +
-          '<p style="margin-bottom:8px;font-size:12.5px">' + summary + '</p>' +
-          '<p style="font-size:12px;margin:0"><b>' + CO.emails[0] + '</b><br><b>' + CO.emails[1] + '</b><br>' + CO.tel + ' · ' + CO.hours + '</p>' +
-        '</div>' +
-        '<div class="modal-foot"><a class="btn btn-line" href="mailto:' + CO.emails[0] + '?subject=' + encodeURIComponent('[그랑쉐프몰] 견적 요청') + '">메일 열기</a>' +
-        '<button class="btn btn-dark" data-act="close-modal">닫기</button></div>', { label: '견적 요청 정리' });
-    } else if (act === 'pay') {
-      placeOrder();
-    } else if (act === 'close-modal') {
-      closeModal();
-    } else if (act === 'go-complete') {
-      var no = t.dataset.no;
-      closeModal(false);
-      go('#/complete/' + no);
-    } else if (act === 'print') {
-      window.print();
+  /* ?id=gc-0001 로 들어오면 상세 라우트로 넘긴다 */
+  (function () {
+    var qid = /[?&]id=(gc-\d{4}|[0-9]{8,14})/.exec(location.search);
+    if (qid && !location.hash) {
+      location.replace(location.pathname + location.search + '#/p/' + qid[1]);
+      return;
     }
-  });
+    var hp = /^#\/?product\/(gc-\d{4})/.exec(location.hash || '');
+    if (hp) { location.replace(location.pathname + location.search + '#/p/' + hp[1]); }
+  })();
 
-  document.addEventListener('change', function (e) {
-    var t = e.target;
-    if (t.dataset && t.dataset.act === 'sort') {
-      ui.sort = t.value;
-      var list = filteredProducts();
-      var grid = $('.grid-products');
-      var count = $('.catalog-head .count');
-      if (grid) grid.outerHTML = '<div class="grid-products">' + list.map(productCard).join('') + '</div>';
-      if (count) count.textContent = list.length + '개';
-    }
-    if (t.dataset && t.dataset.act === 'qtyinput') { setQty(t.dataset.key, t.value); }
-    if (t.id === 'pdpQty') {
-      pdpState.qty = Math.max(1, Math.min(99, parseInt(t.value, 10) || 1));
-      var op = byId(pdpState.id).options[pdpState.oi];
-      if (typeof op.price === 'number') {
-        var tot = $('#pdpTotal');
-        if (tot) tot.textContent = money(op.price * pdpState.qty);
-      }
-    }
-  });
-
-  /* 검색 */
-  function doSearch(val) {
-    ui.q = val.trim();
-    ui.cat = 'all';
-    go('#/c/all' + (ui.q ? '?q=' + encodeURIComponent(ui.q) : ''));
-    closeMobilePanels();
-  }
-  var sf = $('#searchForm'), sfm = $('#searchFormMobile');
-  if (sf) sf.addEventListener('submit', function (e) { e.preventDefault(); doSearch($('#searchInput').value); });
-  if (sfm) sfm.addEventListener('submit', function (e) { e.preventDefault(); doSearch($('#searchInputMobile').value); });
-
-  function closeMobilePanels() {
-    var sp = $('#searchPanel'), mn = $('#mobileNav'), tg = $('#searchToggle'), bg = $('#burger');
-    if (sp) sp.hidden = true;
-    if (mn) mn.hidden = true;
-    if (tg) tg.setAttribute('aria-expanded', 'false');
-    if (bg) { bg.setAttribute('aria-expanded', 'false'); bg.classList.remove('open'); }
-  }
-  var st = $('#searchToggle');
-  if (st) st.addEventListener('click', function () {
-    var sp = $('#searchPanel');
-    var open = sp.hidden;
-    closeMobilePanels();
-    sp.hidden = !open;
-    st.setAttribute('aria-expanded', String(open));
-    if (open) setTimeout(function () { $('#searchInputMobile').focus(); }, 30);
-  });
-  var bg = $('#burger');
-  if (bg) bg.addEventListener('click', function () {
-    var mn = $('#mobileNav');
-    var open = mn.hidden;
-    closeMobilePanels();
-    mn.hidden = !open;
-    bg.setAttribute('aria-expanded', String(open));
-  });
-  $('#mobileNav').addEventListener('click', function (e) { if (e.target.closest('a')) closeMobilePanels(); });
-
-  /* 헤더 그림자 */
-  window.addEventListener('scroll', function () {
-    var h = $('#shopHeader');
-    if (h) h.classList.toggle('scrolled', window.scrollY > 8);
-  }, { passive: true });
-
-  /* 라우팅 시작 */
-  window.addEventListener('hashchange', function () { render(); closeMobilePanels(); });
+  window.addEventListener('hashchange', function () { render(); closePanels(); });
   render();
   syncCartUI();
+  loadDetailData();
 })();

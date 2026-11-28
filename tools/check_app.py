@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""앱을 브라우저 없이 실행해 보는 점검 스크립트 (quickjs + 최소 DOM 스텁).
+
+라우트별 렌더링에서 예외가 나는지, 목록·상세 HTML이 정상적으로 만들어지는지 확인한다.
+배포 전에 돌린다:  python3 tools/check_app.py
+"""
+import json
+import os
+import re
+import sys
+
+import quickjs
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHOP = os.path.dirname(HERE)
+
+STUB = r"""
+var listeners = {};
+function El(tag){
+  this.tagName = tag||'div'; this.innerHTML=''; this.textContent=''; this.value='';
+  this.dataset={}; this.hidden=false; this.checked=false; this.files=[];
+  this.style={}; this.children=[];
+  this.classList={add:function(){},remove:function(){},toggle:function(){},contains:function(){return false}};
+}
+El.prototype.setAttribute=function(){}; El.prototype.getAttribute=function(){return null};
+El.prototype.removeAttribute=function(){}; El.prototype.addEventListener=function(){};
+El.prototype.appendChild=function(c){this.children.push(c); return c};
+El.prototype.remove=function(){}; El.prototype.focus=function(){};
+El.prototype.querySelector=function(){return new El()};
+El.prototype.querySelectorAll=function(){return []};
+El.prototype.closest=function(){return null};
+El.prototype.scrollIntoView=function(){};
+El.prototype.insertBefore=function(){};
+El.prototype.getBoundingClientRect=function(){return {top:0,left:0,width:0,height:0}};
+
+var document = {
+  documentElement: new El('html'),
+  head: new El('head'),
+  body: new El('body'),
+  title: '',
+  createElement: function(t){return new El(t)},
+  querySelector: function(sel){ return SEL[sel] || new El(); },
+  querySelectorAll: function(){ return []; },
+  getElementById: function(id){ return SEL['#'+id] || null; },
+  addEventListener: function(type, fn){ (listeners[type]=listeners[type]||[]).push(fn); },
+  activeElement: null
+};
+var SEL = {
+  '#view': new El('main'),
+  '#cartCount': new El('span'),
+  '#cartBar': new El('div'),
+  '#barCount': new El('b'),
+  '#barTotal': new El('strong'),
+  '#brandLogo': new El('img'),
+  '#brandMark': new El('span'),
+  '#brandName': new El('strong'),
+  '#brandNameEn': new El('em'),
+  '#brandHome': new El('a'),
+  '#noticeText': new El('p'),
+  '#footerTagline': new El('p'),
+  '#footerNote': new El('p'),
+  '#footerLogo': new El('img'),
+  '#footerMark': new El('span'),
+  '#mobileNavCats': new El('div'),
+  '#modalRoot': new El('div'),
+  '#shopHeader': new El('header'),
+  '#searchInput': new El('input'),
+  '#searchInputMobile': new El('input'),
+  '#searchToggle': new El('button'),
+  '#burger': new El('button'),
+  '#mobileNav': new El('div'),
+  '#searchPanel': new El('div'),
+  '#toast': new El('div'),
+  '#filterBody': new El('div')
+};
+var store = {};
+var localStorage = {
+  getItem: function(k){ return Object.prototype.hasOwnProperty.call(store,k) ? store[k] : null; },
+  setItem: function(k,v){ store[k]=String(v); },
+  removeItem: function(k){ delete store[k]; }
+};
+var sessionStorage = localStorage;
+var location = { hash:'', search:'', pathname:'/', hostname:'toresyo2311-max.github.io', origin:'https://toresyo2311-max.github.io', replace:function(u){ this._replaced=u; } };
+var window = {
+  addEventListener: function(type, fn){ (listeners[type]=listeners[type]||[]).push(fn); },
+  scrollTo: function(){}, scrollY:0, location: location,
+  matchMedia: function(){ return {matches:false, addEventListener:function(){}} },
+  requestAnimationFrame: function(fn){ fn(); },
+  confirm: function(){ return true; }, alert: function(){},
+  print: function(){}, setTimeout: function(){ return 0; }, clearTimeout: function(){},
+  document: document, localStorage: localStorage, sessionStorage: sessionStorage,
+  console: {log:function(){}, warn:function(){}, error:function(){}}
+};
+window.window = window;
+var alert = function(){};
+var confirm = function(){ return true; };
+var setTimeout = function(){ return 0; };
+var clearTimeout = function(){};
+"""
+
+
+def load(search='', hash_=''):
+    ctx = quickjs.Context()
+    ctx.eval(STUB)
+    ctx.eval(f"location.search={json.dumps(search)}; location.hash={json.dumps(hash_)};")
+    for f in ['branding.js', 'data.js', 'prices.js', 'catalog.js', 'app.js']:
+        src = open(os.path.join(SHOP, 'assets', f), encoding='utf-8').read()
+        if f == 'app.js':
+            # 점검용으로 내부 함수를 잠깐 노출한다 (원본 파일은 건드리지 않는다)
+            src = src.replace('  loadDetailData();\n})();',
+                              '  loadDetailData();\n  window.__T = {ITEMS:ITEMS, DETAILS:DETAILS, detailFor:detailFor, brandLabel:brandLabel};\n})();')
+        ctx.eval(src)
+    return ctx
+
+
+def render(ctx, hash_):
+    ctx.eval(f"location.hash = {json.dumps(hash_)};")
+    ctx.eval("(function(){var l=listeners['hashchange']||[]; for(var i=0;i<l.length;i++) l[i]({});})();")
+    return ctx.eval("SEL['#view'].innerHTML")
+
+
+def main():
+    ctx = load()
+    home = ctx.eval("SEL['#view'].innerHTML")
+    print('홈 렌더:', len(home), 'bytes ·', ctx.eval("document.title"))
+    assert 'class="hero"' in home, '홈 히어로 없음'
+    assert 'class="pgrid"' in home, '홈 상품 그리드 없음'
+
+    listing = render(ctx, '#/c/all')
+    print('전체 목록:', len(listing), 'bytes')
+    assert 'pcard' in listing
+
+    pot = render(ctx, '#/c/pot')
+    n = pot.count('class="pcard"')
+    print('냄비·솥 카드:', n)
+
+    filtered = render(ctx, '#/c/pan?brand=' + '%ED%85%8C%ED%8C%94')
+    print('테팔 필터:', filtered.count('class="pcard"'), '카드')
+
+    search = render(ctx, '#/c/all?q=%EB%B0%A7%EB%93%9C')
+    print('"밧드" 검색:', search.count('class="pcard"'), '카드')
+
+    # 상세: 사진 있는 카드·없는 카드 섞어서
+    ids = ctx.eval("JSON.stringify(window.__T.ITEMS.filter(function(x,i){return i%97===0}).slice(0,20).map(function(x){return x.id}))")
+    ids = json.loads(ids)
+    for pid in ids:
+        html = render(ctx, '#/p/' + pid)
+        assert 'class="pdp' in html, f'{pid} 상세 렌더 실패'
+    print('상세 렌더:', len(ids), '건 통과')
+
+    render(ctx, '#/cart')
+    render(ctx, '#/checkout')
+    render(ctx, '#/orders')
+    guide = render(ctx, '#/guide')
+    print('안내 페이지:', len(guide), 'bytes')
+
+    # 브랜드 분기
+    ctx2 = load('?site=grandcook')
+    ctx2.eval("(function(){var l=listeners['hashchange']||[]; for(var i=0;i<l.length;i++) l[i]({});})();")
+    assert ctx2.eval("window.GC_BRAND.key") == 'grandcook', 'grandcook 분기 실패'
+    print('브랜드:', ctx2.eval("window.GC_BRAND.name"), '·', ctx2.eval("document.title"))
+
+    # 상세 데이터 병합 (3번 스키마 형태)
+    ctx3 = load()
+    ctx3.eval("""window.__T.DETAILS['gc-0001'] = {
+      code:'gc-0001', name:'테스트 상품', brand:'영수인터내셔널', subtitle:'한 줄 소개',
+      badges:['배지'], highlights:['문자열 특장점', {title:'제목', desc:'설명'}],
+      specs:{size:'24cm', material:'스테인리스'}, caution:['주의'], img:'assets/products/cat-01-pot.jpg',
+      gallery:['assets/products/cat-02-pan.jpg'], shipping_policy_key:'standard_parcel'
+    };""")
+    html = render(ctx3, '#/p/gc-0001')
+    assert '테스트 상품' in html and '문자열 특장점' in html and '제목' in html
+    assert '영수인터내셔널' not in html, '거래처 실명이 화면에 남았습니다'
+    print('상세 데이터 병합·거래처 실명 치환 통과')
+
+    print('\n모든 점검 통과')
+
+
+if __name__ == '__main__':
+    main()

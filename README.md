@@ -1,35 +1,78 @@
-# 그랑쉐프몰 (GRANDCHEF MALL) — 1차 시안
+# 그랑쉐프몰 · 그랜드쿡 — 판매몰
 
-(주)그랑쉐프 자체 주문·결제 판매몰의 **1차 시안(demo)** 입니다.
-정적 호스팅(GitHub Pages)에서 동작하는 상품 카탈로그 + 장바구니 + 주문서 흐름을 구현했습니다.
+(주)그랑쉐프의 자체 판매몰입니다. 같은 상품·같은 기능을 두 사이트 이름으로 운영합니다.
 
-- 라이브: https://toresyo2311-max.github.io/grandchef-shop/
+- 그랑쉐프몰 `mall.grandchef.co.kr` (또는 `?site=grandchef`)
+- 그랜드쿡 `grandcook.kr` (또는 `?site=grandcook`)
+
+주소의 호스트명이나 `?site=` 값으로 브랜드가 정해지고, 로고·사이트 이름·캐릭터·주문서 상호만 바뀝니다.
+상품 구성, 화면, 장바구니, 요청서는 두 사이트가 같습니다.
+
+- 미리보기: https://toresyo2311-max.github.io/grandchef-shop/?site=grandchef · https://toresyo2311-max.github.io/grandchef-shop/?site=grandcook
 - 회사소개 홈페이지: https://grandchef.co.kr
 
 ## 구성
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 셸(상단 고지바·헤더·푸터) + 라우팅 컨테이너 |
-| `assets/styles.css` | 디자인 시스템(웜 크림 #F7F3EC · 차콜 · 브론즈) |
-| `assets/data.js` | 상품 20종(업소용 10 · 가정용 10)과 회사·배송 정보 |
-| `assets/app.js` | 해시 라우터, 카탈로그·상세·장바구니·주문서·주문내역 로직 |
-| `assets/products/*` | 회사소개 홈페이지의 오리지널 제품 이미지 재사용 |
+| `index.html` | 셸(안내바·헤더·푸터·모달) |
+| `assets/branding.js` | 두 브랜드 정의와 사이트 판별(hostname · `?site=`) |
+| `assets/data.js` | 회사 정보·배송 정책·분류별 관리 안내 문구 |
+| `assets/catalog.js` | 상품 데이터 1,398카드(품목 2,443) — 생성 파일 |
+| `assets/prices.js` | 판매 단가 입력 파일 |
+| `assets/detail-data/` | 상품 상세페이지 문구 JSON (3번 스키마) |
+| `assets/img/products/` | 실제 제품 사진 1,044컷(800px JPEG + 400px WebP) |
+| `assets/img/character/` | 브랜드 캐릭터 WebP |
+| `assets/app.js` | 라우터·목록·상세·장바구니·요청서·인쇄 |
+| `tools/build_catalog.py` | 회사소개 사이트 카탈로그에서 상품 데이터 생성 |
+| `tools/build_characters.py` | 캐릭터 PNG → 투명 WebP |
+| `tools/check_app.py` | 배포 전 렌더 점검 |
 
-## 동작 범위
+## 상품 데이터
 
-- 상품 탐색: 카테고리 필터 · 정렬 · 검색
-- 상품 상세: 규격 옵션별 금액, 수량, `회원/견적 협의` 옵션은 견적 요청으로 전환
-- 장바구니: 수량·삭제·합계 자동 계산, `localStorage` 유지
-- 주문서: 주문자/배송지, 부울경 직배송·택배, 신용카드·간편결제·무통장입금(세금계산서)
-- 결제 버튼: **PG(토스페이먼츠/포트원) 실결제 연동 대기** 모달 + 주문번호·요약, 실제 청구 없음
-- 주문내역서: 저장·재조회·인쇄(`window.print`)
+`assets/catalog.js`는 직접 고치지 않습니다. 회사소개 사이트(`../granshef-company`)의
+`assets/catalog.js`·`products.js`를 원본으로 다음 명령으로 다시 만듭니다.
 
-## 주의
+```
+python3 tools/build_catalog.py --copy-images
+```
 
-- 표시 금액은 실제 판매가가 아닌 **시안 예시가**입니다.
-- 결제(PG)는 연동되지 않았습니다. 주문서는 브라우저 `localStorage`에만 저장되며 서버로 전송되지 않습니다.
-- 상품 이미지는 회사소개 홈페이지의 예시 이미지를 재사용했습니다.
+- 카드 ID는 묶음 순서대로 `gc-0001` ~ `gc-1398` 고정입니다.
+- 품목 2,443개를 같은 시리즈·규격끼리 묶어 1,398개 카드로 보여 줍니다.
+- 사진이 있는 상품, 일반 취급 상품이 목록 앞에 옵니다.
+
+## 판매가 넣기
+
+`assets/prices.js`에 상품코드(바코드)나 옵션 키로 금액을 넣으면 그 상품은 바로
+일반 쇼핑몰 가격·결제 흐름으로 바뀝니다. 금액이 없는 상품은 "판매가 별도 안내"로 두고
+장바구니 → 요청서(견적) 흐름으로 처리합니다.
+
+```js
+window.GC_PRICES = { "8805353176066": 12900 };
+```
+
+## 상세페이지 문구
+
+`assets/detail-data/`에 상품코드별 JSON을 두고 `index.json`의 `files`에 파일 이름을 적습니다.
+형식은 `assets/detail-data/README.md` 참고(3번 스키마 v1.1). 파일이 없으면 카탈로그 기본 정보로 표시합니다.
+
+## 상품 URL
+
+- `#/p/gc-0001`
+- `?id=gc-0001` (넘어오면 상세 라우트로 이동)
+- `#product/gc-0001`
+
+## 지켜야 하는 것
+
+- 원가·마진율·거래처 실명·재무 수치는 넣지 않습니다. 공급 거래처 이름은 화면에서
+  `그랑쉐프 엄선`(그랜드쿡 사이트는 `그랜드쿡`)으로 바뀝니다(`assets/data.js`의 `supplierReplace`).
+- 확인되지 않은 재질·원산지·열원은 표시하지 않습니다.
+- 모바일 390px에서 가로 스크롤이 생기지 않아야 합니다.
+
+## 아직 정해지지 않은 것
+
+- 판매 단가·배송비 확정, PG(결제대행) 연동, 통신판매업 신고번호
+- 커스텀 도메인 연결(`mall.grandchef.co.kr`, `grandcook.kr`)
 
 ## 문의
 
