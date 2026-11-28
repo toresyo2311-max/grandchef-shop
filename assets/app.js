@@ -582,7 +582,7 @@
               : '<p class="price-sale is-quote">판매가 별도 안내</p>' +
                 '<p class="price-sub">규격과 수량을 알려주시면 단가와 납기를 안내드립니다.<br>대표전화 051-892-8930</p>') +
           '</div>' +
-          mascotCard(esc(BRAND.name) + '이 고른 주방용품입니다. 규격·수량을 확인해 견적으로 안내드립니다.', BRAND.mascotSubject + ' 고른 상품') +
+          mascotCard('규격과 수량을 알려주시면 단가와 납기를 확인해 안내드립니다.', BRAND.mascotSubject + ' 고른 상품') +
         '</section>' +
 
         /* ③ 규격·수량 */
