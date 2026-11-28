@@ -108,7 +108,7 @@ def load(search='', hash_=''):
         if f == 'app.js':
             # 점검용으로 내부 함수를 잠깐 노출한다 (원본 파일은 건드리지 않는다)
             src = src.replace('  loadDetailData();\n})();',
-                              '  loadDetailData();\n  window.__T = {ITEMS:ITEMS, DETAILS:DETAILS, detailFor:detailFor, brandLabel:brandLabel};\n})();')
+                              '  loadDetailData();\n  window.__T = {ITEMS:ITEMS, DETAILS:DETAILS, detailFor:detailFor, brandLabel:brandLabel,\n    brandOf:brandOf, priceText:priceText, optionPriceText:optionPriceText, discountRate:discountRate};\n})();')
         ctx.eval(src)
     return ctx
 
@@ -129,6 +129,14 @@ def main():
     listing = render(ctx, '#/c/all')
     print('전체 목록:', len(listing), 'bytes')
     assert 'pcard' in listing
+    assert '그랑쉐프 엄선' not in listing, '“그랑쉐프 엄선” 치환이 남았습니다'
+    assert '직영거래처' not in listing, '내부 관리용 표기가 화면에 남았습니다'
+
+    real = render(ctx, '#/c/all?brand=' + '%ED%82%A4%EC%B9%9C%ED%94%8C%EB%9D%BC%EC%9B%8C')
+    n_real = real.count('class="pcard"')
+    print('키친플라워 브랜드 필터:', n_real, '장')
+    assert n_real > 0, '실제 브랜드(키친플라워) 상품이 필터에 없습니다'
+    assert 'class="pcard-brand">키친플라워' in real, '카드에 실제 브랜드가 표시되지 않습니다'
 
     pot = render(ctx, '#/c/pot')
     n = pot.count('class="pcard"')
@@ -186,6 +194,29 @@ def main():
     assert '₩12,900' in html, '단가 입력 후 금액이 표시되지 않습니다'
     assert '바로 주문' in html or '바로 구매' in html, '단가 입력 후 구매 버튼이 없습니다'
     print('단가 입력 시 판매 모드 전환 통과')
+
+    # 정가(original_price) + 할인가 → 정가 취소선·할인율 계산
+    ctx5 = load()
+    ctx5.eval("window.GC_PRICES['8805353176066'] = {price: 12900, original_price: 19900};")
+    rate = ctx5.eval("window.__T.discountRate({price:12900, original_price:19900})")
+    print('할인율 계산(12,900/19,900):', rate, '%')
+    assert rate == 35, '할인율 계산이 맞지 않습니다'
+    card = ctx5.eval("(function(){var it=window.__T.ITEMS.filter(function(x){return x.id==='gc-0001'})[0];"
+                     "it.options[0].price=12900; it.options[0].original_price=19900;"
+                     "return window.__T.priceText(it);})()")
+    assert '<s class="price-was">₩19,900</s>' in card and '₩12,900' in card and '35%' in card, card
+    html = render(ctx5, '#/p/gc-0001')
+    assert '₩19,900' in html and '₩12,900' in html and '35%' in html, '상세에 정가·할인율이 표시되지 않습니다'
+    assert 'original_price' not in html
+    print('정가·할인가·할인율 표시 통과')
+
+    # 정가가 판매가보다 낮거나 같으면 할인 표시하지 않는다
+    ctx6 = load()
+    ctx6.eval("window.GC_PRICES['8805353176066'] = {price: 19900, original_price: 19900};")
+    assert ctx6.eval("window.__T.discountRate({price:19900, original_price:19900})") == 0
+    html = render(ctx6, '#/p/gc-0001')
+    assert 'price-was' not in html, '정가와 판매가가 같으면 취소선을 표시하지 않아야 합니다'
+    print('정가=판매가일 때 할인 미표시 통과')
 
     print('\n모든 점검 통과')
 

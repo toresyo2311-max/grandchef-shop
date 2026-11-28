@@ -18,8 +18,13 @@ import os
 import shutil
 import sys
 
-# 공급 거래처 실명은 데이터에도 남기지 않는다. 앱이 사이트 이름으로 바꿔 표시한다.
-SUPPLIERS = {'직영거래처', '영수인터내셔널', '동복무역', '화성연료', '키친플라워', '대원경금속', '대원알미늄'}
+# 카탈로그의 브랜드 값은 기본적으로 그대로 노출한다(키친플라워·대원경금속·화성연료·토스코·
+# 해피콜·테팔·동복무역·영수인터내셔널 등 모두 실제 브랜드).
+# 아래는 회사 내부 조달 표기라 브랜드로 내보내지 않는 값이다 — 대표님 지시(2026-11-28).
+INTERNAL_SUPPLIERS = {'직영거래처', '와우예스굳'}
+
+# 상품명에 브랜드가 붙어 있는데 브랜드 칸이 내부 표기일 때 이름에서 찾아 쓰는 별칭
+BRAND_ALIAS = {'토스코': 'TOSCO', '유진토스코': 'TOSCO', 'tosco': 'TOSCO'}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOP = os.path.dirname(HERE)
@@ -46,11 +51,37 @@ window.__OUT=JSON.stringify(GROUPS.map(function(g){return {b:g.b,base:g.base,c:g
 
 
 def clean_name(text):
-    """품명에 섞인 공급 거래처 이름은 떼어 낸다. (브랜드는 따로 표시)"""
+    """품명에 섞인 내부 거래처 표기만 떼어 낸다. 실제 브랜드명은 그대로 둔다."""
     out = text
-    for name in SUPPLIERS:
+    for name in INTERNAL_SUPPLIERS:
         out = out.replace(name + ' ', '').replace(name, '')
     return out.strip() or text
+
+
+def brand_tokens(groups):
+    """카탈로그에 들어 있는 실제 브랜드 이름 목록 (긴 이름 먼저 맞춘다)."""
+    names = set()
+    for g in groups:
+        b = (g['b'] or '').strip()
+        if b and b not in INTERNAL_SUPPLIERS:
+            names.add(b)
+    names.update({'그랑쉐프', '그랜드쿡'})
+    tokens = [(alias, brand) for alias, brand in BRAND_ALIAS.items()]
+    tokens += [(n, n) for n in names]
+    tokens.sort(key=lambda t: len(t[0]), reverse=True)
+    return tokens
+
+
+def brand_of(g, tokens):
+    """카드의 브랜드 값. 내부 표기면 상품명에서 실제 브랜드를 찾고, 없으면 빈 값(미표기)."""
+    b = (g['b'] or '').strip()
+    if b not in INTERNAL_SUPPLIERS:
+        return b
+    text = ' '.join([g['base']] + [v['n'] for v in g['variants']]).lower()
+    for alias, brand in tokens:
+        if alias.lower() in text:
+            return brand
+    return ''
 
 
 def read_categories():
@@ -71,6 +102,7 @@ def read_categories():
 
 def main():
     groups = read_company_groups()
+    tokens = brand_tokens(groups)
     cats = read_categories()
     print(f'카드 {len(groups)}개 · 품목 {sum(len(g["variants"]) for g in groups)}개')
 
@@ -101,7 +133,7 @@ def main():
             'id': f'gc-{idx:04d}',
             'code': lead['code'] or '',
             'name': clean_name(g['base']),
-            'brand': 'OWN' if g['b'] in SUPPLIERS else g['b'],
+            'brand': brand_of(g, tokens),
             'cat': g['c'],
             'series': bool(g['ser']),
             'subtitle': '',

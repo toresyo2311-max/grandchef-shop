@@ -59,6 +59,25 @@
     if (Object.prototype.hasOwnProperty.call(SHOP.supplierReplace || {}, name)) return '';
     return name;
   }
+  var BRAND_POOL = null;
+  function brandPool() {
+    if (BRAND_POOL) return BRAND_POOL;
+    var seen = {};
+    ITEMS.forEach(function (it) { var b = brandLabel(it.brand); if (b) seen[b] = 1; });
+    BRAND_POOL = Object.keys(seen).sort(function (a, b) { return b.length - a.length; });
+    return BRAND_POOL;
+  }
+  /* 상세 문구에 브랜드가 비었거나 내부 표기면 상품명에서 실제 브랜드를 찾는다 */
+  function brandOf(it, name) {
+    var b = brandLabel(name);
+    if (b) return b;
+    var text = String((it && it.name) || '').toLowerCase();
+    var list = brandPool();
+    for (var i = 0; i < list.length; i++) {
+      if (text.indexOf(list[i].toLowerCase()) > -1) return list[i];
+    }
+    return '';
+  }
 
   /* ── 상품 사진 ─────────────────────────────────────────── */
   var IMG_BASE = SHOP.productImageBase || '';
@@ -92,9 +111,11 @@
     ITEMS.forEach(function (it) {
       it.options.forEach(function (o) {
         var p = PRICES[o.code] || PRICES[o.key];
-        if (typeof p === 'number') { o.price = p; }
+        if (typeof p === 'number') { o.price = p; delete o.original_price; }
         else if (p && typeof p.price === 'number') {
           o.price = p.price;
+          if (typeof p.original_price === 'number') o.original_price = p.original_price;
+          else delete o.original_price;
           if (p.unit) o.unit = p.unit;
         }
       });
@@ -106,14 +127,38 @@
     return vals.length ? Math.min.apply(null, vals) : null;
   }
   function anyPriced(it) { return priceOfItem(it) !== null; }
+  /* 정가(original_price)가 판매가보다 높을 때만 할인율을 계산한다 */
+  function discountRate(o) {
+    if (!o || typeof o.price !== 'number' || typeof o.original_price !== 'number') return 0;
+    if (o.original_price <= o.price) return 0;
+    var r = Math.round((o.original_price - o.price) / o.original_price * 100);
+    return r >= 1 ? r : 0;
+  }
+  function wasText(o) {
+    return discountRate(o) ? '<s class="price-was">' + money(o.original_price) + '</s>' : '';
+  }
+  function offText(o) {
+    var r = discountRate(o);
+    return r ? '<i class="price-off">' + r + '%</i>' : '';
+  }
+  function cheapestOption(it) {
+    var best = null;
+    it.options.forEach(function (o) {
+      if (typeof o.price !== 'number') return;
+      if (!best || o.price < best.price) best = o;
+    });
+    return best;
+  }
   function priceText(it) {
-    var min = priceOfItem(it);
-    if (min === null) return '<span class="price-quote">판매가 별도 안내</span>';
-    return '<b>' + money(min) + '</b>' + (it.options.length > 1 ? '<em>부터</em>' : '');
+    var best = cheapestOption(it);
+    if (!best) return '<span class="price-quote">판매가 별도 안내</span>';
+    return wasText(best) + '<b>' + money(best.price) + '</b>' +
+      (it.options.length > 1 ? '<em>부터</em>' : '') + offText(best);
   }
   function optLabel(o) { return !o || o.label === '규격 미표기' ? '단일 규격' : o.label; }
   function optionPriceText(o) {
-    return typeof o.price === 'number' ? money(o.price) : '판매가 별도 안내';
+    if (typeof o.price !== 'number') return '판매가 별도 안내';
+    return wasText(o) + money(o.price) + offText(o);
   }
 
   /* ── 상세 데이터 병합 ─────────────────────────────────── */
@@ -178,6 +223,7 @@
           label: m.label || o.label,
           size_note: m.size_note || o.size_note,
           price: typeof m.price === 'number' ? m.price : o.price,
+          original_price: typeof m.original_price === 'number' ? m.original_price : o.original_price,
           inquiry_only: m.inquiry_only != null ? m.inquiry_only : o.inquiry_only,
           img: m.img || o.img
         };
@@ -185,7 +231,7 @@
     }
     return {
       name: (multi ? '' : (d.name || '')) || it.name,
-      brand: brandLabel(d.brand || it.brand),
+      brand: brandOf(it, d.brand || it.brand),
       subtitle: d.subtitle || '',
       badges: badges,
       highlights: hl,
@@ -282,6 +328,7 @@
     if (ui.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
     else if (ui.sort === 'brand') list.sort(function (a, b) {
       var x = brandLabel(a.brand), y = brandLabel(b.brand);
+      if (!x !== !y) return x ? -1 : 1;   /* 브랜드 미표기 상품은 뒤로 */
       return x === y ? a.name.localeCompare(b.name, 'ko') : x.localeCompare(y, 'ko');
     });
     return list;
@@ -526,7 +573,9 @@
 
     /* ③ 규격 선택 */
     var opts = d.options.map(function (o, i) {
-      var st = typeof o.price === 'number' ? money(o.price) : '견적';
+      var st = typeof o.price === 'number'
+        ? (discountRate(o) ? '<s>' + money(o.original_price) + '</s>' + money(o.price) + ' <b>' + discountRate(o) + '%</b>' : money(o.price))
+        : '견적';
       return '<label class="opt-chip"><input type="radio" name="pdpopt" value="' + i + '"' +
         (i === pdpState.oi ? ' checked' : '') + '>' +
         '<span class="opt-label">' + esc(optLabel(o)) + '</span><span class="opt-price">' + st + '</span></label>';
@@ -547,7 +596,7 @@
         }).join('') + '</tr>' +
         '<tr><th scope="row">판매가</th>' + cols.map(function (o) {
           return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' +
-            (typeof o.price === 'number' ? money(o.price) : '별도 안내') + '</td>';
+            (typeof o.price === 'number' ? wasText(o) + money(o.price) + offText(o) : '별도 안내') + '</td>';
         }).join('') + '</tr>' +
         '<tr><th scope="row">취급</th>' + cols.map(function (o) {
           return '<td class="' + (d.options[pdpState.oi].key === o.key ? 'is-pick' : '') + '">' +
@@ -621,8 +670,9 @@
           '<div class="badge-row">' + badges + '</div>' +
           '<div class="price-box">' +
             (priced
-              ? '<p class="price-sale">' + money(op.price) + '<span class="price-unit">/ ' + esc(op.unit || '개') + '</span></p>' +
-                '<p class="price-sub">부가세 포함 판매가입니다. 규격·수량에 따라 달라질 수 있습니다.<br>업소 대량 주문은 견적으로 안내드립니다.</p>'
+              ? '<p class="price-sale">' + wasText(op) + money(op.price) + '<span class="price-unit">/ ' + esc(op.unit || '개') + '</span>' + offText(op) + '</p>' +
+                '<p class="price-sub">' + (discountRate(op) ? '정가 ' + money(op.original_price) + '에서 ' + discountRate(op) + '% 할인한 판매가입니다. ' : '') +
+                '부가세 포함 판매가입니다. 규격·수량에 따라 달라질 수 있습니다.<br>업소 대량 주문은 견적으로 안내드립니다.</p>'
               : '<p class="price-sale is-quote">판매가 별도 안내</p>' +
                 '<p class="price-sub">규격과 수량을 알려주시면 단가와 납기를 안내드립니다.<br>대표전화 051-892-8930</p>') +
           '</div>' +
@@ -727,13 +777,24 @@
       var o = optOf(it, l.okey);
       return {
         key: l.id + '::' + l.okey, id: l.id, okey: l.okey, qty: l.qty,
-        item: it, option: o, price: typeof o.price === 'number' ? o.price : null
+        item: it, option: o, price: typeof o.price === 'number' ? o.price : null,
+        original: (typeof o.price === 'number' && typeof o.original_price === 'number' && o.original_price > o.price) ? o.original_price : null
       };
     });
   }
   function cartCount() { return cart.reduce(function (s, l) { return s + l.qty; }, 0); }
   function cartSubtotal() {
     return cartLines().reduce(function (s, l) { return s + (l.price ? l.price * l.qty : 0); }, 0);
+  }
+  /* 정가 기준 합계 — 할인 금액을 보여 줄 때 쓴다 */
+  function cartListSubtotal() {
+    return cartLines().reduce(function (s, l) {
+      return s + ((l.original || l.price || 0) * l.qty);
+    }, 0);
+  }
+  function cartDiscount() {
+    var diff = cartListSubtotal() - cartSubtotal();
+    return diff > 0 ? diff : 0;
   }
   function cartHasPrice() { return cartLines().some(function (l) { return l.price !== null; }); }
   function shipFee(sub, m) {
@@ -776,11 +837,13 @@
     var hasPrice = cartHasPrice();
     var sub = cartSubtotal();
     var fee = shipFee(sub, shipMethod);
+    var listSub = cartListSubtotal();
+    var discount = cartDiscount();
     var items = lines.map(function (l) {
       return '<div class="cart-item">' +
         '<a class="ci-img" href="#/p/' + l.id + '">' + photoTag(itemPhoto(l.item), l.item.name, '', true, '86px') + '</a>' +
         '<div class="ci-main">' +
-          '<p class="ci-sub">' + esc(brandLabel(l.item.brand)) + ' · ' + esc(CAT_LABEL[l.item.cat] || '') + '</p>' +
+          '<p class="ci-sub">' + (brandLabel(l.item.brand) ? esc(brandLabel(l.item.brand)) + ' · ' : '') + esc(CAT_LABEL[l.item.cat] || '') + '</p>' +
           '<p class="ci-name"><a href="#/p/' + l.id + '">' + esc(l.item.name) + '</a></p>' +
           '<p class="ci-opt">' + esc(optLabel(l.option)) + (l.option.code ? ' · ' + esc(l.option.code) : '') +
             (l.option.inquiry_only ? ' · 재고 확인 후 발주' : '') + '</p>' +
@@ -793,7 +856,9 @@
             '<button class="ci-remove" type="button" data-act="remove" data-key="' + l.key + '">삭제</button>' +
           '</div>' +
         '</div>' +
-        '<div class="ci-price">' + (l.price !== null ? money(l.price * l.qty) + '<small>' + money(l.price) + ' × ' + l.qty + '</small>' : '별도 안내') + '</div>' +
+        '<div class="ci-price">' + (l.price !== null
+          ? money(l.price * l.qty) + '<small>' + (l.original ? '<s>' + money(l.original * l.qty) + '</s> ' : '') + money(l.price) + ' × ' + l.qty + '</small>'
+          : '별도 안내') + '</div>' +
       '</div>';
     }).join('');
 
@@ -811,7 +876,11 @@
           '<div class="panel-head"><h2>' + (hasPrice ? '결제 예정 금액' : '금액 안내') + '</h2></div>' +
           '<div class="panel-body">' +
             (hasPrice
-              ? '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
+              ? (discount
+                  ? '<div class="sum-line"><span>정가 합계</span><b><s>' + money(listSub) + '</s></b></div>' +
+                    '<div class="sum-line"><span>할인 금액</span><b class="off">-' + money(discount) + '</b></div>'
+                  : '') +
+                '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
                 '<div class="sum-line"><span>배송비</span><b>' + (fee === 0 ? '<span class="free">무료</span>' : money(fee)) + '</b></div>' +
                 '<div class="sum-total"><span>합계</span><strong>' + money(sub + fee) + '</strong></div>' +
                 '<p class="sum-note">' + money(SHOP.shipping.freeOver) + ' 이상 주문 시 배송비가 무료입니다.</p>'
@@ -840,8 +909,10 @@
     var method = f.pay || 'card';
     var items = lines.map(function (l) {
       return '<div class="sum-item"><span>' + esc(l.item.name) + '<br><span class="muted">' + esc(l.option.label) + ' × ' + l.qty + '</span></span>' +
-        '<b>' + (l.price !== null ? money(l.price * l.qty) : '별도') + '</b></div>';
+        '<b>' + (l.price !== null ? (l.original ? '<s class="price-was">' + money(l.original * l.qty) + '</s> ' : '') + money(l.price * l.qty) : '별도') + '</b></div>';
     }).join('');
+    var listSub = cartListSubtotal();
+    var discount = cartDiscount();
 
     return '<div class="page"><div class="wrap">' +
       '<div class="page-head"><div><h1>' + (hasPrice ? '주문서 작성' : '주문·견적 요청서') + '</h1>' +
@@ -899,8 +970,12 @@
           '<div class="panel-body">' +
             '<div class="sum-items">' + items + '</div>' +
             (hasPrice
-              ? '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
-                '<div class="sum-line"><span>배송비 <span class="muted" id="feeMode">(' + (shipMethod === 'direct' ? '직배송' : '택배') + ')</span></span><b id="coFee">' + (fee === 0 ? '<span class="free">무료</span>' : money(fee)) + '</b></div>' +
+              ? (discount
+                  ? '<div class="sum-line"><span>정가 합계</span><b><s>' + money(listSub) + '</s></b></div>' +
+                    '<div class="sum-line"><span>할인 금액</span><b class="off">-' + money(discount) + '</b></div>'
+                  : '') +
+                '<div class="sum-line"><span>상품 합계</span><b>' + money(sub) + '</b></div>' +
+                '<div class="sum-line"><span>배송비 <span class="muted" id="feeMode">(' + (shipMethod === 'direct' ? '직배송' : '택배') + ')</span></span><b id="coFee">' + (fee === 0 ? '<span class="free">무료</span>' : money(fee)) + '</b></div>' + +
                 '<div class="sum-total"><span>결제 예정 금액</span><strong id="coTotal">' + money(sub + fee) + '</strong></div>'
               : '<div class="sum-line"><span>담은 상품</span><b>' + cartCount() + '개</b></div>' +
                 '<div class="sum-total"><span>금액</span><strong class="quote-total">규격·수량 확인 후 안내</strong></div>') +
