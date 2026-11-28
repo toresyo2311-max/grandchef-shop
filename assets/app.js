@@ -52,12 +52,11 @@
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function uniq(a) { var o = [], s = {}; a.forEach(function (x) { if (x && !s[x]) { s[x] = 1; o.push(x); } }); return o; }
 
-  /* 거래처 실명은 화면에 내보내지 않는다 */
+  /* 브랜드 표기: 실제 제품 브랜드는 그대로, 순수 유통 거래처와 미표기(OWN)는 감춘다 */
   function brandLabel(name) {
-    if (name === 'OWN' || name === '기타') return BRAND.supplierLabel || '그랑쉐프 엄선';
-    if (Object.prototype.hasOwnProperty.call(SHOP.supplierReplace || {}, name)) {
-      return BRAND.supplierLabel || '그랑쉐프 엄선';
-    }
+    name = String(name == null ? '' : name).trim();
+    if (!name || name === 'OWN' || name === '기타') return '';
+    if (Object.prototype.hasOwnProperty.call(SHOP.supplierReplace || {}, name)) return '';
     return name;
   }
 
@@ -299,7 +298,7 @@
         photoTag(itemPhoto(it), '', '', true, '(max-width: 620px) 45vw, 260px') +
       '</a>' +
       '<div class="pcard-body">' +
-        '<p class="pcard-brand">' + esc(d.brand) + '</p>' +
+        (d.brand ? '<p class="pcard-brand">' + esc(d.brand) + '</p>' : '') +
         '<h3 class="pcard-name"><a href="#/p/' + it.id + '">' + esc(d.name) + '</a></h3>' +
         '<p class="pcard-spec">' + spec + '</p>' +
         '<div class="pcard-foot">' +
@@ -317,7 +316,7 @@
 
   function brandOptions() {
     var count = {};
-    ITEMS.forEach(function (it) { var b = brandLabel(it.brand); count[b] = (count[b] || 0) + 1; });
+    ITEMS.forEach(function (it) { var b = brandLabel(it.brand); if (!b) return; count[b] = (count[b] || 0) + 1; });
     return Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b, 'ko'); })
       .map(function (b) { return { name: b, count: count[b] }; });
   }
@@ -559,14 +558,15 @@
     }
 
     /* ⑤ 스펙 표 */
-    var specRows = [
-      ['브랜드', d.brand],
+    var specRows = [];
+    if (d.brand) specRows.push(['브랜드', d.brand]);
+    specRows.push(
       ['분류', CAT_LABEL[it.cat] || ''],
       ['규격', op.size_note || (op.label === '규격 미표기' ? '단일 규격' : op.label)],
       ['상품코드', op.code || '—'],
       ['판매 단위', '1' + (op.unit || '개')],
       ['취급', op.inquiry_only ? '재고 확인 후 발주' : '판매 상품']
-    ];
+    );
     var sp = d.specs || {};
     if (sp.size) specRows.push(['크기', sp.size]);
     if (sp.capacity) specRows.push(['용량', sp.capacity]);
@@ -615,7 +615,7 @@
 
         /* ② 브랜드·이름·카피·배지·가격 */
         '<section class="section head">' +
-          '<p class="brand-label"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' +
+          (d.brand ? '<p class="brand-label"><a href="#/c/' + it.cat + '?brand=' + encodeURIComponent(d.brand) + '">' + esc(d.brand) + '</a></p>' : '') +
           '<h1>' + esc(d.name) + '</h1>' +
           (d.subtitle ? '<p class="tagline">' + esc(d.subtitle) + '</p>' : '') +
           '<div class="badge-row">' + badges + '</div>' +
@@ -1454,7 +1454,7 @@
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: d.name,
-      brand: { '@type': 'Brand', name: d.brand },
+      brand: d.brand ? { '@type': 'Brand', name: d.brand } : undefined,
       sku: it.code || it.id,
       image: [imgUrl(itemPhoto(it))],
       description: d.subtitle,

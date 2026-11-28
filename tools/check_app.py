@@ -164,15 +164,20 @@ def main():
     # 상세 데이터 병합 (3번 스키마 형태)
     ctx3 = load()
     ctx3.eval("""window.__T.DETAILS['gc-0001'] = {
-      code:'gc-0001', name:'테스트 상품', brand:'영수인터내셔널', subtitle:'한 줄 소개',
+      code:'gc-0001', name:'테스트 상품', brand:'직영거래처', subtitle:'한 줄 소개',
       badges:['배지'], highlights:['문자열 특장점', {title:'제목', desc:'설명'}],
       specs:{size:'24cm', material:'스테인리스'}, caution:['주의'], img:'assets/products/cat-01-pot.jpg',
       gallery:['assets/products/cat-02-pan.jpg'], shipping_policy_key:'standard_parcel'
     };""")
     html = render(ctx3, '#/p/gc-0001')
     assert '테스트 상품' in html and '문자열 특장점' in html and '제목' in html
-    assert '영수인터내셔널' not in html, '거래처 실명이 화면에 남았습니다'
-    print('상세 데이터 병합·거래처 실명 치환 통과')
+    assert '직영거래처' not in html, '내부 관리용 표기가 화면에 남았습니다'
+
+    # 실제 제품 브랜드는 그대로 보여야 한다 (동복무역·영수인터내셔널·화성연료 포함)
+    ctx3.eval("window.__T.DETAILS['gc-0001'].brand = '영수인터내셔널';")
+    html = render(ctx3, '#/p/gc-0001')
+    assert '영수인터내셔널' in html, '실제 제품 브랜드가 화면에 나오지 않습니다'
+    print('상세 데이터 병합·브랜드 표기 통과')
 
     # 단가를 넣으면 결제 흐름으로 바뀌는지
     ctx4 = load()
