@@ -54,7 +54,7 @@
 
   /* 거래처 실명은 화면에 내보내지 않는다 */
   function brandLabel(name) {
-    if (name === 'OWN') return BRAND.supplierLabel || '그랑쉐프 엄선';
+    if (name === 'OWN' || name === '기타') return BRAND.supplierLabel || '그랑쉐프 엄선';
     if (Object.prototype.hasOwnProperty.call(SHOP.supplierReplace || {}, name)) {
       return BRAND.supplierLabel || '그랑쉐프 엄선';
     }
@@ -118,8 +118,52 @@
   }
 
   /* ── 상세 데이터 병합 ─────────────────────────────────── */
-  function detailFor(it) {
-    var d = DETAILS[it.code] || DETAILS[it.id] || {};
+  /* 규격이 여럿인 카드에서 고른 규격의 상세 레코드를 찾는다.
+     상품코드가 비어 있는 규격(해피콜·키친프리 일부)은 규격 이름과 상품명을 맞춰 고른다. */
+  function detailTokens(s) {
+    return String(s || '').toLowerCase().replace(/[()\[\],·/]/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  function optionDetail(it, opt) {
+    if (!opt) return null;
+    if (opt.code && DETAILS[opt.code]) return DETAILS[opt.code];
+    var recs = DETAIL_BY_CARD[it.id] || [];
+    if (!recs.length) return null;
+    var want = detailTokens([opt.label, opt.size_note].join(' '));
+    var need = want.filter(function (t) { return !/^\d/.test(t); });
+    var num = want.filter(function (t) { return /^\d/.test(t); });
+    var best = null, bestScore = 0;
+    recs.forEach(function (rec) {
+      var have = detailTokens(rec.name);
+      var has = function (t) { return have.indexOf(t) > -1; };
+      if (need.length) {
+        for (var i = 0; i < need.length; i++) { if (!has(need[i])) return; }
+      } else if (num.length) {
+        if (!num.some(has)) return;
+      } else {
+        return;
+      }
+      var score = num.filter(has).length * 2 + need.filter(has).length;
+      if (score > bestScore) { bestScore = score; best = rec; }
+    });
+    return best;
+  }
+
+  function detailFor(it, oi) {
+    var opts0 = (it.options && it.options.length) ? it.options : [{}];
+    var index = (oi == null) ? 0 : Math.max(0, Math.min(opts0.length - 1, oi));
+    var sel = opts0[index] || {};
+    /* 규격이 여러 개인 카드는 고른 규격의 상세 문구를 쓴다(규격별 레코드).
+       그 규격의 레코드가 없으면 카탈로그 기본 정보만 보여준다. */
+    var multi = opts0.length > 1;
+    var d = multi ? (optionDetail(it, sel) || {}) : (DETAILS[it.code] || DETAILS[it.id] || {});
+    var specs = d.specs || {};
+    var sizeText = norm(sel.size_note || sel.label || '');
+    if (specs.size && sizeText && norm(specs.size) === sizeText) {
+      /* 규격표의 '규격' 행과 같은 값이라 크기 행은 생략 */
+      var kept = {};
+      for (var sk in specs) { if (sk !== 'size') kept[sk] = specs[sk]; }
+      specs = kept;
+    }
     var gallery = uniq([d.img || '', it.img || ''].concat(d.gallery || [], it.gallery || []));
     var badges = (d.badges && d.badges.length) ? d.badges.slice() : defaultBadges(it);
     var hl = d.highlights && d.highlights.length ? d.highlights : defaultHighlights(it);
@@ -141,12 +185,12 @@
       });
     }
     return {
-      name: d.name || it.name,
+      name: (multi ? '' : (d.name || '')) || it.name,
       brand: brandLabel(d.brand || it.brand),
       subtitle: d.subtitle || '',
       badges: badges,
       highlights: hl,
-      specs: d.specs || {},
+      specs: specs,
       caution: (d.caution && d.caution.length) ? d.caution : (SHOP.care[it.cat] || SHOP.careDefault),
       gallery: gallery.length ? gallery : [itemPhoto(it)],
       policy: SHOP.policies[d.shipping_policy_key] || SHOP.policies.direct_busan_parcel,
@@ -463,7 +507,7 @@
     var it = BY_ID[id];
     if (!it) return notFound();
     if (pdpState.id !== id) pdpState = { id: id, oi: 0, qty: 1, shot: 0 };
-    var d = detailFor(it);
+    var d = detailFor(it, pdpState.oi);
     var op = d.options[pdpState.oi] || d.options[0];
     var priced = typeof op.price === 'number';
     var total = priced ? op.price * pdpState.qty : null;
@@ -1223,7 +1267,7 @@
       render(true);
     } else if (act === 'zoom') {
       var it = BY_ID[pdpState.id];
-      var d = it ? detailFor(it) : null;
+      var d = it ? detailFor(it, pdpState.oi) : null;
       var src = t.dataset.i != null ? d.gallery[Number(t.dataset.i)] : d.gallery[pdpState.shot];
       openZoom(src, d ? d.name : '');
     } else if (act === 'cqty') { cartQty(t.dataset.key, Number(t.dataset.d)); }
@@ -1235,7 +1279,7 @@
     } else if (act === 'bar-cart' || act === 'bar-buy' || act === 'bar-quote') {
       var cur = BY_ID[pdpState.id];
       if (!cur) return;
-      var cd = detailFor(cur);
+      var cd = detailFor(cur, pdpState.oi);
       var co = cd.options[pdpState.oi] || cd.options[0];
       addToCart(cur.id, co.key, pdpState.qty);
       if (act === 'bar-buy') go('#/checkout');
@@ -1262,7 +1306,7 @@
     if (t.id === 'pdpQty') {
       var it = BY_ID[pdpState.id];
       if (!it) return;
-      var d = detailFor(it), o = d.options[pdpState.oi];
+      var d = detailFor(it, pdpState.oi), o = d.options[pdpState.oi];
       pdpState.qty = Math.max(1, Math.min(99, parseInt(t.value, 10) || 1));
       var el = $('#pdpTotal');
       if (el) el.textContent = typeof o.price === 'number' ? money(o.price * pdpState.qty) : '견적 안내';
@@ -1404,7 +1448,7 @@
     var old = document.getElementById('pdpSchema');
     if (old) old.remove();
     if (!it) return;
-    var d = detailFor(it);
+    var d = detailFor(it, pdpState.oi);
     var priced = d.options.filter(function (o) { return typeof o.price === 'number'; });
     var data = {
       '@context': 'https://schema.org',
@@ -1496,7 +1540,7 @@
     if (!parts[0] || parts[0] !== 'p') document.title = titleFor(parts);
     else {
       var it = BY_ID[parts[1]];
-      document.title = (it ? detailFor(it).name : '상품') + ' | ' + BRAND.name;
+      document.title = (it ? detailFor(it, pdpState.oi).name : '상품') + ' | ' + BRAND.name;
     }
   }
 
@@ -1537,6 +1581,52 @@
   }
 
   /* ── 상세 데이터 불러오기 (3번 스키마 파일) ────────────── */
+  /* 레코드에 카드 ID가 없어도 상품코드·사진·이름으로 카드를 찾는다(다음 배치 대비). */
+  var DETAIL_BY_CODE = {}, DETAIL_BY_IMG = {}, DETAIL_BY_NAME = {}, DETAIL_BY_CARD = {};
+  function detailImgKey(p) {
+    p = String(p || '');
+    var i = p.indexOf('assets/img/');
+    return i > -1 ? p.slice(i) : '';
+  }
+  function detailNameKey(s) { return norm(s).replace(/[\s()\[\]\-_·\/,]/g, ''); }
+  ITEMS.forEach(function (it) {
+    if (it.code) DETAIL_BY_CODE[it.code] = it;
+    var ik = detailImgKey(it.img);
+    if (ik && !DETAIL_BY_IMG[ik]) DETAIL_BY_IMG[ik] = it;
+    var nk = detailNameKey(it.name);
+    if (nk && !DETAIL_BY_NAME[nk]) DETAIL_BY_NAME[nk] = it;
+    (it.options || []).forEach(function (o) {
+      if (o.code) DETAIL_BY_CODE[o.code] = it;
+      var ok = detailImgKey(o.img);
+      if (ok && !DETAIL_BY_IMG[ok]) DETAIL_BY_IMG[ok] = it;
+    });
+  });
+  function detailCardFor(rec) {
+    if (rec.id && BY_ID[rec.id]) return BY_ID[rec.id];
+    if (rec.code && DETAIL_BY_CODE[rec.code]) return DETAIL_BY_CODE[rec.code];
+    var ik = detailImgKey(rec.img);
+    if (ik && DETAIL_BY_IMG[ik]) return DETAIL_BY_IMG[ik];
+    var nk = detailNameKey(rec.name);
+    if (nk && DETAIL_BY_NAME[nk]) return DETAIL_BY_NAME[nk];
+    return null;
+  }
+  function mergeDetailSets(sets) {
+    var n = 0;
+    sets.forEach(function (arr) {
+      (Array.isArray(arr) ? arr : []).forEach(function (rec) {
+        if (!rec || (!rec.code && !rec.id)) return;
+        var card = detailCardFor(rec);
+        DETAILS[rec.code || rec.id] = rec;
+        if (card) {
+          (DETAIL_BY_CARD[card.id] = DETAIL_BY_CARD[card.id] || []).push(rec);
+          /* 한 카드에 규격별 레코드가 여럿이면 대표 상품코드와 맞는 레코드를 우선한다 */
+          if (!DETAILS[card.id] || (card.code && rec.code === card.code)) DETAILS[card.id] = rec;
+        }
+        n += 1;
+      });
+    });
+    return n;
+  }
   function loadDetailData() {
     if (!window.fetch) return;
     fetch('assets/detail-data/index.json', { cache: 'no-cache' })
@@ -1550,15 +1640,7 @@
         }));
       })
       .then(function (sets) {
-        var n = 0;
-        sets.forEach(function (arr) {
-          (Array.isArray(arr) ? arr : []).forEach(function (rec) {
-            if (!rec || (!rec.code && !rec.id)) return;
-            DETAILS[rec.code || rec.id] = rec;
-            if (rec.id) DETAILS[rec.id] = rec;
-            n += 1;
-          });
-        });
+        var n = mergeDetailSets(sets);
         if (n) { ITEMS.forEach(function (it) { it._x = null; }); render(); }
       })
       .catch(function () { /* 상세 파일이 없으면 카탈로그 기본 정보로 표시 */ });

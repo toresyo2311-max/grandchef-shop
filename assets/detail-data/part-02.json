@@ -1,0 +1,6411 @@
+[
+ {
+  "code": "KF-056-DISHRACK-SAVING",
+  "name": "스텐 식기건조대 알뜰형 1단",
+  "brand": "키친프리",
+  "subtitle": "한 층으로 그릇을 말리는 알뜰형 스텐 식기건조대",
+  "badges": [
+   "스테인리스",
+   "1단"
+  ],
+  "highlights": [
+   "한 층에 그릇을 세워 말리는 1단 구성입니다",
+   "접시를 세우는 칸과 수저통이 함께 있습니다",
+   "좁은 싱크대 옆에도 놓을 수 있는 크기입니다"
+  ],
+  "specs": {
+   "size": "1단",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "접시를 많이 세우면 앞쪽으로 기울 수 있으니 고르게 나눠 세워 주세요",
+   "물받이에 고인 물은 자주 비워 주세요"
+  ],
+  "img": "assets/img/products/23/db-42-dishrack-saving.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1371"
+ },
+ {
+  "code": "KF-057-DISHRACK-1TIER",
+  "name": "스텐 받침 식기건조대 1단",
+  "brand": "키친프리",
+  "subtitle": "받침대 위에 앉힌 1단 스텐 식기건조대",
+  "badges": [
+   "스테인리스",
+   "1단"
+  ],
+  "highlights": [
+   "받침 트레이 위에 그릇을 세워 말리는 1단 구성입니다",
+   "바닥에서 띄워 두어 싱크대 옆 물기가 옮지 않습니다",
+   "접시 칸과 수저통이 함께 있어 설거지한 그릇을 바로 정리합니다"
+  ],
+  "specs": {
+   "size": "1단",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "접시를 한쪽에 몰아 세우면 기울 수 있으니 고르게 나눠 세워 주세요",
+   "받침 트레이에 고인 물은 자주 비워 주세요"
+  ],
+  "img": "assets/img/products/23/db-81-dishrack-1tier.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-1372"
+ },
+ {
+  "code": "KF-058-VACUUM-HOOK",
+  "name": "진공 흡착 걸이 (6종)",
+  "brand": "키친프리",
+  "subtitle": "눌러 붙여 쓰는 진공 흡착 걸이 6종",
+  "badges": [
+   "6종",
+   "진공 흡착"
+  ],
+  "highlights": [
+   "벽면을 눌러 붙이는 진공 흡착 방식의 걸이입니다",
+   "6종 구성으로 자리와 걸 물건에 맞춰 고릅니다",
+   "못을 박지 않고 붙였다 떼었다 할 수 있습니다"
+  ],
+  "specs": {
+   "size": "6종",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "거칠거나 물기가 많은 면에는 잘 붙지 않으니 매끈하고 마른 면에 붙여 주세요",
+   "붙인 뒤 무거운 물건은 바로 걸지 말고 시간을 두고 사용해 주세요"
+  ],
+  "img": "assets/img/products/23/db-38-vacuum-hook.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1373"
+ },
+ {
+  "code": "KF-059-GAP-HOOK",
+  "name": "간편 틈새 걸이 700mm",
+  "brand": "키친프리",
+  "subtitle": "가스레인지 옆 틈새에 걸어 두는 길이 700mm 걸이",
+  "badges": [
+   "700mm",
+   "틈새형"
+  ],
+  "highlights": [
+   "가스레인지와 벽 사이 틈새에 걸쳐 두는 걸이입니다",
+   "길이 700mm로 넓은 폭에 조리도구를 걸어 둡니다",
+   "나사 없이 걸쳐 두는 방식으로 자리를 옮기기 쉽습니다"
+  ],
+  "specs": {
+   "size": "700mm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "불꽃이 직접 닿는 자리에는 걸지 마세요",
+   "무거운 도구를 한쪽에 몰아 걸면 기울 수 있습니다"
+  ],
+  "img": "assets/img/products/23/db-49-gap-hook.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1374"
+ },
+ {
+  "code": "KF-060-SILICONE-BRUSH-SET",
+  "name": "실리콘 세척솔 시리즈 (4종)",
+  "brand": "키친프리",
+  "subtitle": "용도별로 나눠 쓰는 실리콘 세척솔",
+  "badges": [
+   "실리콘",
+   "4종"
+  ],
+  "highlights": [
+   "병·컵·홈 등 씻는 곳에 맞춰 골라 쓰는 세척솔입니다",
+   "4종 구성으로 손잡이 모양과 솔 길이가 다릅니다",
+   "실리콘 솔이라 그릇 코팅을 긁지 않습니다"
+  ],
+  "specs": {
+   "size": "4종",
+   "material": "실리콘",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 물에 오래 담가 두지 마세요",
+   "솔 사이에 이물이 끼면 흐르는 물에 털어 씻어 주세요"
+  ],
+  "img": "assets/img/products/23/db-79-silicone-brush-set.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1375"
+ },
+ {
+  "code": "KF-061-SILICONE-SCRUBBER-HOOK",
+  "name": "실리콘 수세미 걸이 3P",
+  "brand": "키친프리",
+  "subtitle": "수세미를 걸어 말리는 실리콘 걸이 3P",
+  "badges": [
+   "실리콘",
+   "3P"
+  ],
+  "highlights": [
+   "수세미를 걸어 두고 물기를 빼는 실리콘 걸이입니다",
+   "3P 구성으로 싱크대와 욕실에 나눠 붙일 수 있습니다",
+   "고리 모양 손잡이에 수세미를 걸어 두는 방식입니다"
+  ],
+  "specs": {
+   "size": "3P",
+   "material": "실리콘",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "붙이기 전에 면의 물기와 기름기를 닦아 주세요",
+   "무거운 수세미를 오래 걸어 두면 떨어질 수 있습니다"
+  ],
+  "img": "assets/img/products/23/db-91-silicone-scrubber-hook.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1376"
+ },
+ {
+  "code": "KF-062-TOILET-BRUSH",
+  "name": "고급 변기솔",
+  "brand": "키친프리",
+  "subtitle": "사각 스텐 케이스에 담아 두는 변기솔",
+  "badges": [
+   "스테인리스",
+   "케이스 포함"
+  ],
+  "highlights": [
+   "사각 스텐 케이스에 솔을 담아 두는 변기솔입니다",
+   "케이스가 솔을 가려 욕실에 두어도 지저분해 보이지 않습니다",
+   "솔 손잡이가 길어 변기 안쪽까지 닿습니다"
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스(케이스) · 브러시 재질 상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 물기를 빼고 케이스에 넣어 주세요",
+   "변기 세정제를 케이스에 담아 두지 마세요"
+  ],
+  "img": "assets/img/products/23/db-50-toilet-brush.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1377"
+ },
+ {
+  "code": "KF-063-BATH-BRUSH",
+  "name": "욕실 브러쉬 (2색)",
+  "brand": "키친프리",
+  "subtitle": "케이스에 담아 두는 욕실 브러쉬, 두 가지 색",
+  "badges": [
+   "케이스 포함",
+   "2가지 색"
+  ],
+  "highlights": [
+   "브러쉬와 케이스가 한 세트로 되어 있습니다",
+   "두 가지 색상 중 욕실 분위기에 맞춰 고릅니다",
+   "손잡이가 길어 몸을 숙이지 않고 닿습니다"
+  ],
+  "specs": {
+   "size": "2가지 색",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 물기를 빼고 세워 보관해 주세요",
+   "케이스 안에 물이 고이면 비워 주세요"
+  ],
+  "img": "assets/img/products/23/db-52-bath-brush.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1378"
+ },
+ {
+  "code": "KF-064-PILL-ORGANIZER",
+  "name": "요일 약통 (7일)",
+  "brand": "키친프리",
+  "subtitle": "요일별로 나눠 담는 7일 약통",
+  "badges": [
+   "7일",
+   "요일 표기"
+  ],
+  "highlights": [
+   "월요일부터 일요일까지 요일별 칸으로 나뉘어 있습니다",
+   "칸마다 뚜껑이 따로 있어 하루치씩 열어 씁니다",
+   "한 번에 일주일 분량을 정리해 둘 수 있습니다"
+  ],
+  "specs": {
+   "size": "7일 (요일 표기)",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뚜껑을 닫을 때 칸이 맞물렸는지 확인해 주세요",
+   "직사광선과 습기를 피해 보관해 주세요"
+  ],
+  "img": "assets/img/products/23/db-27-pill-organizer.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1379"
+ },
+ {
+  "code": "KF-065-STAND-ASHTRAY",
+  "name": "스탠드 재떨이 (2색)",
+  "brand": "키친프리",
+  "subtitle": "기둥에 달아 세워 두는 스탠드 재떨이",
+  "badges": [
+   "스탠드형",
+   "2가지 색"
+  ],
+  "highlights": [
+   "기둥 끝에 재떨이를 달아 서서 쓰는 형태입니다",
+   "두 가지 색상 중 공간에 맞춰 고릅니다",
+   "바닥에 세워 두어 테이블 위 자리를 차지하지 않습니다"
+  ],
+  "specs": {
+   "size": "2가지 색",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "재떨이가 달린 기둥에 기대거나 무게를 싣지 마세요",
+   "재떨이의 재와 물을 비운 뒤 닦아 주세요"
+  ],
+  "img": "assets/img/products/23/db-07-stand-ashtray.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1380"
+ },
+ {
+  "code": "KF-066-MAGIC-ASHTRAY",
+  "name": "원터치 매직 재떨이 (3색)",
+  "brand": "키친프리",
+  "subtitle": "버튼을 눌러 여는 원터치 재떨이",
+  "badges": [
+   "원터치",
+   "3가지 색"
+  ],
+  "highlights": [
+   "가운데 버튼을 눌러 뚜껑이 열리는 방식입니다",
+   "세 가지 색상 중 골라 쓸 수 있습니다",
+   "뚜껑이 닫혀 있어 재가 날리지 않습니다"
+  ],
+  "specs": {
+   "size": "3가지 색",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "담뱃불이 완전히 꺼진 뒤에 넣어 주세요",
+   "버튼을 누른 채로 두면 뚜껑이 벌어진 상태로 남습니다"
+  ],
+  "img": "assets/img/products/23/db-33-magic-ashtray.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1381"
+ },
+ {
+  "code": "KF-067-CERAMIC-ASHTRAY",
+  "name": "도자기 사각 재떨이 (블랙·화이트)",
+  "brand": "키친프리",
+  "subtitle": "사각 도자기 재떨이, 블랙과 화이트",
+  "badges": [
+   "도자기",
+   "블랙·화이트"
+  ],
+  "highlights": [
+   "모서리가 둥근 사각 도자기 재떨이입니다",
+   "블랙과 화이트 두 색 중 골라 씁니다",
+   "무게가 있어 재가 담긴 채로도 잘 밀리지 않습니다"
+  ],
+  "specs": {
+   "size": "블랙 / 화이트",
+   "material": "도자기",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "떨어뜨리면 깨질 수 있으니 평평한 곳에 두세요",
+   "담뱃불이 완전히 꺼진 뒤에 넣어 주세요"
+  ],
+  "img": "assets/img/products/23/db-66-ceramic-ashtray.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1382"
+ },
+ {
+  "code": "KF-068-STEEL-MEAT-TONGS",
+  "name": "스텐 고기집게",
+  "brand": "키친프리",
+  "subtitle": "고기를 뒤집고 옮기는 스텐 집게",
+  "badges": [
+   "스테인리스",
+   "롱 타입"
+  ],
+  "highlights": [
+   "길이가 긴 스텐 집게로 불판에서 고기를 뒤집습니다",
+   "끝이 얇아 고기를 집어 뒤집기 좋습니다",
+   "한 손으로 쥐고 벌리는 방식입니다"
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 불판 위에 오래 두지 마세요",
+   "집게 끝이 휘지 않도록 강하게 벌리지 마세요"
+  ],
+  "img": "assets/img/products/23/db-64-steel-meat-tongs.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1383"
+ },
+ {
+  "code": "KF-069-TODAY-TUMBLER",
+  "name": "오늘의 텀블러 500ml",
+  "brand": "키친프리",
+  "subtitle": "손잡이와 뚜껑이 달린 스텐 텀블러 500ml",
+  "badges": [
+   "스테인리스",
+   "500ml"
+  ],
+  "highlights": [
+   "500ml 용량으로 한 번에 마실 양을 담아 둡니다",
+   "손잡이가 달려 들고 다니기 편합니다",
+   "뚜껑에 슬라이드 마개가 있어 덮은 채로 마실 수 있습니다"
+  ],
+  "specs": {
+   "size": "500ml",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": "500ml"
+  },
+  "caution": [
+   "뚜껑을 닫은 채 전자레인지에 넣지 마세요",
+   "탄산음료를 담아 흔들면 뚜껑이 열릴 수 있습니다"
+  ],
+  "img": "assets/img/products/23/db-76-today-tumbler.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1384"
+ },
+ {
+  "code": "KF-070-TODAY-TUMBLER",
+  "name": "오늘의 텀블러 870ml",
+  "brand": "키친프리",
+  "subtitle": "손잡이와 뚜껑이 달린 스텐 텀블러 870ml",
+  "badges": [
+   "스테인리스",
+   "870ml"
+  ],
+  "highlights": [
+   "870ml 용량으로 외출 한 번에 넉넉히 담습니다",
+   "손잡이가 달려 가득 채워도 들기 편합니다",
+   "뚜껑에 슬라이드 마개가 있어 덮은 채로 마실 수 있습니다"
+  ],
+  "specs": {
+   "size": "870ml",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": "870ml"
+  },
+  "caution": [
+   "뚜껑을 닫은 채 전자레인지에 넣지 마세요",
+   "컵홀더가 좁은 곳에 넣을 때는 규격을 확인해 주세요"
+  ],
+  "img": "assets/img/products/23/db-76-today-tumbler.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1384"
+ },
+ {
+  "code": "KF-071-TODAY-TUMBLER",
+  "name": "오늘의 텀블러 1160ml",
+  "brand": "키친프리",
+  "subtitle": "손잡이와 뚜껑이 달린 스텐 텀블러 1160ml",
+  "badges": [
+   "스테인리스",
+   "1160ml"
+  ],
+  "highlights": [
+   "1160ml 대용량으로 하루 마실 물을 한 번에 담습니다",
+   "손잡이가 달려 무거워도 들기 편합니다",
+   "뚜껑에 슬라이드 마개가 있어 덮은 채로 마실 수 있습니다"
+  ],
+  "specs": {
+   "size": "1160ml",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": "1160ml"
+  },
+  "caution": [
+   "뚜껑을 닫은 채 전자레인지에 넣지 마세요",
+   "가득 채운 채로 가방에 눕혀 넣지 마세요"
+  ],
+  "img": "assets/img/products/23/db-76-today-tumbler.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1384"
+ },
+ {
+  "code": "8800278270790",
+  "name": "통3중 인덕션 곰솥 24cm",
+  "brand": "해피콜",
+  "subtitle": "국과 찌개를 매일 끓이는 자리에 두는 통3중 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "통3중 구조"
+  ],
+  "highlights": [
+   "몸체 전체가 3겹으로 이어진 통3중 구조입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓일 수 있습니다.",
+   "24cm 곰솥은 3~4인 가정의 국과 찌개에 알맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "통3중(3겹) 구조, 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-3ply-24gomsot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0062"
+ },
+ {
+  "code": "8800278270776",
+  "name": "통3중 인덕션 양수 냄비 20cm",
+  "brand": "해피콜",
+  "subtitle": "3겹 통3중 바닥으로 열을 고르게 전하는 기본 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "통3중 구조"
+  ],
+  "highlights": [
+   "몸체 전체가 3겹으로 이어진 통3중 구조입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓일 수 있습니다.",
+   "20cm는 2~3인분 라면과 국물 요기에 좋습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "통3중(3겹) 구조, 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-3ply-20.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0062"
+ },
+ {
+  "code": "HP-3PLY-16P",
+  "name": "통3중 인덕션 편수 냄비 16cm",
+  "brand": "해피콜",
+  "subtitle": "찌개와 국을 오래 끓이는 날에 힘을 보태는 통3중 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "통3중 구조"
+  ],
+  "highlights": [
+   "몸체 전체가 3겹으로 이어진 통3중 구조입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓일 수 있습니다.",
+   "16cm는 1~2인분 라면과 국에 적당합니다."
+  ],
+  "specs": {
+   "size": "16cm",
+   "material": "통3중(3겹) 구조, 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-3ply-16.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0062"
+ },
+ {
+  "code": "HP-3PLY-18Y",
+  "name": "통3중 인덕션 양수 냄비 18cm",
+  "brand": "해피콜",
+  "subtitle": "국과 찌개를 매일 끓이는 자리에 두는 통3중 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "통3중 구조"
+  ],
+  "highlights": [
+   "몸체 전체가 3겹으로 이어진 통3중 구조입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓일 수 있습니다.",
+   "18cm는 2~3인분 찌개에 맞습니다."
+  ],
+  "specs": {
+   "size": "18cm",
+   "material": "통3중(3겹) 구조, 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-3ply-18.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0062"
+ },
+ {
+  "code": "HP-3PLY-24J",
+  "name": "통3중 인덕션 전골 냄비 24cm",
+  "brand": "해피콜",
+  "subtitle": "3겹 통3중 바닥으로 열을 고르게 전하는 기본 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "통3중 구조"
+  ],
+  "highlights": [
+   "몸체 전체가 3겹으로 이어진 통3중 구조입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓일 수 있습니다.",
+   "24cm는 3~4인이 둘러앉는 전골에 알맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "통3중(3겹) 구조, 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-3ply-24jeongol.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0062"
+ },
+ {
+  "code": "8809161176294",
+  "name": "루시드 IH 프라이팬 20cm",
+  "brand": "해피콜",
+  "subtitle": "빨간 몸체로 포인트를 주는 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "20cm는 1인 계란프라이와 소량 볶음에 적당합니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-frypan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161176355",
+  "name": "루시드 IH 궁중팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "주방에 색을 더하는 레드 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "28cm는 3~4인 가정의 볶음과 튀김에 알맞습니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-wok.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161176362",
+  "name": "루시드 IH 궁중팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "레드 컬러가 눈에 띄는 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "30cm는 많은 양의 볶음과 튀김에 좋습니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-wok.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161176300",
+  "name": "루시드 IH 프라이팬 24cm",
+  "brand": "해피콜",
+  "subtitle": "주방에 색을 더하는 레드 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "24cm는 1~2인분 반찬과 구이에 맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-frypan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161176317",
+  "name": "루시드 IH 프라이팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "레드 컬러가 눈에 띄는 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "28cm는 3~4인 가정의 반찬과 구이에 알맞습니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-frypan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161176324",
+  "name": "루시드 IH 프라이팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "빨간 몸체로 포인트를 주는 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "30cm는 여러 장을 한 번에 굽기에 좋습니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-frypan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161176331",
+  "name": "루시드 IH 프라이팬 32cm",
+  "brand": "해피콜",
+  "subtitle": "주방에 색을 더하는 레드 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "레드 컬러"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "레드 컬러 몸체에 잔무늬를 넣은 내부 마감입니다.",
+   "검정 손잡이가 달려 있습니다.",
+   "32cm는 부침개와 전을 넓게 펴기에 적당합니다."
+  ],
+  "specs": {
+   "size": "32cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-lucid-frypan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0065"
+ },
+ {
+  "code": "8809161184466",
+  "name": "솔리드 IH 프라이팬 26cm",
+  "brand": "해피콜",
+  "subtitle": "고기와 생선 굽기에 맞춘 무늬 마감 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "프라이팬"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "촘촘한 무늬를 넣은 내부 마감입니다.",
+   "차콜 톤 몸체에 검정 손잡이를 달았습니다.",
+   "26cm는 고기와 생선을 굽기에 알맞습니다."
+  ],
+  "specs": {
+   "size": "26cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-solid-frypan-26.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0068"
+ },
+ {
+  "code": "8809161184237",
+  "name": "인덕션 포셀팬 20cm",
+  "brand": "해피콜",
+  "subtitle": "끓이고 볶는 일을 한 팬에서 끝내는 깊은 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "깊은 팬"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 팬 형태입니다.",
+   "유리 뚜껑으로 조리 상태를 확인할 수 있습니다.",
+   "20cm는 라면과 1~2인분 찌개에 알맞습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/8809161184237.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0070"
+ },
+ {
+  "code": "8809161184244",
+  "name": "인덕션 포셀팬 24cm",
+  "brand": "해피콜",
+  "subtitle": "국물 요리와 볶음을 함께 하는 깊은 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "깊은 팬"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 팬 형태입니다.",
+   "유리 뚜껑으로 조리 상태를 확인할 수 있습니다.",
+   "24cm는 2~3인분 찌개와 볶음에 좋습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/8809161184244.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0070"
+ },
+ {
+  "code": "8809161184251",
+  "name": "인덕션 포셀팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "끓이고 볶는 일을 한 팬에서 끝내는 깊은 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "깊은 팬"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 팬 형태입니다.",
+   "유리 뚜껑으로 조리 상태를 확인할 수 있습니다.",
+   "28cm는 3~4인 가정의 국물 요리와 볶음에 적당합니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/8809161184251.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0070"
+ },
+ {
+  "code": "8809161184268",
+  "name": "인덕션 포셀팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "국물 요리와 볶음을 함께 하는 깊은 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "깊은 팬"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 팬 형태입니다.",
+   "유리 뚜껑으로 조리 상태를 확인할 수 있습니다.",
+   "30cm는 넉넉한 양의 찌개와 볶음에 맞습니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/8809161184268.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0070"
+ },
+ {
+  "code": "8809161184275",
+  "name": "인덕션 포셀팬 32cm",
+  "brand": "해피콜",
+  "subtitle": "끓이고 볶는 일을 한 팬에서 끝내는 깊은 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "깊은 팬"
+  ],
+  "highlights": [
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 팬 형태입니다.",
+   "유리 뚜껑으로 조리 상태를 확인할 수 있습니다.",
+   "32cm는 대가족과 손님상 요리에 알맞습니다."
+  ],
+  "specs": {
+   "size": "32cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/8809161184275.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0070"
+ },
+ {
+  "code": "8809161171558",
+  "name": "점보 양면팬",
+  "brand": "해피콜",
+  "subtitle": "넓은 사각 면에 여러 장을 굽는 양면팬입니다.",
+  "badges": [
+   "양면팬",
+   "사각 팬"
+  ],
+  "highlights": [
+   "사각으로 넓게 펴진 면적입니다.",
+   "앞뒤 양면을 번갈아 씁니다.",
+   "구이와 토스트, 팬케이크에 알맞습니다.",
+   "우드 톤 손잡이가 달려 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 전 양면의 물기를 닦고 예열하세요.",
+   "뜨거운 팬을 바로 뒤집지 말고 손잡이가 식은 뒤 다루세요.",
+   "세척 후 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/8809161171558.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0071"
+ },
+ {
+  "code": "8809161170971",
+  "name": "엣지 샐러드집게",
+  "brand": "해피콜",
+  "subtitle": "샐러드와 반찬을 집어 담는 서빙 집게입니다.",
+  "badges": [
+   "샐러드집게",
+   "서빙 도구"
+  ],
+  "highlights": [
+   "끝단이 가늘게 뻗어 잎채소를 집기 좋습니다.",
+   "상에 올려 두고 바로 쓰는 서빙 도구입니다.",
+   "사용 후 씻어 말리면 바로 보관할 수 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "끝단이 가늘어 강한 힘을 주면 휠 수 있습니다.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/8809161170971.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0075"
+ },
+ {
+  "code": "HP-GRAPHENE-POT-18Y",
+  "name": "그래핀 IH 냄비 18cm 양수",
+  "brand": "해피콜",
+  "subtitle": "우드 톤 손잡이가 어울리는 그래핀 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 양손 손잡이입니다.",
+   "18cm는 2~3인분 국과 찌개에 알맞습니다."
+  ],
+  "specs": {
+   "size": "18cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pot-18.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1385"
+ },
+ {
+  "code": "HP-GRAPHENE-POT-20Y",
+  "name": "그래핀 IH 냄비 20cm 양수",
+  "brand": "해피콜",
+  "subtitle": "그래핀 코팅 내부에 유리 뚜껑을 갖춘 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 양손 손잡이입니다.",
+   "20cm는 라면과 국물 요기를 넉넉하게 끓이기에 좋습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pot-20.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1385"
+ },
+ {
+  "code": "HP-GRAPHENE-POT-24J",
+  "name": "그래핀 IH 냄비 24cm 전골",
+  "brand": "해피콜",
+  "subtitle": "우드 톤 손잡이가 어울리는 그래핀 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 양손 손잡이입니다.",
+   "24cm는 여럿이 둘러앉는 전골과 샤브샤브에 적당합니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pot-24jeongol.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1385"
+ },
+ {
+  "code": "HP-GRAPHENE-POT-24G",
+  "name": "그래핀 IH 냄비 24cm 곰솥",
+  "brand": "해피콜",
+  "subtitle": "그래핀 코팅 내부에 유리 뚜껑을 갖춘 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 양손 손잡이입니다.",
+   "24cm 곰솥은 국과 찌개를 넉넉하게 끓이기에 맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pot-24gomsot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1385"
+ },
+ {
+  "code": "HP-GRAPHENE-PAN-20",
+  "name": "그래핀 IH 프라이팬 20cm",
+  "brand": "해피콜",
+  "subtitle": "매일 반찬 굽는 자리에 두는 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이가 달려 있습니다.",
+   "20cm는 계란프라이와 소량 반찬 볶음에 알맞습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pan-20.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-PAN-24",
+  "name": "그래핀 IH 프라이팬 24cm",
+  "brand": "해피콜",
+  "subtitle": "그래핀 코팅 내부의 IH 프라이팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이가 달려 있습니다.",
+   "24cm는 1~2인분 반찬과 구이에 좋습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pan-24.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-PAN-28",
+  "name": "그래핀 IH 프라이팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "매일 반찬 굽는 자리에 두는 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이가 달려 있습니다.",
+   "28cm는 3~4인 가정의 반찬과 구이에 적당합니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pan-28.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-PAN-30",
+  "name": "그래핀 IH 프라이팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "그래핀 코팅 내부의 IH 프라이팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이가 달려 있습니다.",
+   "30cm는 여러 장을 한 번에 굽기에 맞습니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pan-30.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-PAN-32",
+  "name": "그래핀 IH 프라이팬 32cm",
+  "brand": "해피콜",
+  "subtitle": "매일 반찬 굽는 자리에 두는 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이가 달려 있습니다.",
+   "32cm는 부침개와 전을 넓게 펴기에 알맞습니다."
+  ],
+  "specs": {
+   "size": "32cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-pan-32.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-WOK-20",
+  "name": "그래핀 IH 궁중팬 20cm",
+  "brand": "해피콜",
+  "subtitle": "볶음과 튀김을 맡는 깊은 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "20cm는 1~2인분 볶음과 소량 튀김에 알맞습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-wok-20.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-WOK-24",
+  "name": "그래핀 IH 궁중팬 24cm",
+  "brand": "해피콜",
+  "subtitle": "깊은 궁중팬 형태의 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "24cm는 일상 볶음 요리와 튀김에 좋습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-wok-24.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-WOK-28",
+  "name": "그래핀 IH 궁중팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "볶음과 튀김을 맡는 깊은 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "28cm는 3~4인 가정의 볶음과 튀김에 적당합니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-wok-28.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-WOK-30",
+  "name": "그래핀 IH 궁중팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "깊은 궁중팬 형태의 그래핀 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "30cm는 많은 양의 볶음과 튀김에 맞습니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-wok-30.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1386"
+ },
+ {
+  "code": "HP-GRAPHENE-EGGROLL-S",
+  "name": "뉴 그래핀 IH 계란말이팬 소형 228×163mm",
+  "brand": "해피콜",
+  "subtitle": "아침 계란말이를 반듯하게 만드는 사각 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "사각 바닥으로 계란을 반듯하게 말아 냅니다.",
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "소형 228×163mm는 소량 계란말이에 알맞습니다."
+  ],
+  "specs": {
+   "size": "소형 228×163mm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-eggroll.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1387"
+ },
+ {
+  "code": "HP-GRAPHENE-EGGROLL-M",
+  "name": "뉴 그래핀 IH 계란말이팬 중형 250×214mm",
+  "brand": "해피콜",
+  "subtitle": "아침 계란말이를 반듯하게 만드는 사각 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "그래핀 코팅"
+  ],
+  "highlights": [
+   "사각 바닥으로 계란을 반듯하게 말아 냅니다.",
+   "그래핀 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "중형 250×214mm는 도톰한 계란말이에 좋습니다."
+  ],
+  "specs": {
+   "size": "중형 250×214mm",
+   "material": "그래핀 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-graphene-eggroll.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1387"
+ },
+ {
+  "code": "HP-STARRY-POT-18P",
+  "name": "뉴 스테리 IH 냄비 18cm 편수",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부가 은은한 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감이 돋보입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓입니다.",
+   "18cm는 1~2인분 국과 라면에 알맞습니다."
+  ],
+  "specs": {
+   "size": "18cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pot-18.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1388"
+ },
+ {
+  "code": "HP-STARRY-POT-20Y",
+  "name": "뉴 스테리 IH 냄비 20cm 양수",
+  "brand": "해피콜",
+  "subtitle": "유리 뚜껑을 갖춘 스테리 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감이 돋보입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓입니다.",
+   "20cm는 2~3인분 국과 찌개에 좋습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pot-20.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1388"
+ },
+ {
+  "code": "HP-STARRY-POT-24H",
+  "name": "뉴 스테리 IH 냄비 24cm 하이",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부가 은은한 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감이 돋보입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓입니다.",
+   "24cm 하이는 국물이 많은 찌개와 탕에 적당합니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pot-24h.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1388"
+ },
+ {
+  "code": "HP-STARRY-POT-24L",
+  "name": "뉴 스테리 IH 냄비 24cm 로우",
+  "brand": "해피콜",
+  "subtitle": "유리 뚜껑을 갖춘 스테리 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감이 돋보입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "유리 뚜껑으로 조리 상태를 확인하며 끓입니다.",
+   "24cm 로우는 조림과 볶음, 전골에 맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pot-24l.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1388"
+ },
+ {
+  "code": "HP-STARRY-PAN-PF24",
+  "name": "뉴 스테리 IH 프라이팬 24cm",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부에 금속 톤 외관을 갖춘 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "은은한 광택의 금속 톤 외관입니다.",
+   "24cm는 1~2인분 반찬과 구이에 알맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1389"
+ },
+ {
+  "code": "HP-STARRY-PAN-PF28",
+  "name": "뉴 스테리 IH 프라이팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부에 금속 톤 외관을 갖춘 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "은은한 광택의 금속 톤 외관입니다.",
+   "28cm는 3~4인 가정의 반찬과 구이에 좋습니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1389"
+ },
+ {
+  "code": "HP-STARRY-PAN-PF30",
+  "name": "뉴 스테리 IH 프라이팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부에 금속 톤 외관을 갖춘 IH 팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "은은한 광택의 금속 톤 외관입니다.",
+   "30cm는 여러 장을 한 번에 굽기에 적당합니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1389"
+ },
+ {
+  "code": "HP-STARRY-PAN-WOK24",
+  "name": "뉴 스테리 IH 궁중팬 24cm",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부의 깊은 IH 궁중팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "24cm는 일상 볶음 요리와 튀김에 알맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1389"
+ },
+ {
+  "code": "HP-STARRY-PAN-WOK28",
+  "name": "뉴 스테리 IH 궁중팬 28cm",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부의 깊은 IH 궁중팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "28cm는 3~4인 가정의 볶음과 튀김에 좋습니다."
+  ],
+  "specs": {
+   "size": "28cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1389"
+ },
+ {
+  "code": "HP-STARRY-PAN-WOK30",
+  "name": "뉴 스테리 IH 궁중팬 30cm",
+  "brand": "해피콜",
+  "subtitle": "블루 톤 내부의 깊은 IH 궁중팬입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "블루 내부"
+  ],
+  "highlights": [
+   "블루 톤 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "깊이 있는 궁중팬 형태로 볶음과 튀김을 합니다.",
+   "30cm는 많은 양의 볶음과 튀김에 적당합니다."
+  ],
+  "specs": {
+   "size": "30cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요."
+  ],
+  "img": "assets/img/products/04/hp-starry-pan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1389"
+ },
+ {
+  "code": "HP-SOLID-POT-16Y",
+  "name": "솔리드 다이아몬드 IH 냄비 16cm 양수",
+  "brand": "해피콜",
+  "subtitle": "차콜 톤 몸체에 다이아몬드 코팅을 입힌 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "다이아몬드 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "차콜 톤 몸체와 유리 뚜껑으로 마무리했습니다.",
+   "16cm는 1~2인분 국과 라면에 알맞습니다."
+  ],
+  "specs": {
+   "size": "16cm",
+   "material": "다이아몬드 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-solid-pot-16.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1390"
+ },
+ {
+  "code": "HP-SOLID-POT-18P",
+  "name": "솔리드 다이아몬드 IH 냄비 18cm 편수",
+  "brand": "해피콜",
+  "subtitle": "다이아몬드 코팅 내부에 유리 뚜껑을 갖춘 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "다이아몬드 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "차콜 톤 몸체와 유리 뚜껑으로 마무리했습니다.",
+   "18cm는 1~2인분 국물 요리를 한 손으로 다루기에 좋습니다."
+  ],
+  "specs": {
+   "size": "18cm",
+   "material": "다이아몬드 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-solid-pot-18.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1390"
+ },
+ {
+  "code": "HP-SOLID-POT-20Y",
+  "name": "솔리드 다이아몬드 IH 냄비 20cm 양수",
+  "brand": "해피콜",
+  "subtitle": "차콜 톤 몸체에 다이아몬드 코팅을 입힌 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "다이아몬드 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "차콜 톤 몸체와 유리 뚜껑으로 마무리했습니다.",
+   "20cm는 2~3인분 찌개와 국에 적당합니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "다이아몬드 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-solid-pot-20.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1390"
+ },
+ {
+  "code": "HP-SOLID-POT-24G",
+  "name": "솔리드 다이아몬드 IH 냄비 24cm 곰솥",
+  "brand": "해피콜",
+  "subtitle": "다이아몬드 코팅 내부에 유리 뚜껑을 갖춘 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "다이아몬드 코팅 내부 마감입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "차콜 톤 몸체와 유리 뚜껑으로 마무리했습니다.",
+   "24cm 곰솥은 국과 찌개를 넉넉하게 끓이기에 맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "다이아몬드 코팅(품명), 세부 재질은 상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-solid-pot-24.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1390"
+ },
+ {
+  "code": "HP-ONDE-POT-18P",
+  "name": "온드 FULL IH 냄비 18cm 편수",
+  "brand": "해피콜",
+  "subtitle": "핑크 톤 몸체가 부드러운 인상을 주는 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "핑크 톤"
+  ],
+  "highlights": [
+   "핑크 톤 몸체입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이와 갈색 계열 유리 뚜껑으로 마무리했습니다.",
+   "18cm는 1~2인분 국과 라면에 알맞습니다."
+  ],
+  "specs": {
+   "size": "18cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-onde-pot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1391"
+ },
+ {
+  "code": "HP-ONDE-POT-20Y",
+  "name": "온드 FULL IH 냄비 20cm 양수",
+  "brand": "해피콜",
+  "subtitle": "우드 톤 손잡이를 더한 핑크 톤 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "핑크 톤"
+  ],
+  "highlights": [
+   "핑크 톤 몸체입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이와 갈색 계열 유리 뚜껑으로 마무리했습니다.",
+   "20cm는 2~3인분 국과 찌개에 좋습니다."
+  ],
+  "specs": {
+   "size": "20cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-onde-pot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1391"
+ },
+ {
+  "code": "HP-ONDE-POT-24J",
+  "name": "온드 FULL IH 냄비 24cm 전골",
+  "brand": "해피콜",
+  "subtitle": "핑크 톤 몸체가 부드러운 인상을 주는 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "핑크 톤"
+  ],
+  "highlights": [
+   "핑크 톤 몸체입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이와 갈색 계열 유리 뚜껑으로 마무리했습니다.",
+   "24cm는 여럿이 둘러앉는 전골에 적당합니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-onde-pot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1391"
+ },
+ {
+  "code": "HP-ONDE-POT-24G",
+  "name": "온드 FULL IH 냄비 24cm 곰솥",
+  "brand": "해피콜",
+  "subtitle": "우드 톤 손잡이를 더한 핑크 톤 IH 냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "핑크 톤"
+  ],
+  "highlights": [
+   "핑크 톤 몸체입니다.",
+   "인덕션 레인지에서 사용할 수 있습니다.",
+   "우드 톤 손잡이와 갈색 계열 유리 뚜껑으로 마무리했습니다.",
+   "24cm 곰솥은 국과 찌개를 넉넉하게 끓이기에 맞습니다."
+  ],
+  "specs": {
+   "size": "24cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "나무나 실리콘 조리도구를 쓰면 코팅이 오래갑니다. 금속 도구는 피하세요.",
+   "뜨거운 팬에 바로 찬물을 붓지 마세요. 코팅이 상할 수 있습니다.",
+   "부드러운 수세미로 씻고 물기를 말린 뒤 보관하세요.",
+   "뚜껑 구성은 상품 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-onde-pot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1391"
+ },
+ {
+  "code": "HP-NEWGRIP-SKIM",
+  "name": "뉴그립 건지기",
+  "brand": "해피콜",
+  "subtitle": "튀김 요리에 곁들이는 망 건지기입니다.",
+  "badges": [
+   "조리도구",
+   "레드 손잡이"
+  ],
+  "highlights": [
+   "가는 망으로 튀김과 건더기를 건져 냅니다.",
+   "레드 손잡이가 달려 있습니다.",
+   "국물 요리와 튀김 요리에 함께 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-skim.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1392"
+ },
+ {
+  "code": "HP-NEWGRIP-LADLE",
+  "name": "뉴그립 국자",
+  "brand": "해피콜",
+  "subtitle": "국물을 떠내는 기본 국자입니다.",
+  "badges": [
+   "조리도구",
+   "레드 손잡이"
+  ],
+  "highlights": [
+   "국물을 뜨기 좋은 깊은 면입니다.",
+   "레드 손잡이가 달려 있습니다.",
+   "찌개와 국, 전골에 두루 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-ladle.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1393"
+ },
+ {
+  "code": "HP-NEWGRIP-TONGS",
+  "name": "뉴그립 나눔집게",
+  "brand": "해피콜",
+  "subtitle": "반찬을 나눠 담는 집게입니다.",
+  "badges": [
+   "조리도구",
+   "업소·가정 겸용"
+  ],
+  "highlights": [
+   "반찬을 집어 옮기기 좋은 길이입니다.",
+   "금속 톤의 일체형 집게입니다.",
+   "고기와 전, 면을 옮길 때 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-tongs.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1394"
+ },
+ {
+  "code": "HP-NEWGRIP-TURNER",
+  "name": "뉴그립 뒤집개",
+  "brand": "해피콜",
+  "subtitle": "부침개와 전을 뒤집는 도구입니다.",
+  "badges": [
+   "조리도구",
+   "레드 손잡이"
+  ],
+  "highlights": [
+   "구멍이 뚫린 넓은 면입니다.",
+   "레드 손잡이가 달려 있습니다.",
+   "부침개와 전, 고기 뒤집기에 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-turner.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1395"
+ },
+ {
+  "code": "HP-NEWGRIP-MESHLADLE",
+  "name": "뉴그립 망국자",
+  "brand": "해피콜",
+  "subtitle": "국물은 남기고 건더기만 건져 내는 국자입니다.",
+  "badges": [
+   "조리도구",
+   "레드 손잡이"
+  ],
+  "highlights": [
+   "망이 달려 국물은 남기고 건더기만 담습니다.",
+   "레드 손잡이가 달려 있습니다.",
+   "탕과 전골에 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-meshladle.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1396"
+ },
+ {
+  "code": "HP-NEWGRIP-SPOON",
+  "name": "뉴그립 볶음스푼",
+  "brand": "해피콜",
+  "subtitle": "볶음 요리에 쓰는 둥근 스푼입니다.",
+  "badges": [
+   "조리도구",
+   "레드 손잡이"
+  ],
+  "highlights": [
+   "볶을 때 쓰는 둥근 면입니다.",
+   "레드 손잡이가 달려 있습니다.",
+   "볶음밥과 볶음 요리에 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-spoon.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1397"
+ },
+ {
+  "code": "HP-NEWGRIP-MASHER",
+  "name": "뉴그립 으깨기",
+  "brand": "해피콜",
+  "subtitle": "감자와 고구마를 으깨는 도구입니다.",
+  "badges": [
+   "조리도구",
+   "레드 손잡이"
+  ],
+  "highlights": [
+   "으깨는 면이 넓게 뚫린 형태입니다.",
+   "레드 손잡이가 달려 있습니다.",
+   "감자와 고구마 으깨기에 씁니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 세척하고 물기를 말려 보관하세요.",
+   "날카로운 도구로 긁거나 강한 충격을 주지 마세요.",
+   "식기세척기 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "img": "assets/img/products/04/hp-newgrip-masher.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1398"
+ },
+ {
+  "code": "8809161186187",
+  "name": "소담 가마솥 16cm",
+  "brand": "해피콜",
+  "subtitle": "가마솥 모양 그대로 작은 크기로 즐기는 냄비입니다.",
+  "badges": [
+   "가마솥형",
+   "냄비"
+  ],
+  "highlights": [
+   "가마솥처럼 둥글게 오목한 몸체입니다.",
+   "유리 뚜껑으로 조리 상태를 확인합니다.",
+   "16cm는 1~2인분 요기에 알맞습니다."
+  ],
+  "specs": {
+   "size": "16cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 냄비를 오래 가열하지 말고 중불 이하에서 예열하세요.",
+   "세척 후 물기를 완전히 말려 보관하세요.",
+   "뚜껑과 구성품은 상품 라벨 표기를 확인하세요.",
+   "바닥면 지름과 열원 크기가 맞는지 확인한 뒤 올리세요."
+  ],
+  "img": "assets/img/products/04/8809161186187.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0061"
+ },
+ {
+  "code": "8805353176066",
+  "name": "PN풍년 멀티스텐 들통 24cm",
+  "brand": "PN풍년",
+  "subtitle": "국물을 넉넉하게 끓이거나 채소를 데칠 때 꺼내 쓰는 24cm 스테인리스 들통입니다.",
+  "badges": [
+   "스테인리스",
+   "24cm",
+   "다용도"
+  ],
+  "highlights": [
+   "스테인리스 재질이라 냄새와 색이 배기 어렵고 매일 써도 위생적입니다.",
+   "높이를 살린 통형 몸체로 국물 요리와 데치기, 삶기에 두루 쓰기 좋습니다.",
+   "입구가 넓어 손이 들어가고 세척과 건조가 수월합니다.",
+   "육수 작업이 많은 업소 주방부터 대용량 집밥 조리까지 활용 범위가 넓습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 통 상태로 가열하지 말고 물이나 재료를 넣은 뒤 불을 켜세요.",
+   "조리 중에는 몸체가 뜨거우니 행주나 장갑을 끼고 옮기세요.",
+   "세척 후 물기를 완전히 말려 보관하면 물때와 냄새를 줄일 수 있습니다."
+  ],
+  "img": "assets/img/products/01/8805353176066.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0001"
+ },
+ {
+  "code": "8805353180353",
+  "name": "PN풍년 블랙펄 라운드 압력솥 4인용 2.5L",
+  "brand": "PN풍년",
+  "subtitle": "4인용 밥을 한 번에 짓는 2.5L 압력솥으로, 은은한 블랙 컬러가 주방에 차분하게 어울립니다.",
+  "badges": [
+   "5중 안전장치",
+   "알루미늄",
+   "용량 눈금"
+  ],
+  "highlights": [
+   "2.5L 용량으로 4인용 밥을 한 번에 지을 수 있습니다.",
+   "뚜껑과 몸체에 5중 안전장치를 갖춰 압력 조리 중에도 안심하고 쓸 수 있습니다.",
+   "알루미늄 몸체가 열을 고르게 전달해 밥알이 고슬고슬하게 익습니다.",
+   "안쪽 용량 눈금 덕분에 물양을 눈으로 확인하며 맞출 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "2.5L"
+  },
+  "caution": [
+   "압력솥은 가스레인지와 하이라이트에서만 사용하고 인덕션에는 올리지 마세요.",
+   "사용 전 패킹과 안전밸브 상태를 확인하고, 조리 후 압력이 완전히 빠진 뒤 뚜껑을 여세요.",
+   "밥을 지은 뒤 물로 급히 식히지 말고 자연스럽게 식혀 패킹 변형을 막으세요."
+  ],
+  "img": "assets/img/products/01/8805353180353.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0002"
+ },
+ {
+  "code": "8805353180360",
+  "name": "PN풍년 블랙펄 라운드 압력솥 6인용 3.4L",
+  "brand": "PN풍년",
+  "subtitle": "6인용 밥을 한 번에 짓는 3.4L 압력솥으로, 은은한 블랙 컬러가 주방에 차분하게 어울립니다.",
+  "badges": [
+   "5중 안전장치",
+   "알루미늄",
+   "용량 눈금"
+  ],
+  "highlights": [
+   "3.4L 용량으로 6인용 밥을 한 번에 지을 수 있습니다.",
+   "뚜껑과 몸체에 5중 안전장치를 갖춰 압력 조리 중에도 안심하고 쓸 수 있습니다.",
+   "알루미늄 몸체가 열을 고르게 전달해 밥알이 고슬고슬하게 익습니다.",
+   "안쪽 용량 눈금 덕분에 물양을 눈으로 확인하며 맞출 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "3.4L"
+  },
+  "caution": [
+   "압력솥은 가스레인지와 하이라이트에서만 사용하고 인덕션에는 올리지 마세요.",
+   "사용 전 패킹과 안전밸브 상태를 확인하고, 조리 후 압력이 완전히 빠진 뒤 뚜껑을 여세요.",
+   "밥을 지은 뒤 물로 급히 식히지 말고 자연스럽게 식혀 패킹 변형을 막으세요."
+  ],
+  "img": "assets/img/products/01/8805353180353.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0002"
+ },
+ {
+  "code": "8805353180445",
+  "name": "PN풍년 블랙펄 라운드 압력솥 8인용 4.4L",
+  "brand": "PN풍년",
+  "subtitle": "8인용 밥을 한 번에 짓는 4.4L 압력솥으로, 은은한 블랙 컬러가 주방에 차분하게 어울립니다.",
+  "badges": [
+   "5중 안전장치",
+   "알루미늄",
+   "용량 눈금"
+  ],
+  "highlights": [
+   "4.4L 용량으로 8인용 밥을 한 번에 지을 수 있습니다.",
+   "뚜껑과 몸체에 5중 안전장치를 갖춰 압력 조리 중에도 안심하고 쓸 수 있습니다.",
+   "알루미늄 몸체가 열을 고르게 전달해 밥알이 고슬고슬하게 익습니다.",
+   "안쪽 용량 눈금 덕분에 물양을 눈으로 확인하며 맞출 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 22cm",
+   "material": "알루미늄",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "4.4L"
+  },
+  "caution": [
+   "압력솥은 가스레인지와 하이라이트에서만 사용하고 인덕션에는 올리지 마세요.",
+   "사용 전 패킹과 안전밸브 상태를 확인하고, 조리 후 압력이 완전히 빠진 뒤 뚜껑을 여세요.",
+   "밥을 지은 뒤 물로 급히 식히지 말고 자연스럽게 식혀 패킹 변형을 막으세요."
+  ],
+  "img": "assets/img/products/01/8805353180353.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0002"
+ },
+ {
+  "code": "8805353179753",
+  "name": "PN풍년 1954 손주물 압력솥 6인용 4.0L",
+  "brand": "PN풍년",
+  "subtitle": "1954년부터 이어 온 주물 기술로 떠낸 6인용 손주물 압력솥, 밥맛과 국물 맛을 함께 잡습니다.",
+  "badges": [
+   "통주물",
+   "5중 안전장치",
+   "알루미늄"
+  ],
+  "highlights": [
+   "4.0L 용량으로 6인용 밥과 국을 넉넉히 조리할 수 있습니다.",
+   "알루미늄을 통째로 주물로 떠내 두께가 고른 몸체가 열을 부드럽게 전달합니다.",
+   "5중 안전장치를 갖춰 오래 써 온 압력솥의 기본기를 지켰습니다.",
+   "두툼한 주물 특유의 축열감으로 뜸을 들이는 요리에 강합니다."
+  ],
+  "specs": {
+   "size": "6인용",
+   "material": "알루미늄 주물(통주물)",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "4.0L"
+  },
+  "caution": [
+   "압력솥은 가스레인지와 하이라이트에서만 사용하고 인덕션에는 올리지 마세요.",
+   "사용 전 패킹과 안전밸브 상태를 확인하고, 조리 후 압력이 완전히 빠진 뒤 뚜껑을 여세요.",
+   "주물 몸체는 열이 오래 남으니 조리 후 충분히 식힌 다음 세척하세요."
+  ],
+  "img": "assets/img/products/01/8805353179777.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0003"
+ },
+ {
+  "code": "8805353179777",
+  "name": "PN풍년 1954 손주물 압력솥 10인용 6.0L",
+  "brand": "PN풍년",
+  "subtitle": "1954년부터 이어 온 주물 기술로 떠낸 10인용 손주물 압력솥, 밥맛과 국물 맛을 함께 잡습니다.",
+  "badges": [
+   "통주물",
+   "5중 안전장치",
+   "알루미늄"
+  ],
+  "highlights": [
+   "6.0L 용량으로 10인용 밥과 국을 넉넉히 조리할 수 있습니다.",
+   "알루미늄을 통째로 주물로 떠내 두께가 고른 몸체가 열을 부드럽게 전달합니다.",
+   "5중 안전장치를 갖춰 오래 써 온 압력솥의 기본기를 지켰습니다.",
+   "두툼한 주물 특유의 축열감으로 뜸을 들이는 요리에 강합니다."
+  ],
+  "specs": {
+   "size": "10인용",
+   "material": "알루미늄 주물(통주물)",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "6.0L"
+  },
+  "caution": [
+   "압력솥은 가스레인지와 하이라이트에서만 사용하고 인덕션에는 올리지 마세요.",
+   "사용 전 패킹과 안전밸브 상태를 확인하고, 조리 후 압력이 완전히 빠진 뒤 뚜껑을 여세요.",
+   "주물 몸체는 열이 오래 남으니 조리 후 충분히 식힌 다음 세척하세요."
+  ],
+  "img": "assets/img/products/01/8805353179777.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0003"
+ },
+ {
+  "code": "8805353179760",
+  "name": "PN풍년 1954 손주물 압력솥 8인용 5.0L",
+  "brand": "PN풍년",
+  "subtitle": "1954년부터 이어 온 주물 기술로 떠낸 8인용 손주물 압력솥, 밥맛과 국물 맛을 함께 잡습니다.",
+  "badges": [
+   "통주물",
+   "5중 안전장치",
+   "알루미늄"
+  ],
+  "highlights": [
+   "5.0L 용량으로 8인용 밥과 국을 넉넉히 조리할 수 있습니다.",
+   "알루미늄을 통째로 주물로 떠내 두께가 고른 몸체가 열을 부드럽게 전달합니다.",
+   "5중 안전장치를 갖춰 오래 써 온 압력솥의 기본기를 지켰습니다.",
+   "두툼한 주물 특유의 축열감으로 뜸을 들이는 요리에 강합니다."
+  ],
+  "specs": {
+   "size": "8인용",
+   "material": "알루미늄 주물(통주물)",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "5.0L"
+  },
+  "caution": [
+   "압력솥은 가스레인지와 하이라이트에서만 사용하고 인덕션에는 올리지 마세요.",
+   "사용 전 패킹과 안전밸브 상태를 확인하고, 조리 후 압력이 완전히 빠진 뒤 뚜껑을 여세요.",
+   "주물 몸체는 열이 오래 남으니 조리 후 충분히 식힌 다음 세척하세요."
+  ],
+  "img": "assets/img/products/01/8805353179777.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0003"
+ },
+ {
+  "code": "8805353158512",
+  "name": "PN풍년 포시아 레드 양수냄비 18cm",
+  "brand": "PN풍년",
+  "subtitle": "찌개와 국을 끓이기 좋은 18cm 양수냄비로, 붉은 컬러가 주방에 포인트가 됩니다.",
+  "badges": [
+   "경질피막",
+   "강화유리 뚜껑"
+  ],
+  "highlights": [
+   "알루미늄 몸체 안쪽에 경질피막을 입혀 긁힘과 눌어붙음에 강합니다.",
+   "가스레인지와 하이라이트에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "18cm 크기에 깊이가 있어 찌개나 국을 끓일 때 국물이 넘칠 여유가 있습니다.",
+   "강화유리 뚜껑으로 조리 상태를 확인하면서 끓일 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄(내면 경질피막·외면 내열도료), 강화유리 뚜껑",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "2.3L(만수)"
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 말고 기름이나 물을 넣은 뒤 불을 켜세요.",
+   "코팅을 보호하려면 금속 수세미 대신 부드러운 스펀지를 사용하세요.",
+   "가스레인지 화구 지름에 맞춰 올려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353158512.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0004"
+ },
+ {
+  "code": "8805353158550",
+  "name": "PN풍년 포시아 레드 곰솥 28cm",
+  "brand": "PN풍년",
+  "subtitle": "곰탕이나 설렁탕처럼 오래 끓이는 국물 요리에 맞춘 28cm 대형 곰솥입니다.",
+  "badges": [
+   "경질피막",
+   "강화유리 뚜껑"
+  ],
+  "highlights": [
+   "알루미늄 몸체 안쪽에 경질피막을 입혀 긁힘과 눌어붙음에 강합니다.",
+   "가스레인지와 하이라이트에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "깊은 곰솥 형태라 뼈와 채소를 넣고 오래 끓이는 국물 요리에 알맞습니다.",
+   "강화유리 뚜껑으로 조리 상태를 확인하면서 끓일 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄(내면 경질피막·외면 내열도료), 강화유리 뚜껑",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 말고 기름이나 물을 넣은 뒤 불을 켜세요.",
+   "코팅을 보호하려면 금속 수세미 대신 부드러운 스펀지를 사용하세요.",
+   "가스레인지 화구 지름에 맞춰 올려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353158550.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0004"
+ },
+ {
+  "code": "8805353158529",
+  "name": "PN풍년 포시아 레드 양수냄비 20cm",
+  "brand": "PN풍년",
+  "subtitle": "국물 요리를 넉넉하게 끓일 수 있는 20cm 양수냄비입니다.",
+  "badges": [
+   "경질피막",
+   "강화유리 뚜껑"
+  ],
+  "highlights": [
+   "알루미늄 몸체 안쪽에 경질피막을 입혀 긁힘과 눌어붙음에 강합니다.",
+   "가스레인지와 하이라이트에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "깊이를 살린 몸체로 국이나 찌개가 넘칠 여유가 있습니다.",
+   "강화유리 뚜껑으로 조리 상태를 확인하면서 끓일 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄(내면 경질피막·외면 내열도료), 강화유리 뚜껑",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 말고 기름이나 물을 넣은 뒤 불을 켜세요.",
+   "코팅을 보호하려면 금속 수세미 대신 부드러운 스펀지를 사용하세요.",
+   "가스레인지 화구 지름에 맞춰 올려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353158512.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0004"
+ },
+ {
+  "code": "8805353158505",
+  "name": "PN풍년 포시아 레드 편수냄비 16cm",
+  "brand": "PN풍년",
+  "subtitle": "라면이나 이유식처럼 소량을 끓일 때 손이 자주 가는 16cm 편수냄비입니다.",
+  "badges": [
+   "경질피막",
+   "강화유리 뚜껑"
+  ],
+  "highlights": [
+   "알루미늄 몸체 안쪽에 경질피막을 입혀 긁힘과 눌어붙음에 강합니다.",
+   "가스레인지와 하이라이트에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "한 손으로 들기 좋은 크기로 1~2인분 조리에 알맞습니다.",
+   "강화유리 뚜껑으로 조리 상태를 확인하면서 끓일 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 16cm",
+   "material": "알루미늄(내면 경질피막·외면 내열도료), 강화유리 뚜껑",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 말고 기름이나 물을 넣은 뒤 불을 켜세요.",
+   "코팅을 보호하려면 금속 수세미 대신 부드러운 스펀지를 사용하세요.",
+   "가스레인지 화구 지름에 맞춰 올려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353158505.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0004"
+ },
+ {
+  "code": "8805353190338",
+  "name": "PN풍년 마레 세라믹 IH 양수냄비 20cm",
+  "brand": "PN풍년",
+  "subtitle": "세라믹 코팅으로 음식이 덜 눌어붙고 인덕션에서도 바로 쓸 수 있는 20cm 양수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "PFOA-free"
+  ],
+  "highlights": [
+   "20cm 양수 크기로 국과 찌개, 조림을 두루 끓이기 좋습니다.",
+   "세라믹 코팅이 음식물이 눌어붙는 것을 줄여 세척이 가볍습니다.",
+   "PFOA-free 소재로 안심하고 조리할 수 있습니다.",
+   "뚜껑에 스팀홀이 있어 끓이면서도 넘침이 적습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄(세라믹 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅 보호를 위해 금속 조리도구 대신 실리콘·나무 도구를 사용하세요.",
+   "뜨거운 냄비를 바로 찬물에 담그지 말고 식힌 뒤 세척하세요.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 말려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353190338.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0005"
+ },
+ {
+  "code": "8805353190345",
+  "name": "PN풍년 마레 세라믹 IH 양수냄비 22cm",
+  "brand": "PN풍년",
+  "subtitle": "세라믹 코팅으로 음식이 덜 눌어붙고 인덕션에서도 바로 쓸 수 있는 22cm 양수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "PFOA-free"
+  ],
+  "highlights": [
+   "22cm 양수 크기로 국과 찌개, 조림을 두루 끓이기 좋습니다.",
+   "세라믹 코팅이 음식물이 눌어붙는 것을 줄여 세척이 가볍습니다.",
+   "PFOA-free 소재로 안심하고 조리할 수 있습니다.",
+   "뚜껑에 스팀홀이 있어 끓이면서도 넘침이 적습니다."
+  ],
+  "specs": {
+   "size": "지름 22cm",
+   "material": "알루미늄(세라믹 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅 보호를 위해 금속 조리도구 대신 실리콘·나무 도구를 사용하세요.",
+   "뜨거운 냄비를 바로 찬물에 담그지 말고 식힌 뒤 세척하세요.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 말려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353190338.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0005"
+ },
+ {
+  "code": "8805353190352",
+  "name": "PN풍년 마레 세라믹 IH 양수냄비 24cm",
+  "brand": "PN풍년",
+  "subtitle": "세라믹 코팅으로 음식이 덜 눌어붙고 인덕션에서도 바로 쓸 수 있는 24cm 양수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "PFOA-free"
+  ],
+  "highlights": [
+   "24cm 양수 크기로 국과 찌개, 조림을 두루 끓이기 좋습니다.",
+   "세라믹 코팅이 음식물이 눌어붙는 것을 줄여 세척이 가볍습니다.",
+   "PFOA-free 소재로 안심하고 조리할 수 있습니다.",
+   "뚜껑에 스팀홀이 있어 끓이면서도 넘침이 적습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄(세라믹 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅 보호를 위해 금속 조리도구 대신 실리콘·나무 도구를 사용하세요.",
+   "뜨거운 냄비를 바로 찬물에 담그지 말고 식힌 뒤 세척하세요.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 말려 주세요."
+  ],
+  "img": "assets/img/products/01/8805353190338.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0005"
+ },
+ {
+  "code": "8805353172884",
+  "name": "PN풍년 샤르텐 프리노 대용량 프라이팬 34cm",
+  "brand": "PN풍년",
+  "subtitle": "업소 주방의 대량 조리에 맞춘 34cm 넓은 판형, 다이아몬드 코팅으로 기름을 적게 써도 잘 익습니다.",
+  "badges": [
+   "다이아몬드 코팅",
+   "PFOA-free",
+   "대용량"
+  ],
+  "highlights": [
+   "34cm 넓은 바닥으로 한 번에 많은 양을 볶거나 굽기 좋습니다.",
+   "다이아몬드 코팅이 눌어붙음을 줄여 조리 후 세척이 수월합니다.",
+   "PFOA-free 코팅으로 안심하고 사용할 수 있습니다.",
+   "알루미늄 몸체가 열을 빠르게 전달해 불 조절이 쉽습니다."
+  ],
+  "specs": {
+   "size": "지름 34cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "인덕션에는 사용할 수 없으니 가스레인지나 하이라이트에서 사용하세요.",
+   "예열은 중불에서 하고 빈 팬을 오래 가열하지 마세요.",
+   "코팅 보호를 위해 금속 수세미와 금속 조리도구 사용을 피하세요."
+  ],
+  "img": "assets/img/products/01/8805353172884.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0006"
+ },
+ {
+  "code": "8805353172877",
+  "name": "PN풍년 샤르텐 프리노 대용량 프라이팬 32cm",
+  "brand": "PN풍년",
+  "subtitle": "업소 주방의 대량 조리에 맞춘 32cm 넓은 판형, 다이아몬드 코팅으로 기름을 적게 써도 잘 익습니다.",
+  "badges": [
+   "다이아몬드 코팅",
+   "PFOA-free",
+   "대용량"
+  ],
+  "highlights": [
+   "32cm 넓은 바닥으로 한 번에 많은 양을 볶거나 굽기 좋습니다.",
+   "다이아몬드 코팅이 눌어붙음을 줄여 조리 후 세척이 수월합니다.",
+   "PFOA-free 코팅으로 안심하고 사용할 수 있습니다.",
+   "알루미늄 몸체가 열을 빠르게 전달해 불 조절이 쉽습니다."
+  ],
+  "specs": {
+   "size": "지름 32cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "인덕션에는 사용할 수 없으니 가스레인지나 하이라이트에서 사용하세요.",
+   "예열은 중불에서 하고 빈 팬을 오래 가열하지 마세요.",
+   "코팅 보호를 위해 금속 수세미와 금속 조리도구 사용을 피하세요."
+  ],
+  "img": "assets/img/products/01/8805353172884.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0006"
+ },
+ {
+  "code": "8805353166654",
+  "name": "PN풍년 테이블 전기그릴팬 TGKA-44 (44×23.5cm)",
+  "brand": "PN풍년",
+  "subtitle": "식탁 위에서 바로 굽고 바로 먹는 전기 그릴팬으로, 고기와 채소를 한 판에 구울 수 있습니다.",
+  "badges": [
+   "전기 그릴팬",
+   "다이아몬드 코팅",
+   "980W"
+  ],
+  "highlights": [
+   "220V 전원으로 작동해 가스레인지 없이 식탁에서 바로 사용할 수 있습니다.",
+   "44×23.5cm의 긴 사각 판형이라 고기와 채소를 나란히 구우기 좋습니다.",
+   "다이아몬드 코팅으로 눌어붙음을 줄이고 세척이 간편합니다.",
+   "980W 출력으로 예열이 빠르고 가정용 콘센트에 꽂아 쓰는 방식입니다."
+  ],
+  "specs": {
+   "size": "44 × 23.5cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 중 판이 매우 뜨거우니 손잡이만 잡고 어린이 손이 닿지 않게 하세요.",
+   "물에 담가 씻지 말고 충분히 식힌 뒤 부드러운 스펀지로 닦아 주세요.",
+   "연장선보다 벽면 콘센트에 단독으로 꽂아 사용하세요."
+  ],
+  "img": "assets/img/products/01/8805353166654.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0007"
+ },
+ {
+  "code": "3168430313514",
+  "name": "테팔 뉴이모션 스테인리스 전골냄비 24cm",
+  "brand": "테팔",
+  "subtitle": "18-10 스테인리스와 3중 바닥으로 열을 고르게 전달하는 전골냄비입니다.",
+  "badges": [
+   "스테인리스",
+   "10년 품질보증"
+  ],
+  "highlights": [
+   "가스레인지·전기레인지·하이라이트에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "바닥을 3중으로 구성해 열이 고르게 퍼지고 국물이 타는 것을 줄여 줍니다.",
+   "냄비 안쪽에 용량 눈금이 있어 계량컵 없이도 물양을 맞출 수 있습니다.",
+   "열센서가 조리 시작 시점을 알려 주어 불 조절이 쉽습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "스테인리스(3중 바닥)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 말고 물이나 기름을 넣은 뒤 불을 켜세요.",
+   "사용 후 바로 찬물에 담그지 말고 식힌 뒤 세척하세요.",
+   "표면 얼룩은 중성 세제와 부드러운 수세미로 닦아 주세요."
+  ],
+  "img": "assets/img/products/03/3168430313514.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0051"
+ },
+ {
+  "code": "3168430310094",
+  "name": "테팔 뉴이모션 스테인리스 편수냄비 16cm",
+  "brand": "테팔",
+  "subtitle": "라면이나 이유식처럼 소량을 끓일 때 꺼내 쓰기 좋은 편수냄비입니다.",
+  "badges": [
+   "스테인리스",
+   "10년 품질보증"
+  ],
+  "highlights": [
+   "16cm 편수 크기로 1~2인분 국물이나 소스 만들기에 알맞습니다.",
+   "가스레인지·전기레인지·하이라이트에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "바닥과 몸체를 일체화한 테팔 써모 퓨전 인테그랄 방식으로 열이 고르게 전달됩니다.",
+   "안쪽 용량 눈금으로 물양을 눈으로 확인하며 조리할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 16cm",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 말고 물이나 기름을 넣은 뒤 불을 켜세요.",
+   "손잡이가 뜨거울 수 있으니 행주나 장갑을 사용하세요.",
+   "사용 후 바로 찬물에 담그지 말고 식힌 뒤 세척하세요."
+  ],
+  "img": "assets/img/products/03/3168430310094.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0051"
+ },
+ {
+  "code": "3168430352827",
+  "name": "테팔 어반 로즈 프라이팬 24cm",
+  "brand": "테팔",
+  "subtitle": "티타늄 코팅과 넓은 바닥으로 매일의 요리를 빠르고 고르게 돕는 24cm 프라이팬입니다.",
+  "badges": [
+   "티타늄 코팅",
+   "오븐 175℃"
+  ],
+  "highlights": [
+   "지름 24cm로 달걀 프라이부터 볶음 요리까지 두루 쓰기 좋습니다.",
+   "가스레인지·전기레인지·하이라이트와 오븐(175℃까지)에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "바닥이 두껍게 잡혀 예열이 빠르고 열이 고르게 퍼집니다.",
+   "티타늄 논스틱 코팅으로 기름을 적게 써도 음식이 눌어붙지 않습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄(티타늄 논스틱 코팅)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅 보호를 위해 금속 조리도구와 금속 수세미는 사용하지 마세요.",
+   "빈 팬을 강한 불에서 오래 가열하지 마세요.",
+   "오븐에 넣을 때는 175℃를 넘기지 마세요."
+  ],
+  "img": "assets/img/products/03/3168430352827.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0052"
+ },
+ {
+  "code": "3168430352834",
+  "name": "테팔 어반 로즈 프라이팬 28cm",
+  "brand": "테팔",
+  "subtitle": "티타늄 코팅과 넓은 바닥으로 매일의 요리를 빠르고 고르게 돕는 28cm 프라이팬입니다.",
+  "badges": [
+   "티타늄 코팅",
+   "오븐 175℃"
+  ],
+  "highlights": [
+   "지름 28cm로 4~5인분 요리나 고기 굽기에 넉넉합니다.",
+   "가스레인지·전기레인지·하이라이트와 오븐(175℃까지)에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "바닥이 두껍게 잡혀 예열이 빠르고 열이 고르게 퍼집니다.",
+   "티타늄 논스틱 코팅으로 기름을 적게 써도 음식이 눌어붙지 않습니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄(티타늄 논스틱 코팅)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅 보호를 위해 금속 조리도구와 금속 수세미는 사용하지 마세요.",
+   "빈 팬을 강한 불에서 오래 가열하지 마세요.",
+   "오븐에 넣을 때는 175℃를 넘기지 마세요."
+  ],
+  "img": "assets/img/products/03/3168430352827.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0052"
+ },
+ {
+  "code": "3168430360297",
+  "name": "테팔 에센셜 2in1 국자",
+  "brand": "테팔",
+  "subtitle": "눈금이 새겨진 국자 하나로 국물을 뜨고 양까지 맞출 수 있는 조리도구입니다.",
+  "badges": [
+   "내열 230℃",
+   "BPA free",
+   "식기세척기 사용"
+  ],
+  "highlights": [
+   "국자 안쪽 눈금으로 국물 양을 재면서 뜰 수 있습니다.",
+   "최대 230℃까지 견디는 소재라 냄비 속에서도 안심하고 사용할 수 있습니다.",
+   "코팅 냄비와 프라이팬에 대도 흠집이 덜 생깁니다.",
+   "BPA free 소재이고 식기세척기로 세척할 수 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "폴리아미드(나일론)·폴리프로필렌",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "불꽃에 직접 닿게 두거나 빈 팬 위에 올려 두지 마세요.",
+   "내열 온도 230℃를 넘는 조리에는 사용하지 마세요.",
+   "사용 후에는 중성 세제로 씻어 물기를 말려 주세요."
+  ],
+  "img": "assets/img/products/03/3168430360297.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0053"
+ },
+ {
+  "code": "3168430360310",
+  "name": "테팔 에센셜 2in1 뒤집개",
+  "brand": "테팔",
+  "subtitle": "헤드 한쪽에 컷팅 날이 있어 자르기와 뒤집기를 한 도구로 해냅니다.",
+  "badges": [
+   "내열 230℃",
+   "BPA free",
+   "식기세척기 사용"
+  ],
+  "highlights": [
+   "컷팅 헤드가 달려 있어 재료를 자르면서 바로 뒤집을 수 있습니다.",
+   "슬롯이 있어 기름이 빠지고 재료가 미끄러지지 않게 받쳐 줍니다.",
+   "최대 230℃ 내열 소재로 코팅 팬에 부담이 적습니다.",
+   "BPA free 소재이고 식기세척기로 세척할 수 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "폴리아미드(나일론)·폴리프로필렌",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "불꽃에 직접 닿게 두거나 빈 팬 위에 올려 두지 마세요.",
+   "내열 온도 230℃를 넘는 조리에는 사용하지 마세요.",
+   "날 부분이 마모되면 교체해 사용하세요."
+  ],
+  "img": "assets/img/products/03/3168430360310.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0054"
+ },
+ {
+  "code": "3168430360273",
+  "name": "테팔 에센셜 2in1 볶음스푼",
+  "brand": "테팔",
+  "subtitle": "사각 헤드로 볶고 담아내기 좋은 볶음스푼으로, 코팅 냄비에 흠집을 덜 냅니다.",
+  "badges": [
+   "내열 230℃",
+   "BPA free",
+   "식기세척기 사용"
+  ],
+  "highlights": [
+   "사각 헤드가 넓어 볶음 요리를 고루 섞고 한 번에 담아내기 좋습니다.",
+   "최대 230℃ 내열 소재로 코팅 팬과 냄비에 부담이 적습니다.",
+   "BPA free 소재로 안심하고 사용할 수 있습니다.",
+   "손잡이 끝 고리로 걸어 보관할 수 있고 식기세척기도 가능합니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "폴리아미드(나일론)·폴리프로필렌",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "불꽃에 직접 닿게 두거나 빈 팬 위에 올려 두지 마세요.",
+   "내열 온도 230℃를 넘는 조리에는 사용하지 마세요.",
+   "사용 후에는 중성 세제로 씻어 물기를 말려 주세요."
+  ],
+  "img": "assets/img/products/03/3168430360273.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0055"
+ },
+ {
+  "code": "3168430222410",
+  "name": "테팔 인지니오 국자",
+  "brand": "테팔",
+  "subtitle": "유리섬유를 넣은 나일론 헤드와 스테인리스 손잡이로 오래 쓰는 코팅팬용 국자입니다.",
+  "badges": [
+   "유리섬유 나일론",
+   "내열 230℃",
+   "스테인리스 손잡이"
+  ],
+  "highlights": [
+   "유리섬유 15%를 넣은 나일론 헤드가 최대 230℃까지 견딥니다.",
+   "코팅 팬과 냄비 표면에 흠집을 덜 내어 오래 사용할 수 있습니다.",
+   "스테인리스 손잡이에 빨간 포인트를 더한 인지니오 특유의 디자인입니다.",
+   "BPA와 프탈레이트 프리 소재이며 식기세척기로 세척할 수 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "폴리아미드(나일론, 유리섬유 15%)·스테인리스 손잡이",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "불꽃에 직접 닿게 두거나 빈 팬 위에 올려 두지 마세요.",
+   "내열 온도 230℃를 넘는 조리에는 사용하지 마세요.",
+   "손잡이 연결부가 헐거워지면 사용을 멈추세요."
+  ],
+  "img": "assets/img/products/03/3168430222410.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0056"
+ },
+ {
+  "code": "3168430222427",
+  "name": "테팔 인지니오 뒤집개",
+  "brand": "테팔",
+  "subtitle": "재료를 들어 올리고 바닥까지 긁어내기 좋은 인지니오 뒤집개입니다.",
+  "badges": [
+   "유리섬유 나일론",
+   "내열 230℃",
+   "스테인리스 손잡이"
+  ],
+  "highlights": [
+   "유리섬유를 넣은 나일론 헤드가 형태를 잘 잡아 주어 뒤집기 편합니다.",
+   "실리콘 부분이 최대 250℃까지 견뎌 코팅 팬에도 부담이 적습니다.",
+   "코팅면에 흠집을 덜 내어 팬 수명을 지켜 줍니다.",
+   "식기세척기로 세척할 수 있어 관리가 간단합니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "폴리아미드(나일론)·실리콘·스테인리스 손잡이",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "불꽃에 직접 닿게 두거나 빈 팬 위에 올려 두지 마세요.",
+   "내열 온도를 넘는 조리에는 사용하지 마세요.",
+   "헤드가 갈라지거나 변형되면 교체해 사용하세요."
+  ],
+  "img": "assets/img/products/03/3168430222427.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0057"
+ },
+ {
+  "code": "3168430241473",
+  "name": "테팔 컴포트 주방가위 21cm",
+  "brand": "테팔",
+  "subtitle": "스테인리스 날과 미끄럼 방지 손잡이로 고기와 김치, 포장재까지 시원하게 자르는 가위입니다.",
+  "badges": [
+   "스테인리스 날",
+   "병따개 겸용",
+   "호두 깨기"
+  ],
+  "highlights": [
+   "스테인리스 날이 질긴 고기나 김치도 힘들이지 않고 자릅니다.",
+   "손잡이에 병따개와 호두 깨기 기능이 있어 주방에서 쓰임이 많습니다.",
+   "TPR 소재 컴포트존이 손에 미끄러지지 않게 잡아 줍니다.",
+   "총 길이 21cm로 손에 부담 없이 쓰기 좋은 크기입니다."
+  ],
+  "specs": {
+   "size": "전체 길이 21cm",
+   "material": "스테인리스 날·TPR 손잡이",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "얼린 식품이나 뼈처럼 단단한 재료에는 사용하지 마세요.",
+   "사용 후 물기를 닦아 보관하면 날이 오래갑니다.",
+   "날이 날카로우니 보관과 세척 시 다치지 않도록 주의하세요."
+  ],
+  "img": "assets/img/products/03/3168430241473.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0058"
+ },
+ {
+  "code": "3168430241435",
+  "name": "테팔 컴포트 식도 15cm",
+  "brand": "테팔",
+  "subtitle": "손에 감기는 컴포트 손잡이와 스테인리스 날로 매일의 재료 손질을 편하게 돕는 식도입니다.",
+  "badges": [
+   "스테인리스 날",
+   "칼집 포함",
+   "컴포트 손잡이"
+  ],
+  "highlights": [
+   "15cm 날 길이로 고기와 생선, 채소를 두루 손질하기 좋습니다.",
+   "손잡이의 컴포트존이 미끄러지지 않게 잡아 주어 손이 편합니다.",
+   "스테인리스 날이 부식에 강해 오래 사용할 수 있습니다.",
+   "칼집이 함께 들어 있어 보관과 이동이 안전합니다."
+  ],
+  "specs": {
+   "size": "날 길이 15cm",
+   "material": "스테인리스 스틸 날·ABS/TPR 손잡이",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "냉동 식품이나 뼈를 자르지 마세요.",
+   "식기세척기보다 손세척 후 물기를 닦아 보관하면 날이 오래갑니다.",
+   "다른 조리도구와 부딪히지 않게 칼집에 넣어 보관하세요."
+  ],
+  "img": "assets/img/products/03/3168430241435.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0059"
+ },
+ {
+  "code": "3168430317048",
+  "name": "테팔 컴포트 식도 2종 세트 (식도 15cm + 산도쿠 12cm)",
+  "brand": "테팔",
+  "subtitle": "가장 자주 쓰는 식도와 산도쿠를 한 세트로 묶고 칼집까지 갖춘 기본 주방칼 구성입니다.",
+  "badges": [
+   "2종 구성",
+   "칼집 포함",
+   "스테인리스 날"
+  ],
+  "highlights": [
+   "식도 15cm는 고기와 생선, 채소 손질에 두루 쓰기 좋습니다.",
+   "산도쿠 12cm는 얇게 썰거나 다지고 채 썰기에 알맞습니다.",
+   "날마다 칼집이 있어 보관과 이동이 안전합니다.",
+   "컴포트존 손잡이로 오래 다뤄도 손이 편합니다."
+  ],
+  "specs": {
+   "size": "식도 15cm + 산도쿠 12cm",
+   "material": "스테인리스 스틸 날·ABS/TPR 손잡이",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "냉동 식품이나 뼈를 자르지 마세요.",
+   "사용 후 바로 씻어 물기를 닦아야 날이 상하지 않습니다.",
+   "칼집에 넣어 서로 부딪히지 않게 보관하세요."
+  ],
+  "img": "assets/img/products/03/3168430317048.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0060"
+ },
+ {
+  "code": "8802998025360",
+  "name": "스테인리스 2단 다용도 찜솥 30cm",
+  "brand": "키친플라워",
+  "subtitle": "찜판을 2단으로 쌓아 만두·야채·생선을 한 번에 쪄내는 30cm 대형 찜솥입니다.",
+  "badges": [
+   "2단 구성",
+   "30cm 대형",
+   "스테인리스"
+  ],
+  "highlights": [
+   "1단과 2단을 함께 쓰거나 한 단만 골라 쓸 수 있어 요리 양에 맞춰 조절됩니다.",
+   "30cm 넉넉한 지름으로 만두·찜닭·야채찜을 한 번에 준비할 수 있습니다.",
+   "찜판을 빼면 깊은 냄비로도 쓸 수 있어 활용도가 높습니다.",
+   "몸체와 찜판이 분리돼 사용 후 씻고 보관하기 간편합니다."
+  ],
+  "specs": {
+   "size": "지름 30cm",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "찜판을 들어낼 때 뜨거운 김에 화상하지 않도록 장갑을 끼세요.",
+   "물이 졸면 그릇이 타므로 조리 중 물의 양을 확인해 주세요.",
+   "사용 후에는 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998050171.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0008"
+ },
+ {
+  "code": "8802998041193",
+  "name": "인덕션 세라믹 편수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "라면·계란찜·1인 국을 끓이기 좋은 18cm 편수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "18cm 편수"
+  ],
+  "highlights": [
+   "한 손 손잡이로 국물을 따르거나 그릇에 옮기기 편합니다.",
+   "18cm 크기라 1~2인 라면·찌개에 알맞습니다.",
+   "세라믹 코팅이 계란찜처럼 눌어붙기 쉬운 요리를 수월하게 합니다.",
+   "인덕션 대응 바닥으로 어떤 열원에서도 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "세라믹 코팅이 상하지 않도록 금속 수세미와 연마제 세제는 사용하지 마세요.",
+   "빈 냄비를 가열하거나 음식이 탄 상태로 오래 두면 코팅이 손상됩니다.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998041193.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0009"
+ },
+ {
+  "code": "8802998042084",
+  "name": "인덕션 세라믹 곰솥 28cm",
+  "brand": "키친플라워",
+  "subtitle": "인덕션에서도 쓸 수 있는 세라믹 코팅 곰솥으로 국·찌개·곰탕을 깊게 끓입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "28cm 곰솥"
+  ],
+  "highlights": [
+   "28cm 깊은 형태라 사골·곰탕처럼 오래 끓이는 요리에 알맞습니다.",
+   "알루미늄 본체에 세라믹 코팅을 입혀 눌어붙는 부담이 적습니다.",
+   "인덕션 대응 바닥으로 가스·전기·인덕션에서 모두 사용할 수 있습니다.",
+   "뚜껑에 증기 구멍이 있어 끓어넘치는 것을 줄여 줍니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "세라믹 코팅이 상하지 않도록 금속 수세미와 연마제 세제는 사용하지 마세요.",
+   "빈 냄비를 가열하거나 음식이 탄 상태로 오래 두면 코팅이 손상됩니다.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998042084.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0009"
+ },
+ {
+  "code": "8802998041209",
+  "name": "인덕션 세라믹 양수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "국·찌개·라면을 두루 끓이는 20cm 양수냄비로, 인덕션에서도 그대로 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "20cm"
+  ],
+  "highlights": [
+   "양쪽 손잡이 덕분에 국물이 든 냄비도 안정적으로 옮길 수 있습니다.",
+   "세라믹 코팅으로 기름때가 덜 붙어 설거지가 수월합니다.",
+   "바닥이 넓어 찌개·볶음 요리에도 열이 고루 퍼집니다.",
+   "증기 구멍이 있는 뚜껑으로 끓어넘침을 줄일 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "세라믹 코팅이 상하지 않도록 금속 수세미와 연마제 세제는 사용하지 마세요.",
+   "빈 냄비를 가열하거나 음식이 탄 상태로 오래 두면 코팅이 손상됩니다.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998041209.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0009"
+ },
+ {
+  "code": "8802998041216",
+  "name": "인덕션 세라믹 양수냄비 22cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 조림을 넉넉히 끓이는 22cm 양수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "22cm"
+  ],
+  "highlights": [
+   "22cm 지름으로 찌개·조림을 가족 식사에 맞게 끓일 수 있습니다.",
+   "양손 손잡이가 있어 국물이 많은 요리도 옮기기 편합니다.",
+   "세라믹 코팅으로 조리 후 냄비에 음식이 덜 달라붙습니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 22cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "세라믹 코팅이 상하지 않도록 금속 수세미와 연마제 세제는 사용하지 마세요.",
+   "빈 냄비를 가열하거나 음식이 탄 상태로 오래 두면 코팅이 손상됩니다.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/a13_ceramic.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0009"
+ },
+ {
+  "code": "8802998041223",
+  "name": "인덕션 세라믹 양수냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "국·탕·찌개를 넉넉하게 끓이는 24cm 양수냄비로, 인덕션에서도 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "24cm"
+  ],
+  "highlights": [
+   "24cm 넓은 지름으로 가족 식사용 국물 요리를 여유 있게 끓입니다.",
+   "세라믹 코팅이 음식물 부착을 줄여 세척이 간단합니다.",
+   "양손 손잡이와 가벼운 알루미늄 몸체로 들고 옮기기 편합니다.",
+   "인덕션 대응 바닥으로 열원을 가리지 않고 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "세라믹 코팅이 상하지 않도록 금속 수세미와 연마제 세제는 사용하지 마세요.",
+   "빈 냄비를 가열하거나 음식이 탄 상태로 오래 두면 코팅이 손상됩니다.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998041223.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0009"
+ },
+ {
+  "code": "8802998042077",
+  "name": "인덕션 세라믹 전골냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "샤브샤브·전골·찌개를 상에 올려 끓이는 낮고 넓은 24cm 전골냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "전골 24cm"
+  ],
+  "highlights": [
+   "낮고 넓은 형태라 건더기와 국물을 함께 담기 좋습니다.",
+   "뚜껑을 덮어 끓인 뒤 상에서 그대로 나눠 먹을 수 있습니다.",
+   "세라믹 코팅으로 국물 자국이 덜 남아 설거지가 편합니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "세라믹 코팅이 상하지 않도록 금속 수세미와 연마제 세제는 사용하지 마세요.",
+   "빈 냄비를 가열하거나 음식이 탄 상태로 오래 두면 코팅이 손상됩니다.",
+   "사용 후에는 부드러운 스펀지로 씻고 물기를 완전히 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998042077.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0009"
+ },
+ {
+  "code": "8802998043845",
+  "name": "그린베일 인덕션 양수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "1~2인 국·찌개를 끓이는 18cm 양수냄비로, 인덕션에서도 바로 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "18cm"
+  ],
+  "highlights": [
+   "18cm 작은 지름으로 1~2인분 요리에 맞습니다.",
+   "차분한 그린 컬러가 상에 올려도 잘 어울립니다.",
+   "세라믹 코팅으로 조리 후 닦아내기 수월합니다.",
+   "인덕션 대응 바닥이라 열원을 가리지 않습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 조리도구 대신 나무·실리콘 주걱을 쓰면 코팅이 오래갑니다.",
+   "강한 불에서 오래 가열하면 코팅 변색의 원인이 되니 중불 이하로 조리하세요.",
+   "씻은 뒤 물기를 닦아 두면 냄비에 냄새가 남지 않습니다."
+  ],
+  "img": "assets/img/products/02/a13_greenbane.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0010"
+ },
+ {
+  "code": "8802998044200",
+  "name": "그린베일 인덕션 곰솥 28cm",
+  "brand": "키친플라워",
+  "subtitle": "국·곰탕·찜을 깊게 끓이는 28cm 곰솥으로, 인덕션에서도 사용할 수 있습니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "28cm 곰솥"
+  ],
+  "highlights": [
+   "차분한 그린 컬러로 주방에 두어도 부담스럽지 않습니다.",
+   "28cm 깊은 몸체로 사골·곰탕·찜 요리를 넉넉히 끓입니다.",
+   "세라믹 코팅면이라 국물 요리 후 세척이 간단합니다.",
+   "인덕션 대응 바닥으로 가스·전기레인지와 함께 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 조리도구 대신 나무·실리콘 주걱을 쓰면 코팅이 오래갑니다.",
+   "강한 불에서 오래 가열하면 코팅 변색의 원인이 되니 중불 이하로 조리하세요.",
+   "씻은 뒤 물기를 닦아 두면 냄비에 냄새가 남지 않습니다."
+  ],
+  "img": "assets/img/products/02/a13_greenbane.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0010"
+ },
+ {
+  "code": "8802998043357",
+  "name": "그린베일 인덕션 편수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "라면과 계란 요리를 끓이는 18cm 편수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "18cm 편수"
+  ],
+  "highlights": [
+   "한 손에 잡히는 편수 형태로 라면·수프를 끓이기 편합니다.",
+   "세라믹 코팅면이라 국물 자국이 남기 쉽지 않습니다.",
+   "그린 컬러 도장으로 냄비를 그대로 상에 올려도 자연스럽습니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 조리도구 대신 나무·실리콘 주걱을 쓰면 코팅이 오래갑니다.",
+   "강한 불에서 오래 가열하면 코팅 변색의 원인이 되니 중불 이하로 조리하세요.",
+   "씻은 뒤 물기를 닦아 두면 냄비에 냄새가 남지 않습니다."
+  ],
+  "img": "assets/img/products/02/a13_greenbane.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0010"
+ },
+ {
+  "code": "8802998043364",
+  "name": "그린베일 인덕션 양수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 국을 끓이기 좋은 20cm 양수냄비로, 인덕션에서도 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "20cm"
+  ],
+  "highlights": [
+   "양쪽 손잡이로 국물이 든 냄비도 안정적으로 들 수 있습니다.",
+   "20cm 지름으로 2~3인 찌개에 알맞습니다.",
+   "세라믹 코팅으로 눌어붙음과 냄새 배임을 줄였습니다.",
+   "인덕션 대응 바닥으로 가스·전기레인지와 호환됩니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 조리도구 대신 나무·실리콘 주걱을 쓰면 코팅이 오래갑니다.",
+   "강한 불에서 오래 가열하면 코팅 변색의 원인이 되니 중불 이하로 조리하세요.",
+   "씻은 뒤 물기를 닦아 두면 냄비에 냄새가 남지 않습니다."
+  ],
+  "img": "assets/img/products/02/8802998043364.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0010"
+ },
+ {
+  "code": "8802998043371",
+  "name": "그린베일 인덕션 양수냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "가족 국·탕 요리를 넉넉히 끓이는 24cm 양수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "24cm"
+  ],
+  "highlights": [
+   "24cm 넓은 지름으로 미역국·육개장 같은 국물 요리를 넉넉히 끓입니다.",
+   "양손 손잡이와 가벼운 몸체로 옮기고 따르기 편합니다.",
+   "세라믹 코팅이 음식물 부착을 줄여 세척이 간단합니다.",
+   "인덕션 대응 바닥으로 어떤 열원에서도 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 조리도구 대신 나무·실리콘 주걱을 쓰면 코팅이 오래갑니다.",
+   "강한 불에서 오래 가열하면 코팅 변색의 원인이 되니 중불 이하로 조리하세요.",
+   "씻은 뒤 물기를 닦아 두면 냄비에 냄새가 남지 않습니다."
+  ],
+  "img": "assets/img/products/02/a13_greenbane.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0010"
+ },
+ {
+  "code": "8802998043388",
+  "name": "그린베일 인덕션 전골냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "샤브샤브·전골을 상에 올려 끓이는 24cm 전골냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "전골 24cm"
+  ],
+  "highlights": [
+   "낮고 넓은 전골 형태로 채소와 고기를 함께 담기 좋습니다.",
+   "뚜껑이 있어 끓는 동안 김과 냄새가 덜 퍼집니다.",
+   "그린 컬러 그대로 식탁에 올려 손님상에도 어울립니다.",
+   "인덕션 대응 바닥으로 식탁용 인덕션에서도 끓일 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 조리도구 대신 나무·실리콘 주걱을 쓰면 코팅이 오래갑니다.",
+   "강한 불에서 오래 가열하면 코팅 변색의 원인이 되니 중불 이하로 조리하세요.",
+   "씻은 뒤 물기를 닦아 두면 냄비에 냄새가 남지 않습니다."
+  ],
+  "img": "assets/img/products/02/a13_greenbane.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0010"
+ },
+ {
+  "code": "8802998040912",
+  "name": "루시아 내열 뚝배기 중 17cm",
+  "brand": "키친플라워",
+  "subtitle": "2~3인 찌개와 계란찜을 뚝배기째 올려 먹는 내열 냄비입니다.",
+  "badges": [
+   "직화 전용",
+   "17cm 중"
+  ],
+  "highlights": [
+   "17cm 지름으로 2~3인분 찌개에 알맞은 크기입니다.",
+   "황토와 세라믹 점토로 만들어 열 보존이 오래갑니다.",
+   "뚜껑 증기 구멍으로 끓을 때 넘치는 것을 줄여 줍니다.",
+   "식기세척기 사용이 가능해 기름때 세척이 편합니다."
+  ],
+  "specs": {
+   "size": "지름 17cm(중)",
+   "material": "황토·페타라이트·세라믹 점토·천연 유약",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "인덕션에서는 사용할 수 없고 가스레인지·하이라이트 같은 직화에서만 사용하세요.",
+   "빈 뚝배기를 가열하거나 뜨거운 뚝배기를 찬물에 바로 담그지 마세요.",
+   "처음 사용할 때는 물을 넣고 약불에서 서서히 데우면 갈라짐을 줄일 수 있습니다."
+  ],
+  "img": "assets/img/products/02/8802998040912.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0012"
+ },
+ {
+  "code": "8802998040929",
+  "name": "루시아 내열 뚝배기 대 19cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개·탕·불고기를 조리한 뒤 그대로 상에 올리는 내열 뚝배기입니다.",
+  "badges": [
+   "직화 전용",
+   "19cm 대"
+  ],
+  "highlights": [
+   "황토와 세라믹 점토로 빚어 열을 고루 전하고 식으면 천천히 식습니다.",
+   "19cm 큰 사이즈로 3~4인 찌개나 불고기를 담기 좋습니다.",
+   "뚜껑에 증기 구멍이 있어 끓어넘침을 줄여 줍니다.",
+   "식기세척기 사용이 가능해 기름진 찌개도 뒤처리가 간단합니다."
+  ],
+  "specs": {
+   "size": "지름 19cm(대)",
+   "material": "황토·페타라이트·세라믹 점토·천연 유약",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "인덕션에서는 사용할 수 없고 가스레인지·하이라이트 같은 직화에서만 사용하세요.",
+   "빈 뚝배기를 가열하거나 뜨거운 뚝배기를 찬물에 바로 담그지 마세요.",
+   "처음 사용할 때는 물을 넣고 약불에서 서서히 데우면 갈라짐을 줄일 수 있습니다."
+  ],
+  "img": "assets/img/products/02/8802998040912.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0012"
+ },
+ {
+  "code": "8802998040905",
+  "name": "루시아 내열 뚝배기 소 15cm",
+  "brand": "키친플라워",
+  "subtitle": "계란찜·1인 찌개를 뚝배기에 담아 따뜻하게 내는 내열 냄비입니다.",
+  "badges": [
+   "직화 전용",
+   "15cm 소"
+  ],
+  "highlights": [
+   "15cm 작은 크기라 1인 찌개와 계란찜에 알맞습니다.",
+   "황토와 세라믹 점토 소성으로 열이 고루 퍼집니다.",
+   "조리한 그대로 상에 올려 마지막까지 따뜻하게 먹을 수 있습니다.",
+   "식기세척기 사용이 가능해 세척 부담이 적습니다."
+  ],
+  "specs": {
+   "size": "지름 15cm(소)",
+   "material": "황토·페타라이트·세라믹 점토·천연 유약",
+   "heat_source": "가스·하이라이트 사용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "인덕션에서는 사용할 수 없고 가스레인지·하이라이트 같은 직화에서만 사용하세요.",
+   "빈 뚝배기를 가열하거나 뜨거운 뚝배기를 찬물에 바로 담그지 마세요.",
+   "처음 사용할 때는 물을 넣고 약불에서 서서히 데우면 갈라짐을 줄일 수 있습니다."
+  ],
+  "img": "assets/img/products/02/8802998040912.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0012"
+ },
+ {
+  "code": "8802998044811",
+  "name": "멀티 국수냄비 18cm 2.8L",
+  "brand": "키친플라워",
+  "subtitle": "국수와 파스타를 삶기에 맞춘 18cm 편수냄비로, 2.8L 넉넉한 용량입니다.",
+  "badges": [
+   "2.8L",
+   "스테인리스"
+  ],
+  "highlights": [
+   "2.8L 용량으로 국수 2~3인분을 한 번에 삶을 수 있습니다.",
+   "깊은 편수 형태라 면이 넘치지 않고 물에 잘 잠깁니다.",
+   "스테인리스라 냄새와 색이 배지 않아 국물 요리에도 쓸 수 있습니다.",
+   "가스레인지·전기레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 18cm·2.8L",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "2.8L"
+  },
+  "caution": [
+   "사용 후 바로 씻어 물기를 말리면 물때와 얼룩이 덜 생깁니다.",
+   "표백제나 염소계 세제는 스테인리스 부식을 부를 수 있어 피하세요.",
+   "찬 냄비에 갑자기 센 불을 올리지 말고 예열 후 조리하세요."
+  ],
+  "img": "assets/img/products/02/a14_guksu.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0013"
+ },
+ {
+  "code": "8802998017716",
+  "name": "웰빙 세라믹 내열냄비 대 5~6인용",
+  "brand": "키친플라워",
+  "subtitle": "찌개·탕·계란찜을 세라믹 냄비에 조리해 상에 그대로 내는 대형 사이즈입니다.",
+  "badges": [
+   "직화 전용",
+   "5~6인용"
+  ],
+  "highlights": [
+   "황토와 세라믹 점토로 구워 열이 고루 퍼지고 보온이 오래갑니다.",
+   "대형 사이즈로 5~6인 가족 찌개와 탕 요리를 담기 좋습니다.",
+   "꽃무늬 뚜껑 손잡이가 있어 식탁에 올려도 시선을 끕니다.",
+   "가스레인지 직화에 바로 올려 조리할 수 있습니다."
+  ],
+  "specs": {
+   "size": "대 5~6인용",
+   "material": "황토·페타라이트·세라믹 점토·천연 유약",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "5~6인용"
+  },
+  "caution": [
+   "인덕션에서는 사용할 수 없고 가스레인지 직화에서만 조리하세요.",
+   "불꽃이 냄비 바닥 밖으로 나오지 않게 조절하세요.",
+   "뜨거운 냄비는 나무 받침 위에 올려 식힌 뒤 씻으세요."
+  ],
+  "img": "assets/img/products/02/8802998017716.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0014"
+ },
+ {
+  "code": "8802998017709",
+  "name": "웰빙 세라믹 내열냄비 중 3~4인용",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 계란찜을 뚝배기처럼 조리해 따뜻하게 내는 세라믹 냄비입니다.",
+  "badges": [
+   "직화 전용",
+   "3~4인용"
+  ],
+  "highlights": [
+   "3~4인용 크기로 매일 쓰는 찌개와 계란찜에 맞습니다.",
+   "황토와 세라믹 점토 소성으로 열을 고루 전합니다.",
+   "뚜껑이 있어 조리 후 그대로 상에 올릴 수 있습니다.",
+   "불을 줄인 뒤에도 한동안 따뜻함이 유지됩니다."
+  ],
+  "specs": {
+   "size": "중 3~4인용",
+   "material": "황토·페타라이트·세라믹 점토·천연 유약",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "3~4인용"
+  },
+  "caution": [
+   "인덕션에서는 사용할 수 없고 가스레인지 직화에서만 조리하세요.",
+   "불꽃이 냄비 바닥 밖으로 나오지 않게 조절하세요.",
+   "뜨거운 냄비는 나무 받침 위에 올려 식힌 뒤 씻으세요."
+  ],
+  "img": "assets/img/products/02/a23_wellbing.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0014"
+ },
+ {
+  "code": "8802998042596",
+  "name": "스테인리스 면냄비 18cm 1.5L",
+  "brand": "키친플라워",
+  "subtitle": "라면·국수·짜장을 끓이고 채반으로 물을 빼는 18cm 편수냄비입니다.",
+  "badges": [
+   "1.5L",
+   "스테인리스"
+  ],
+  "highlights": [
+   "채반을 함께 써서 면을 삶은 뒤 물을 빼기 쉽습니다.",
+   "1.5L 용량으로 1~2인분 면 요리에 알맞습니다.",
+   "스테인리스라 기름기와 양념 냄새가 배지 않습니다.",
+   "가스레인지·전기레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 18cm·1.5L",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.5L"
+  },
+  "caution": [
+   "사용 후 바로 씻어 물기를 말리면 물때와 얼룩이 덜 생깁니다.",
+   "표백제나 염소계 세제는 스테인리스 부식을 부를 수 있어 피하세요.",
+   "찬 냄비에 갑자기 센 불을 올리지 말고 예열 후 조리하세요."
+  ],
+  "img": "assets/img/products/02/a14_myeon.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0015"
+ },
+ {
+  "code": "8802998048499",
+  "name": "스테인리스 함마톤 IH 편수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "표면을 두들긴 함마톤 마감의 18cm 편수냄비로, 인덕션에서도 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "함마톤 마감",
+   "18cm"
+  ],
+  "highlights": [
+   "함마톤 가공 표면이라 사용 흠집이 덜 눈에 띕니다.",
+   "코팅 없이 스테인리스로만 만들어 오래 써도 벗겨질 코팅이 없습니다.",
+   "18cm 편수 형태로 라면·수프·소스 조리에 알맞습니다.",
+   "인덕션 대응 바닥으로 가스·전기레인지에서도 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "스테인리스",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "끓인 뒤 바닥에 남은 물때는 구연산이나 식초로 닦아내세요.",
+   "강한 불에서 오래 끓이면 국물이 넘쳐 얼룩이 생기니 주의하세요.",
+   "손잡이가 열을 받는 제품은 마른 행주로 잡으세요."
+  ],
+  "img": "assets/img/products/02/a23_hamma.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0016"
+ },
+ {
+  "code": "8802998048505",
+  "name": "스테인리스 함마톤 IH 편수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "20cm 함마톤 편수냄비로 국물 요리와 소스 만들기에 두루 씁니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "함마톤 마감",
+   "20cm"
+  ],
+  "highlights": [
+   "20cm 지름으로 2인 국물 요리를 넉넉히 끓일 수 있습니다.",
+   "두들긴 표면 마감이 빛을 고르게 반사해 깔끔해 보입니다.",
+   "스테인리스라 열전도가 빠르고 냄새가 배지 않습니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "스테인리스",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "끓인 뒤 바닥에 남은 물때는 구연산이나 식초로 닦아내세요.",
+   "강한 불에서 오래 끓이면 국물이 넘쳐 얼룩이 생기니 주의하세요.",
+   "손잡이가 열을 받는 제품은 마른 행주로 잡으세요."
+  ],
+  "img": "assets/img/products/02/a23_hamma.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0016"
+ },
+ {
+  "code": "8802998010694",
+  "name": "업소용 경질 압력솥 7.5L 15인용",
+  "brand": "키친플라워",
+  "subtitle": "식당과 급식소에서 밥과 국을 대량으로 짓는 7.5L 경질 알루미늄 압력솥입니다.",
+  "badges": [
+   "업소용",
+   "7.5L"
+  ],
+  "highlights": [
+   "7.5L 용량으로 한 번에 15인분까지 지을 수 있습니다.",
+   "경질 알루미늄 몸체라 열이 빠르고 고루 전달됩니다.",
+   "4중 안전장치로 압력과 잠금을 단계별로 관리합니다.",
+   "밥·죽·육수처럼 양이 많은 조리에 두루 씁니다."
+  ],
+  "specs": {
+   "size": "7.5L(15인용)",
+   "material": "경질 알루미늄(하드 아노다이징)",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "7.5L·15인용"
+  },
+  "caution": [
+   "사용 전 안전밸브와 고무패킹 상태를 반드시 확인하세요.",
+   "압력이 완전히 빠진 뒤에 뚜껑을 여세요.",
+   "가스레인지 전용이며 인덕션에서는 사용할 수 없습니다."
+  ],
+  "img": "assets/img/products/02/a21_naj.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0017"
+ },
+ {
+  "code": "8802998010700",
+  "name": "업소용 경질 압력솥 9.5L 20인용",
+  "brand": "키친플라워",
+  "subtitle": "20인분까지 한 번에 짓는 9.5L 업소용 경질 압력솥입니다.",
+  "badges": [
+   "업소용",
+   "9.5L"
+  ],
+  "highlights": [
+   "9.5L 큰 용량으로 한 번에 20인분까지 조리합니다.",
+   "경질 알루미늄으로 두꺼운 몸체를 만들어 오래 써도 변형이 적습니다.",
+   "4중 안전장치와 압력 조절 밸브를 갖췄습니다.",
+   "국밥집·급식소처럼 하루 여러 번 밥을 짓는 곳에 맞습니다."
+  ],
+  "specs": {
+   "size": "9.5L(20인용)",
+   "material": "경질 알루미늄(하드 아노다이징)",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "9.5L·20인용"
+  },
+  "caution": [
+   "사용 전 안전밸브와 고무패킹 상태를 반드시 확인하세요.",
+   "압력이 완전히 빠진 뒤에 뚜껑을 여세요.",
+   "가스레인지 전용이며 인덕션에서는 사용할 수 없습니다."
+  ],
+  "img": "assets/img/products/02/8802998010700.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0017"
+ },
+ {
+  "code": "8802998039589",
+  "name": "스테인리스 라면냄비 16cm 1.0L",
+  "brand": "키친플라워",
+  "subtitle": "1인 라면과 수프를 끓이는 16cm 편수냄비입니다.",
+  "badges": [
+   "1.0L",
+   "스테인리스"
+  ],
+  "highlights": [
+   "1.0L 용량으로 1인 라면과 즉석 요리에 알맞습니다.",
+   "한 손에 잡히는 편수 형태로 그릇에 바로 따르기 편합니다.",
+   "스테인리스라 끓는 속도가 빠르고 냄새가 배지 않습니다.",
+   "가스레인지·전기레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 16cm·1.0L",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.0L"
+  },
+  "caution": [
+   "사용 후 바로 씻어 물기를 말리면 물때와 얼룩이 덜 생깁니다.",
+   "표백제나 염소계 세제는 스테인리스 부식을 부를 수 있어 피하세요.",
+   "찬 냄비에 갑자기 센 불을 올리지 말고 예열 후 조리하세요."
+  ],
+  "img": "assets/img/products/02/a14_ramen.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0018"
+ },
+ {
+  "code": "8802998050034",
+  "name": "인덕션 뉴나이스 곰솥 32cm",
+  "brand": "키친플라워",
+  "subtitle": "사골·설렁탕·찜을 대량으로 끓이는 32cm 대형 곰솥입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "32cm 대형",
+   "스테인리스"
+  ],
+  "highlights": [
+   "32cm 큰 지름과 깊은 몸체로 대량 조리에 맞습니다.",
+   "양쪽 손잡이가 있어 무거운 솥도 두 손으로 옮길 수 있습니다.",
+   "뚜껑을 덮어 오래 끓이는 탕·찜 요리에 알맞습니다.",
+   "인덕션 대응 바닥으로 업소용 인덕션에서도 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 32cm",
+   "material": "스테인리스",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "끓인 뒤 바닥에 남은 물때는 구연산이나 식초로 닦아내세요.",
+   "강한 불에서 오래 끓이면 국물이 넘쳐 얼룩이 생기니 주의하세요.",
+   "손잡이가 열을 받는 제품은 마른 행주로 잡으세요."
+  ],
+  "img": "assets/img/products/02/8802998050034.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0019"
+ },
+ {
+  "code": "8802998050171",
+  "name": "인덕션 대용량 2단 찜솥 30cm",
+  "brand": "키친플라워",
+  "subtitle": "매장과 급식소에서 만두·야채·생선을 2단으로 대량 조리하는 30cm 찜솥입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "업소용 대용량",
+   "30cm 2단"
+  ],
+  "highlights": [
+   "30cm 지름과 2단 찜판으로 한 번에 많은 양을 쪄냅니다.",
+   "2단을 모두 쓰거나 한 단만 빼고 깊은 솥으로 활용할 수 있습니다.",
+   "양손 손잡이로 뜨거운 찜솥을 두 손으로 옮길 수 있습니다.",
+   "찜판이 분리돼 조리 후 세척과 건조가 간단합니다."
+  ],
+  "specs": {
+   "size": "지름 30cm",
+   "material": "스테인리스",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "끓인 뒤 바닥에 남은 물때는 구연산이나 식초로 닦아내세요.",
+   "강한 불에서 오래 끓이면 국물이 넘쳐 얼룩이 생기니 주의하세요.",
+   "손잡이가 열을 받는 제품은 마른 행주로 잡으세요."
+  ],
+  "img": "assets/img/products/02/8802998050171.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0020"
+ },
+ {
+  "code": "8802998050041",
+  "name": "인덕션 대용량 곰솥 30cm",
+  "brand": "키친플라워",
+  "subtitle": "육수·탕·찜을 대량으로 끓이는 30cm 대용량 곰솥입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "30cm 대용량",
+   "스테인리스"
+  ],
+  "highlights": [
+   "30cm 깊은 몸체로 육수와 탕을 넉넉히 끓입니다.",
+   "양손 손잡이로 무거운 솥을 안정적으로 옮길 수 있습니다.",
+   "뚜껑이 있어 끓이는 동안 김이 덜 새어 나옵니다.",
+   "인덕션 대응 바닥으로 가스·전기레인지에서도 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 30cm",
+   "material": "스테인리스",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "끓인 뒤 바닥에 남은 물때는 구연산이나 식초로 닦아내세요.",
+   "강한 불에서 오래 끓이면 국물이 넘쳐 얼룩이 생기니 주의하세요.",
+   "손잡이가 열을 받는 제품은 마른 행주로 잡으세요."
+  ],
+  "img": "assets/img/products/02/8802998050041.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-0021"
+ },
+ {
+  "code": "8802998050058",
+  "name": "쿠키라떼 인덕션 편수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "라면과 계란 요리를 끓이는 18cm 편수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "18cm 편수"
+  ],
+  "highlights": [
+   "한 손 손잡이로 국물을 따르기 편합니다.",
+   "18cm 크기로 1~2인 라면·계란찜에 맞습니다.",
+   "세라믹 코팅면이라 눌어붙은 음식이 잘 닦입니다.",
+   "가스·전기·인덕션에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 코팅면에 찬물을 바로 붓지 마세요.",
+   "수세미 대신 부드러운 스펀지로 닦고 연마제 세제는 피하세요.",
+   "코팅 손상을 막으려면 냄비를 겹쳐 보관하지 않는 것이 좋습니다."
+  ],
+  "img": "assets/img/products/02/8802998050058.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0022"
+ },
+ {
+  "code": "8802998050089",
+  "name": "쿠키라떼 인덕션 곰솥 28cm",
+  "brand": "키친플라워",
+  "subtitle": "곰탕·사골·찜을 오래 끓이는 28cm 곰솥으로, 인덕션에서도 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "28cm 곰솥"
+  ],
+  "highlights": [
+   "차분한 쿠키라떼 색상으로 주방에 두어도 부담이 없습니다.",
+   "28cm 깊은 형태로 사골·곰탕을 오래 끓이기 좋습니다.",
+   "세라믹 코팅면이라 국물 자국이 덜 남습니다.",
+   "가스·전기·인덕션 등 모든 열원에서 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 코팅면에 찬물을 바로 붓지 마세요.",
+   "수세미 대신 부드러운 스펀지로 닦고 연마제 세제는 피하세요.",
+   "코팅 손상을 막으려면 냄비를 겹쳐 보관하지 않는 것이 좋습니다."
+  ],
+  "img": "assets/img/products/02/a24_cookie.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0022"
+ },
+ {
+  "code": "8802998050065",
+  "name": "쿠키라떼 인덕션 양수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 국을 끓이는 20cm 양수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "20cm"
+  ],
+  "highlights": [
+   "20cm 지름으로 2~3인 찌개에 알맞습니다.",
+   "양손 손잡이로 국물이 든 냄비도 안정적으로 옮깁니다.",
+   "세라믹 코팅이 음식물 부착과 냄새 배임을 줄입니다.",
+   "모든 열원에서 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 코팅면에 찬물을 바로 붓지 마세요.",
+   "수세미 대신 부드러운 스펀지로 닦고 연마제 세제는 피하세요.",
+   "코팅 손상을 막으려면 냄비를 겹쳐 보관하지 않는 것이 좋습니다."
+  ],
+  "img": "assets/img/products/02/8802998050065.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0022"
+ },
+ {
+  "code": "8802998050072",
+  "name": "쿠키라떼 인덕션 양수냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "국·탕·찌개를 넉넉하게 끓이는 24cm 양수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "24cm"
+  ],
+  "highlights": [
+   "24cm 넓은 지름으로 가족 식사용 국물 요리에 맞습니다.",
+   "차분한 색상으로 식탁에 올려도 잘 어울립니다.",
+   "세라믹 코팅으로 세척과 관리가 간단합니다.",
+   "가스·전기·인덕션에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 코팅면에 찬물을 바로 붓지 마세요.",
+   "수세미 대신 부드러운 스펀지로 닦고 연마제 세제는 피하세요.",
+   "코팅 손상을 막으려면 냄비를 겹쳐 보관하지 않는 것이 좋습니다."
+  ],
+  "img": "assets/img/products/02/8802998050072.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0022"
+ },
+ {
+  "code": "8802998050904",
+  "name": "쿠키라떼 인덕션 전골냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "샤브샤브·전골을 상에서 끓이는 24cm 전골냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "전골 24cm"
+  ],
+  "highlights": [
+   "낮고 넓은 형태라 건더기와 국물을 함께 담기 좋습니다.",
+   "뚜껑을 덮어 끓인 뒤 상에서 그대로 나눠 먹을 수 있습니다.",
+   "세라믹 코팅으로 국물 자국이 덜 남습니다.",
+   "모든 열원에서 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "뜨거운 코팅면에 찬물을 바로 붓지 마세요.",
+   "수세미 대신 부드러운 스펀지로 닦고 연마제 세제는 피하세요.",
+   "코팅 손상을 막으려면 냄비를 겹쳐 보관하지 않는 것이 좋습니다."
+  ],
+  "img": "assets/img/products/02/8802998050904.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0022"
+ },
+ {
+  "code": "8802998037998",
+  "name": "쿨 인덕션 세라믹 편수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "선명한 레드 컬러의 18cm 세라믹 편수냄비로, 인덕션에서도 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "18cm 편수"
+  ],
+  "highlights": [
+   "붉은 컬러가 주방에 포인트를 주고 상에 올려도 돋보입니다.",
+   "18cm 편수 형태로 라면·계란찜·1인 국에 알맞습니다.",
+   "세라믹 코팅으로 음식물이 덜 달라붙습니다.",
+   "인덕션 대응 바닥으로 가스·전기레인지에서도 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "조리 후 바로 헹구면 양념이 굳기 전에 닦입니다.",
+   "세라믹 코팅은 금속 수세미에 약하니 부드러운 도구로 씻으세요.",
+   "빈 냄비 가열을 피하고 조리 전 기름이나 물을 먼저 넣으세요."
+  ],
+  "img": "assets/img/products/02/a13_cool.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0023"
+ },
+ {
+  "code": "8802998038001",
+  "name": "쿨 인덕션 세라믹 양수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 국을 끓이는 20cm 세라믹 양수냄비로, 인덕션 겸용입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "20cm"
+  ],
+  "highlights": [
+   "선명한 레드 컬러로 주방 분위기를 바꿔 줍니다.",
+   "20cm 지름으로 2~3인 찌개에 알맞습니다.",
+   "세라믹 코팅이 냄새 배임과 눌어붙음을 줄입니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "조리 후 바로 헹구면 양념이 굳기 전에 닦입니다.",
+   "세라믹 코팅은 금속 수세미에 약하니 부드러운 도구로 씻으세요.",
+   "빈 냄비 가열을 피하고 조리 전 기름이나 물을 먼저 넣으세요."
+  ],
+  "img": "assets/img/products/02/a13_cool.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0023"
+ },
+ {
+  "code": "8802998038025",
+  "name": "쿨 인덕션 세라믹 양수냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "국물 요리를 넉넉히 끓이는 24cm 세라믹 양수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "24cm"
+  ],
+  "highlights": [
+   "24cm 넓은 지름으로 국·탕 요리를 여유 있게 끓입니다.",
+   "양손 손잡이로 무거운 국물도 안정적으로 옮깁니다.",
+   "세라믹 코팅면이라 설거지가 간단합니다.",
+   "인덕션 대응 바닥으로 어떤 열원에서든 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "조리 후 바로 헹구면 양념이 굳기 전에 닦입니다.",
+   "세라믹 코팅은 금속 수세미에 약하니 부드러운 도구로 씻으세요.",
+   "빈 냄비 가열을 피하고 조리 전 기름이나 물을 먼저 넣으세요."
+  ],
+  "img": "assets/img/products/02/a13_cool.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0023"
+ },
+ {
+  "code": "8802998038018",
+  "name": "쿨 인덕션 세라믹 전골냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "샤브샤브·전골을 상에 올려 끓이는 24cm 세라믹 전골냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 코팅",
+   "전골 24cm"
+  ],
+  "highlights": [
+   "낮고 넓은 형태로 채소와 고기를 함께 담기 좋습니다.",
+   "뚜껑이 있어 끓이는 동안 김이 덜 퍼집니다.",
+   "선명한 컬러로 손님상에도 잘 어울립니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "알루미늄 본체 + 세라믹 코팅",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "조리 후 바로 헹구면 양념이 굳기 전에 닦입니다.",
+   "세라믹 코팅은 금속 수세미에 약하니 부드러운 도구로 씻으세요.",
+   "빈 냄비 가열을 피하고 조리 전 기름이나 물을 먼저 넣으세요."
+  ],
+  "img": "assets/img/products/02/a13_cool.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0023"
+ },
+ {
+  "code": "8802998037165",
+  "name": "큐벨리 인덕션 스텐 편수냄비 16cm",
+  "brand": "키친플라워",
+  "subtitle": "1인 라면과 계란 요리를 끓이는 16cm 스테인리스 편수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "3중 바닥",
+   "16cm 편수"
+  ],
+  "highlights": [
+   "3중 바닥 구조로 열이 고루 퍼지고 오래 유지됩니다.",
+   "스테인리스라 코팅이 벗겨질 걱정 없이 오래 씁니다.",
+   "16cm 편수 형태로 1인 요리에 알맞습니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 16cm",
+   "material": "스테인리스 스틸(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 특유의 무지개빛 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "조리 중 손잡이가 뜨거워질 수 있으니 마른 행주나 장갑을 사용하세요.",
+   "염분이 많은 음식을 오래 담아 두지 말고 사용 후 바로 씻으세요."
+  ],
+  "img": "assets/img/products/02/8802998037165.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0024"
+ },
+ {
+  "code": "8802998037189",
+  "name": "큐벨리 인덕션 스텐 양수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 국을 끓이는 20cm 스테인리스 양수냄비로, 3중 바닥입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "3중 바닥",
+   "20cm"
+  ],
+  "highlights": [
+   "3중 바닥이 열을 고르게 전해 국물 요리에 알맞습니다.",
+   "스테인리스 특유의 광택으로 오래 써도 깔끔합니다.",
+   "양손 손잡이로 안정적으로 들 수 있습니다.",
+   "인덕션 대응 바닥으로 가스·전기레인지와 호환됩니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "스테인리스 스틸(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 특유의 무지개빛 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "조리 중 손잡이가 뜨거워질 수 있으니 마른 행주나 장갑을 사용하세요.",
+   "염분이 많은 음식을 오래 담아 두지 말고 사용 후 바로 씻으세요."
+  ],
+  "img": "assets/img/products/02/8802998037189.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0024"
+ },
+ {
+  "code": "8802998037202",
+  "name": "큐벨리 인덕션 스텐 전골냄비 22cm",
+  "brand": "키친플라워",
+  "subtitle": "샤브샤브와 전골을 끓이는 22cm 스테인리스 전골냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "3중 바닥",
+   "전골 22cm"
+  ],
+  "highlights": [
+   "3중 바닥으로 열이 고루 퍼져 전골·찌개에 알맞습니다.",
+   "낮고 넓은 형태로 건더기를 담기 좋습니다.",
+   "스테인리스라 강한 양념에도 변색이 적습니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 22cm",
+   "material": "스테인리스 스틸(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 특유의 무지개빛 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "조리 중 손잡이가 뜨거워질 수 있으니 마른 행주나 장갑을 사용하세요.",
+   "염분이 많은 음식을 오래 담아 두지 말고 사용 후 바로 씻으세요."
+  ],
+  "img": "assets/img/products/02/8802998037202.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0024"
+ },
+ {
+  "code": "8802998004310",
+  "name": "크라운 스테인리스 물주전자 1.2L",
+  "brand": "키친플라워",
+  "subtitle": "물과 차를 끓여 따르는 1.2L 스테인리스 주전자입니다.",
+  "badges": [
+   "스테인리스",
+   "1.2L",
+   "물주전자"
+  ],
+  "highlights": [
+   "가느다란 주둥이로 컵에 물을 조심스럽게 따를 수 있습니다.",
+   "1.2L 용량으로 1~2인 차와 커피 준비에 알맞습니다.",
+   "스테인리스 몸체라 냄새와 색이 배지 않습니다.",
+   "분리형 뚜껑으로 물을 채우고 씻기 편합니다."
+  ],
+  "specs": {
+   "size": "1.2L",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.2L"
+  },
+  "caution": [
+   "가스레인지에서 사용하고, 인덕션 사용 가능 여부는 제조사 표기를 확인하세요.",
+   "물이 끓는 동안 뚜껑 손잡이가 뜨거우니 마른 행주로 잡으세요.",
+   "빈 상태로 오래 가열하지 말고 물을 넣어 사용하세요."
+  ],
+  "img": "assets/img/products/02/a23_crown.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0025"
+ },
+ {
+  "code": "8802998004327",
+  "name": "크라운 스테인리스 물주전자 1.6L",
+  "brand": "키친플라워",
+  "subtitle": "물과 차를 넉넉히 끓여 두는 1.6L 스테인리스 주전자입니다.",
+  "badges": [
+   "스테인리스",
+   "1.6L",
+   "물주전자"
+  ],
+  "highlights": [
+   "1.6L 용량으로 여러 잔의 차를 한 번에 준비합니다.",
+   "긴 주둥이로 물을 세밀하게 따를 수 있습니다.",
+   "스테인리스라 물때를 닦아내면 원래 광택이 돌아옵니다.",
+   "옆손잡이와 뚜껑 손잡이가 따로 있어 들고 따르기 편합니다."
+  ],
+  "specs": {
+   "size": "1.6L",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.6L"
+  },
+  "caution": [
+   "가스레인지에서 사용하고, 인덕션 사용 가능 여부는 제조사 표기를 확인하세요.",
+   "물이 끓는 동안 뚜껑 손잡이가 뜨거우니 마른 행주로 잡으세요.",
+   "빈 상태로 오래 가열하지 말고 물을 넣어 사용하세요."
+  ],
+  "img": "assets/img/products/02/a23_crown.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0025"
+ },
+ {
+  "code": "8802998011332",
+  "name": "튤립 스테인리스 찜냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "1~2인 찜 요리를 하는 20cm 스테인리스 찜냄비입니다.",
+  "badges": [
+   "찜기 겸용",
+   "20cm"
+  ],
+  "highlights": [
+   "20cm 크기로 1~2인 만두·야채찜에 알맞습니다.",
+   "찜기를 빼면 작은 양수냄비로도 쓸 수 있습니다.",
+   "양손 손잡이로 뜨거운 찜냄비를 옮기기 편합니다.",
+   "가스레인지·전기레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "스테인리스 스틸(3중 바닥)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 바로 씻어 물기를 말리면 물때와 얼룩이 덜 생깁니다.",
+   "표백제나 염소계 세제는 스테인리스 부식을 부를 수 있어 피하세요.",
+   "찬 냄비에 갑자기 센 불을 올리지 말고 예열 후 조리하세요."
+  ],
+  "img": "assets/img/products/02/a12_tuolips.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0026"
+ },
+ {
+  "code": "8802998012230",
+  "name": "튤립 스테인리스 찜냄비 22cm",
+  "brand": "키친플라워",
+  "subtitle": "찜기를 넣어 만두·야채를 찌고, 빼면 깊은 냄비로 쓰는 22cm 찜냄비입니다.",
+  "badges": [
+   "찜기 겸용",
+   "22cm"
+  ],
+  "highlights": [
+   "찜기를 넣어 만두·감자·야채찜을 냄비 하나로 만듭니다.",
+   "찜기를 빼면 깊은 양수냄비로 국과 찌개를 끓일 수 있습니다.",
+   "3중 바닥 구조로 열이 고루 퍼집니다.",
+   "가스레인지·전기레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 22cm",
+   "material": "스테인리스 스틸(3중 바닥)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 바로 씻어 물기를 말리면 물때와 얼룩이 덜 생깁니다.",
+   "표백제나 염소계 세제는 스테인리스 부식을 부를 수 있어 피하세요.",
+   "찬 냄비에 갑자기 센 불을 올리지 말고 예열 후 조리하세요."
+  ],
+  "img": "assets/img/products/02/a12_tuolips.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0026"
+ },
+ {
+  "code": "8802998014579",
+  "name": "튤립 스테인리스 찜냄비 26cm",
+  "brand": "키친플라워",
+  "subtitle": "26cm 큰 찜냄비로 만두·찜닭·야채를 넉넉하게 쪄냅니다.",
+  "badges": [
+   "찜기 겸용",
+   "26cm"
+  ],
+  "highlights": [
+   "26cm 지름으로 가족·손님상 찜 요리를 한 번에 준비합니다.",
+   "찜기를 넣고 빼며 찜냄비와 깊은 냄비로 겸용합니다.",
+   "3중 바닥으로 열이 고루 전달됩니다.",
+   "스테인리스 몸체로 가스레인지·전기레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 26cm",
+   "material": "스테인리스 스틸(3중 바닥)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 바로 씻어 물기를 말리면 물때와 얼룩이 덜 생깁니다.",
+   "표백제나 염소계 세제는 스테인리스 부식을 부를 수 있어 피하세요.",
+   "찬 냄비에 갑자기 센 불을 올리지 말고 예열 후 조리하세요."
+  ],
+  "img": "assets/img/products/02/8802998014579.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0026"
+ },
+ {
+  "code": "8802998046747",
+  "name": "프리미엄 올스텐 IH 편수냄비 18cm",
+  "brand": "키친플라워",
+  "subtitle": "스테인리스 304 소재의 18cm 편수냄비로, 3중 바닥과 인덕션을 지원합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "스테인리스",
+   "3중 바닥"
+  ],
+  "highlights": [
+   "18cm 편수 형태로 라면·계란찜에 알맞습니다.",
+   "스테인리스 304로 코팅 벗겨짐 없이 오래 씁니다.",
+   "3중 바닥이 열을 고루 전해 눌어붙음이 적습니다.",
+   "유리 뚜껑으로 조리 상태를 눈으로 확인할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "스테인리스(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "유리 뚜껑이 파손되지 않도록 세게 부딪히지 마세요.",
+   "조리 중 손잡이가 뜨거울 수 있어 장갑을 사용하세요."
+  ],
+  "img": "assets/img/products/02/8802998046747.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0027"
+ },
+ {
+  "code": "8802998046761",
+  "name": "프리미엄 올스텐 IH 양수냄비 20cm",
+  "brand": "키친플라워",
+  "subtitle": "스테인리스 304 20cm 양수냄비로, 3중 바닥과 인덕션을 지원합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "스테인리스",
+   "3중 바닥"
+  ],
+  "highlights": [
+   "20cm 지름으로 2~3인 찌개와 국에 알맞습니다.",
+   "스테인리스 304 소재라 냄새와 양념 색이 배지 않습니다.",
+   "3중 바닥 구조로 열이 고르게 전달됩니다.",
+   "인덕션·가스·전기레인지에서 모두 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "스테인리스(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "유리 뚜껑이 파손되지 않도록 세게 부딪히지 마세요.",
+   "조리 중 손잡이가 뜨거울 수 있어 장갑을 사용하세요."
+  ],
+  "img": "assets/img/products/02/8802998046761.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0027"
+ },
+ {
+  "code": "8802998046778",
+  "name": "프리미엄 올스텐 IH 양수냄비 22cm",
+  "brand": "키친플라워",
+  "subtitle": "찌개·조림을 넉넉히 끓이는 22cm 스테인리스 304 양수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "스테인리스",
+   "3중 바닥"
+  ],
+  "highlights": [
+   "22cm 지름으로 찌개·조림에 여유 있는 크기입니다.",
+   "스테인리스 304로 강한 양념에도 견딥니다.",
+   "3중 바닥이 열을 균일하게 전달합니다.",
+   "유리 뚜껑이 있어 끓는 상태를 확인하기 쉽습니다."
+  ],
+  "specs": {
+   "size": "지름 22cm",
+   "material": "스테인리스(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "유리 뚜껑이 파손되지 않도록 세게 부딪히지 마세요.",
+   "조리 중 손잡이가 뜨거울 수 있어 장갑을 사용하세요."
+  ],
+  "img": "assets/img/products/02/8802998046778.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0027"
+ },
+ {
+  "code": "8802998046785",
+  "name": "프리미엄 올스텐 IH 양수냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "국·탕 요리를 넉넉히 끓이는 24cm 스테인리스 304 양수냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "스테인리스",
+   "3중 바닥"
+  ],
+  "highlights": [
+   "24cm 넓은 지름으로 가족 식사용 국물 요리에 맞습니다.",
+   "스테인리스 304라 오래 써도 코팅 걱정이 없습니다.",
+   "3중 바닥으로 열이 고루 퍼져 눌어붙음이 적습니다.",
+   "인덕션 대응 바닥으로 모든 열원에서 사용할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "스테인리스(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "유리 뚜껑이 파손되지 않도록 세게 부딪히지 마세요.",
+   "조리 중 손잡이가 뜨거울 수 있어 장갑을 사용하세요."
+  ],
+  "img": "assets/img/products/02/8802998046785.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0027"
+ },
+ {
+  "code": "8802998046792",
+  "name": "프리미엄 올스텐 IH 전골냄비 24cm",
+  "brand": "키친플라워",
+  "subtitle": "샤브샤브·전골을 끓이는 24cm 스테인리스 304 전골냄비입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "스테인리스",
+   "전골 24cm"
+  ],
+  "highlights": [
+   "낮고 넓은 전골 형태로 건더기와 국물을 함께 담습니다.",
+   "스테인리스 304 소재로 강한 양념에도 변색이 적습니다.",
+   "3중 바닥으로 전골이 고르게 끓습니다.",
+   "유리 뚜껑으로 익는 정도를 보며 조리할 수 있습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm",
+   "material": "스테인리스(3중 바닥)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "스테인리스 얼룩은 식초나 구연산을 묻혀 닦으면 줄어듭니다.",
+   "유리 뚜껑이 파손되지 않도록 세게 부딪히지 마세요.",
+   "조리 중 손잡이가 뜨거울 수 있어 장갑을 사용하세요."
+  ],
+  "img": "assets/img/products/02/8802998046792.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0027"
+ },
+ {
+  "code": "8802998039954",
+  "name": "한상 IH 인덕션 가마솥 18cm",
+  "brand": "키친플라워",
+  "subtitle": "국물 요리와 찜을 인덕션에 바로 올려 끓이는 18cm 가마솥으로, 1~2인 가구 식탁에 맞는 크기입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "냄비"
+  ],
+  "highlights": [
+   "지름 18cm로 1~2인분 국물 요리와 찜에 맞는 크기입니다.",
+   "인덕션과 가스레인지 어디에 올려도 사용할 수 있습니다.",
+   "깊은 가마솥 형태라 국물이 끓어도 넘칠 여유가 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm",
+   "material": "알루미늄",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 마세요.",
+   "금속 조리도구로 바닥을 긁으면 상할 수 있습니다.",
+   "사용 후 중성세제와 부드러운 스펀지로 씻고 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/a21_gamasot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0028"
+ },
+ {
+  "code": "8802998039961",
+  "name": "한상 IH 인덕션 가마솥 20cm",
+  "brand": "키친플라워",
+  "subtitle": "국그릇으로 쓰기 좋은 20cm 가마솥으로, 인덕션에서 국과 찌개를 끓여 그대로 상에 올릴 수 있습니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "냄비"
+  ],
+  "highlights": [
+   "지름 20cm로 2~3인분 국과 찌개를 끓이기 좋습니다.",
+   "인덕션·가스레인지에서 사용할 수 있습니다.",
+   "가마솥 형태라 뚜껑을 덮고 오래 끓이는 요리에 맞습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 마세요.",
+   "찬물을 바로 부으면 변형될 수 있으니 식힌 뒤 씻으세요.",
+   "금속 조리도구 대신 나무·실리콘 도구를 사용하세요."
+  ],
+  "img": "assets/img/products/02/a21_gamasot.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0028"
+ },
+ {
+  "code": "8802998046310",
+  "name": "그리들팬 36cm",
+  "brand": "키친플라워",
+  "subtitle": "캠핑과 집에서 고기와 볶음을 넓게 굽는 36cm 그리들로, 코팅면에 기름만 살짝 둘러 바로 조리합니다.",
+  "badges": [
+   "캠핑용",
+   "불소수지 코팅"
+  ],
+  "highlights": [
+   "지름 36cm 넓은 판이라 고기를 여러 줄 올려 굽습니다.",
+   "가스레인지에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "알루미늄 바디에 불소수지 코팅을 입혀 눌어붙음이 적습니다.",
+   "바닥이 평평해 휴대용 버너 위에도 안정적으로 놓입니다."
+  ],
+  "specs": {
+   "size": "지름 36cm",
+   "material": "알루미늄(불소수지 코팅)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "철수세미와 연마제는 코팅을 벗기므로 사용하지 마세요.",
+   "기름이 빠지는 구멍이 없어 조리 중 기름을 키친타월로 닦아 주세요.",
+   "충분히 식힌 뒤 부드러운 스펀지로 씻으세요."
+  ],
+  "img": "assets/img/products/02/8802998046310.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0029"
+ },
+ {
+  "code": "8802998044477",
+  "name": "그린베일 IH 인덕션 후라이팬 30cm",
+  "brand": "키친플라워",
+  "subtitle": "부피가 큰 볶음 요리를 담는 30cm 후라이팬으로, 인덕션과 가스레인지에서 쓰며 그린 계열 색상입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "30cm 대형"
+  ],
+  "highlights": [
+   "지름 30cm로 3~4인분 볶음과 부침개를 담습니다.",
+   "인덕션에서 바로 사용할 수 있습니다.",
+   "그린 계열 색상이라 같은 톤의 조리도구와 맞추기 좋습니다."
+  ],
+  "specs": {
+   "size": "지름 30cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면에는 금속 수세미를 쓰지 마세요.",
+   "빈 팬을 센 불로 오래 달구지 마세요.",
+   "사용 후에는 식힌 다음 중성세제로 씻으세요."
+  ],
+  "img": "assets/img/products/02/a14_gbpan.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0030"
+ },
+ {
+  "code": "8802998015910",
+  "name": "뉴피크닉 마블 구이판 원형 32cm",
+  "brand": "키친플라워",
+  "subtitle": "고기를 둘러 굽기 좋은 원형 마블 구이판으로, 32cm 크기라 4인 가족 식탁에 올리기 알맞습니다.",
+  "badges": [
+   "원형 32cm",
+   "마블 코팅"
+  ],
+  "highlights": [
+   "지름 32cm 원형 판으로 고기를 둘러 앉아 굽습니다.",
+   "마블 코팅면으로 기름을 두르지 않아도 고기가 쉽게 떨어집니다.",
+   "가스레인지와 휴대용 버너에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 32cm",
+   "material": "마블 코팅(바탕 재질은 상세 규격 참조)",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "금속 도구로 코팅면을 긁지 마세요.",
+   "조리 후 바로 물에 담그지 말고 식힌 뒤 씻으세요.",
+   "세척 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/a24_picnic_r.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0031"
+ },
+ {
+  "code": "8802998015927",
+  "name": "뉴피크닉 마블 구이판 사각 39.5×33cm",
+  "brand": "키친플라워",
+  "subtitle": "삼겹살과 목살을 한 번에 펼쳐 굽는 사각 마블 구이판으로, 식탁 위 휴대용 버너에 올려 나눠 먹기 좋습니다.",
+  "badges": [
+   "사각 39.5×33cm",
+   "마블 코팅"
+  ],
+  "highlights": [
+   "39.5×33cm 사각 판으로 고기를 넓게 펼쳐 굽습니다.",
+   "마블 무늬 코팅면이라 고기가 판에 눌어붙는 양이 적습니다.",
+   "가정용 가스레인지와 휴대용 버너 위에 올려 씁니다."
+  ],
+  "specs": {
+   "size": "39.5×33cm",
+   "material": "마블 코팅(바탕 재질은 상세 규격 참조)",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅이 상하지 않도록 금속 집게보다 나무·실리콘 도구를 쓰세요.",
+   "판이 뜨거울 때 찬물을 부으면 변형될 수 있습니다.",
+   "세척은 식힌 뒤 부드러운 스펀지로 하세요."
+  ],
+  "img": "assets/img/products/02/a24_picnic_s.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0031"
+ },
+ {
+  "code": "8802998034843",
+  "name": "명품 IH 인덕션 후라이팬 20cm 옐로우",
+  "brand": "키친플라워",
+  "subtitle": "달걀 프라이와 1인 볶음에 맞는 20cm 후라이팬으로, 옐로우 색상이 주방에 산뜻한 포인트를 더합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "지름 20cm로 1인분 달걀 요리와 볶음에 맞습니다.",
+   "알루미늄 바디에 다이아몬드 코팅을 입혔습니다.",
+   "인덕션·가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 팬을 센 불에 오래 두지 마세요.",
+   "코팅면에 칼이나 금속 도구를 대지 마세요.",
+   "세척 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/a14_myeongpum.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0032"
+ },
+ {
+  "code": "8802998031965",
+  "name": "명품 IH 인덕션 궁중팬 28cm 레드",
+  "brand": "키친플라워",
+  "subtitle": "국물이 많은 찌개와 볶음을 깊게 담는 28cm 궁중팬으로, 인덕션 화력을 그대로 받아 조리합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "깊이가 있는 궁중팬 형태로 국물 요리와 볶음을 함께 합니다.",
+   "알루미늄 바디에 다이아몬드 코팅을 입혔습니다.",
+   "인덕션·가스레인지에서 사용합니다.",
+   "레드 색상으로 주방 조리도구와 색을 맞추기 좋습니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅 보호를 위해 철수세미와 연마제를 쓰지 마세요.",
+   "기름이 없는 상태로 센 불에서 오래 가열하지 마세요.",
+   "사용 후 부드러운 스펀지로 씻고 물기를 말리세요."
+  ],
+  "img": "assets/img/products/02/a14_myeongpum.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0032"
+ },
+ {
+  "code": "8802998031927",
+  "name": "명품 IH 인덕션 후라이팬 26cm 그린",
+  "brand": "키친플라워",
+  "subtitle": "2~3인분 조리에 알맞은 26cm 후라이팬으로, 인덕션에서 부침개와 볶음을 하기 좋습니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "지름 26cm로 2~3인분 부침개와 볶음에 맞습니다.",
+   "다이아몬드 코팅면이라 조리 후 세척이 간단합니다.",
+   "인덕션·가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 26cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "철수세미로 문지르면 코팅이 벗겨집니다.",
+   "조리 후 바로 찬물을 붓지 말고 식힌 뒤 씻으세요.",
+   "중불 이하에서 예열한 뒤 조리하세요."
+  ],
+  "img": "assets/img/products/02/a14_myeongpum.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0032"
+ },
+ {
+  "code": "8802998031941",
+  "name": "명품 IH 인덕션 후라이팬 30cm 블루",
+  "brand": "키친플라워",
+  "subtitle": "부침개와 잡채처럼 양이 많은 요리를 하는 30cm 후라이팬으로, 블루 색상이 부엌에서 돋보입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "지름 30cm로 4인분 요리를 한 번에 합니다.",
+   "알루미늄 바디에 다이아몬드 코팅을 입혔습니다.",
+   "인덕션·가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 30cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면에 금속 주걱을 쓰지 마세요.",
+   "빈 팬을 오래 가열하면 코팅 수명이 줄어듭니다.",
+   "사용 후 중성세제와 부드러운 스펀지로 씻으세요."
+  ],
+  "img": "assets/img/products/02/a14_myeongpum.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0032"
+ },
+ {
+  "code": "8802998037042",
+  "name": "명품 IH 인덕션 사각팬 27cm",
+  "brand": "키친플라워",
+  "subtitle": "계란말이와 구이를 네모나게 담는 27cm 사각팬으로, 인덕션에서 김밥 속 재료를 볶기 좋습니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "사각 팬"
+  ],
+  "highlights": [
+   "27×27cm 사각 판으로 계란말이를 반듯하게 만듭니다.",
+   "알루미늄 바디에 다이아몬드 코팅을 입혔습니다.",
+   "인덕션·가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "27×27cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "모서리에 금속 도구가 닿으면 코팅이 상할 수 있습니다.",
+   "빈 팬을 센 불에 올려 두지 마세요.",
+   "세척 후 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/a14_myeongpum.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0032"
+ },
+ {
+  "code": "8802998031934",
+  "name": "명품 IH 인덕션 후라이팬 28cm 오렌지",
+  "brand": "키친플라워",
+  "subtitle": "가장 많이 쓰는 28cm 크기의 후라이팬으로, 오렌지 색상이 부엌 조리도구 사이에서 눈에 띕니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "다이아몬드 코팅"
+  ],
+  "highlights": [
+   "지름 28cm로 2~3인분 요리에 두루 맞습니다.",
+   "알루미늄 바디에 다이아몬드 코팅을 입혔습니다.",
+   "인덕션·가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄(다이아몬드 코팅)",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면을 철수세미로 닦지 마세요.",
+   "찬 팬에 기름을 두르고 바로 센 불을 올리지 마세요.",
+   "사용 후 부드러운 스펀지로 씻어 물기를 말리세요."
+  ],
+  "img": "assets/img/products/02/a14_myeongpum.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0032"
+ },
+ {
+  "code": "8802998024394",
+  "name": "삼겹살 구이판 27×35cm",
+  "brand": "키친플라워",
+  "subtitle": "삼겹살과 목살을 넓게 펼쳐 굽는 27×35cm 불판으로, 식탁 위 휴대용 버너에 올려 쓰기 좋습니다.",
+  "badges": [
+   "27×35cm",
+   "고기불판"
+  ],
+  "highlights": [
+   "27×35cm 판으로 고기를 여러 점 올려 굽습니다.",
+   "가정용 가스레인지와 휴대용 버너 위에서 사용합니다.",
+   "쓰기 전에 판 규격(27×35cm)이 버너 화구보다 큰지 확인하세요."
+  ],
+  "specs": {
+   "size": "27×35cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 전 중성세제로 한 번 씻어 말린 뒤 쓰세요.",
+   "판이 뜨거운 상태에서 물을 부으면 휘어질 수 있습니다.",
+   "세척 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998024394.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0033"
+ },
+ {
+  "code": "8802998044835",
+  "name": "에코미니 사각 후라이팬",
+  "brand": "키친플라워",
+  "subtitle": "1인 계란말이와 토스트를 굽는 작은 사각 후라이팬으로, 좁은 주방과 캠핑 조리 도구로 쓰기 좋습니다.",
+  "badges": [
+   "미니 사이즈",
+   "사각 팬"
+  ],
+  "highlights": [
+   "작은 사각 판으로 계란말이와 1인 요리를 합니다.",
+   "코팅면이라 조리 후 세척이 간단합니다.",
+   "크기가 작아 수납공간을 적게 차지합니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면에 금속 도구를 쓰지 마세요.",
+   "빈 팬을 오래 가열하지 마세요.",
+   "세척 후 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/a22_ecosq.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0034"
+ },
+ {
+  "code": "8802998045313",
+  "name": "에코쿡 IH 인덕션 후라이팬 20cm",
+  "brand": "키친플라워",
+  "subtitle": "달걀과 채소를 소량 볶는 20cm 후라이팬으로, 바깥면은 세라믹, 안쪽은 불소수지 코팅으로 되어 있습니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 외장",
+   "불소수지 코팅"
+  ],
+  "highlights": [
+   "알루미늄 바디에 바깥면 세라믹, 안쪽 불소수지 코팅을 입혔습니다.",
+   "손잡이는 스테인리스 스틸과 베이크라이트로 만들어졌습니다.",
+   "지름 20cm로 1~2인분 조리에 맞습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm",
+   "material": "알루미늄(외장 세라믹·내장 불소수지 코팅), 스테인리스 스틸, 베이크라이트",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면에 금속 수세미를 쓰지 마세요.",
+   "빈 팬을 센 불로 달구지 마세요.",
+   "사용 후 식힌 다음 중성세제로 씻으세요."
+  ],
+  "img": "assets/img/products/02/a22_ecofry.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0035"
+ },
+ {
+  "code": "8802998045320",
+  "name": "에코쿡 IH 인덕션 후라이팬 26cm",
+  "brand": "키친플라워",
+  "subtitle": "2인 반찬을 매일 볶기 좋은 26cm 후라이팬으로, 인덕션에서 예열이 빠르게 됩니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 외장",
+   "불소수지 코팅"
+  ],
+  "highlights": [
+   "지름 26cm로 2인분 볶음과 부침에 맞습니다.",
+   "알루미늄 바디에 바깥면 세라믹, 안쪽 불소수지 코팅입니다.",
+   "인덕션과 가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 26cm",
+   "material": "알루미늄(외장 세라믹·내장 불소수지 코팅), 스테인리스 스틸, 베이크라이트",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅이 벗겨지지 않도록 부드러운 스펀지로 씻으세요.",
+   "기름 없는 상태로 오래 가열하지 마세요.",
+   "사용 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/a22_ecofry.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0035"
+ },
+ {
+  "code": "8802998045337",
+  "name": "에코쿡 IH 인덕션 후라이팬 28cm",
+  "brand": "키친플라워",
+  "subtitle": "부침개와 볶음을 두루 하는 28cm 후라이팬으로, 인덕션과 가스레인지 어디서든 사용합니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 외장",
+   "불소수지 코팅"
+  ],
+  "highlights": [
+   "지름 28cm로 2~3인분 요리에 두루 맞습니다.",
+   "안쪽은 불소수지, 바깥면은 세라믹 코팅입니다.",
+   "손잡이가 베이크라이트로 되어 있어 열이 덜 전해집니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "알루미늄(외장 세라믹·내장 불소수지 코팅), 스테인리스 스틸, 베이크라이트",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "철수세미와 연마제를 쓰지 마세요.",
+   "빈 팬을 센 불에 올려 두지 마세요.",
+   "세척 후 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998045337.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0035"
+ },
+ {
+  "code": "8802998045344",
+  "name": "에코쿡 IH 인덕션 후라이팬 30cm",
+  "brand": "키친플라워",
+  "subtitle": "양이 많은 볶음과 부침개를 하는 30cm 후라이팬으로, 인덕션에서도 화력을 고르게 받습니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "세라믹 외장",
+   "30cm 대형"
+  ],
+  "highlights": [
+   "지름 30cm로 3~4인분 요리를 담습니다.",
+   "알루미늄 바디에 외장 세라믹, 내장 불소수지 코팅입니다.",
+   "인덕션과 가스레인지에서 사용합니다."
+  ],
+  "specs": {
+   "size": "지름 30cm",
+   "material": "알루미늄(외장 세라믹·내장 불소수지 코팅), 스테인리스 스틸, 베이크라이트",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면에 금속 도구를 대지 마세요.",
+   "조리 후 바로 찬물에 담그지 마세요.",
+   "사용 후 중성세제로 씻어 물기를 말리세요."
+  ],
+  "img": "assets/img/products/02/8802998045344.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0035"
+ },
+ {
+  "code": "8802998052236",
+  "name": "올리브그린 프라이팬 28cm",
+  "brand": "키친플라워",
+  "subtitle": "올리브빛 그린 색상이 주방에 차분한 분위기를 더하는 28cm 프라이팬입니다.",
+  "badges": [
+   "올리브 그린",
+   "프라이팬"
+  ],
+  "highlights": [
+   "지름 28cm로 2~3인분 요리에 맞습니다.",
+   "가스레인지에서 사용할 수 있습니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "올리브그린 색상으로 같은 계열 조리도구와 맞추기 좋습니다."
+  ],
+  "specs": {
+   "size": "지름 28cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "코팅면에는 금속 수세미를 쓰지 마세요.",
+   "빈 팬을 센 불로 오래 가열하지 마세요.",
+   "세척 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998052236.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0036"
+ },
+ {
+  "code": "8802998048628",
+  "name": "인덕션 그리들 36cm",
+  "brand": "키친플라워",
+  "subtitle": "인덕션 위에 바로 올려 고기를 굽는 36cm 그리들로, 집에서도 캠핑 기분을 내기 좋은 크기입니다.",
+  "badges": [
+   "인덕션 사용 가능",
+   "36cm 대형"
+  ],
+  "highlights": [
+   "지름 36cm 넓은 판으로 고기를 한 번에 많이 굽습니다.",
+   "인덕션 상판에 올려 쓰는 그리들입니다.",
+   "집에서 고기 구이와 볶음 요리를 하기 좋은 크기입니다."
+  ],
+  "specs": {
+   "size": "지름 36cm",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "인덕션(IH)·가스 겸용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "인덕션 상판이 뜨거운 상태에서 옮기지 마세요.",
+   "코팅면에 철수세미를 쓰지 마세요.",
+   "충분히 식힌 뒤 씻고 물기를 말리세요."
+  ],
+  "img": "assets/img/products/02/8802998048628.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0038"
+ },
+ {
+  "code": "8802998047058",
+  "name": "뉴 그레이스 망 주전자 1.5L",
+  "brand": "키친플라워",
+  "subtitle": "차를 우릴 때 쓰는 분리형 망이 들어간 1.5L 스테인리스 주전자로, 1~2인 차량에 맞습니다.",
+  "badges": [
+   "분리형 차망",
+   "스테인리스"
+  ],
+  "highlights": [
+   "1.5L 용량으로 1~2인분 차를 끓입니다.",
+   "차망이 분리되어 찻잎을 걸러 내고 씻기 쉽습니다.",
+   "스테인리스 재질이라 냄새가 배기 어렵습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.5L"
+  },
+  "caution": [
+   "물을 최대 표시선 위로 채우지 마세요.",
+   "가열 중에는 손잡이가 뜨거울 수 있으니 장갑을 사용하세요.",
+   "빈 상태로 불에 올리지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998047058.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0039"
+ },
+ {
+  "code": "8802998047065",
+  "name": "뉴 그레이스 망 주전자 2.5L",
+  "brand": "키친플라워",
+  "subtitle": "2.5L 스테인리스 망 주전자로, 가스레인지에서 차와 물을 넉넉하게 끓입니다.",
+  "badges": [
+   "분리형 차망",
+   "스테인리스"
+  ],
+  "highlights": [
+   "2.5L 용량으로 2~3인이 마실 차를 한 번에 끓입니다.",
+   "분리형 차망으로 찻잎을 넣고 빼기 쉽습니다.",
+   "가스레인지에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "2.5L"
+  },
+  "caution": [
+   "최대 표시선을 넘겨 물을 채우지 마세요.",
+   "차망을 뺄 때는 주전자가 식은 뒤에 하세요.",
+   "빈 주전자를 가열하지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998047065.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0039"
+ },
+ {
+  "code": "8802998012292",
+  "name": "뉴 그레이스 망 주전자 5L",
+  "brand": "키친플라워",
+  "subtitle": "5L 대용량 스테인리스 망 주전자로, 매장이나 사무실에서 하루 마실 물을 한 번에 끓입니다.",
+  "badges": [
+   "5L 대용량",
+   "분리형 차망",
+   "스테인리스"
+  ],
+  "highlights": [
+   "5L 용량으로 여러 사람이 마실 물을 한 번에 끓입니다.",
+   "분리형 차망이 있어 큰 잎 차도 우리기 쉽습니다.",
+   "스테인리스 재질로 오래 써도 냄새가 남기 어렵습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "5L"
+  },
+  "caution": [
+   "물을 가득 채우면 끓을 때 넘칠 수 있습니다.",
+   "무거우므로 두 손으로 들어 옮기세요.",
+   "빈 상태로 가열하지 마세요."
+  ],
+  "img": "assets/img/products/02/a23_grace.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0039"
+ },
+ {
+  "code": "8802998014197",
+  "name": "뉴하모니카 스테인리스 휘슬 주전자 1.5L",
+  "brand": "키친플라워",
+  "subtitle": "물이 끓으면 휘슬 소리로 알려 주는 1.5L 스테인리스 주전자로, 1~2인이 마실 물을 끓입니다.",
+  "badges": [
+   "휘슬 기능",
+   "스테인리스"
+  ],
+  "highlights": [
+   "1.5L 용량으로 1~2인분 물을 끓입니다.",
+   "물이 끓으면 휘슬 소리가 나 가스 불을 끄는 때를 알 수 있습니다.",
+   "스테인리스 재질로 물때를 닦아 내기 쉽습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.5L"
+  },
+  "caution": [
+   "휘슬 뚜껑을 닫은 채 최대선 위로 채우지 마세요.",
+   "끓은 뒤 뚜껑을 열 때 증기에 데지 않도록 하세요.",
+   "빈 주전자를 가열하지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998014197.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0040"
+ },
+ {
+  "code": "8802998014203",
+  "name": "뉴하모니카 스테인리스 휘슬 주전자 2.0L",
+  "brand": "키친플라워",
+  "subtitle": "2L 스테인리스 휘슬 주전자로, 물이 끓는 소리를 듣고 불을 끄면 되어 가스 사용이 편합니다.",
+  "badges": [
+   "휘슬 기능",
+   "스테인리스"
+  ],
+  "highlights": [
+   "2L 용량으로 2~3인이 마실 물을 끓입니다.",
+   "휘슬 소리로 끓는 시점을 알려 줍니다.",
+   "스테인리스 바디라 오래 써도 변색이 적습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "2.0L"
+  },
+  "caution": [
+   "물을 최대선까지 채우지 마세요.",
+   "손잡이가 뜨거울 수 있어 장갑을 끼고 다루세요.",
+   "사용 후 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998014203.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0040"
+ },
+ {
+  "code": "8802998014210",
+  "name": "뉴하모니카 스테인리스 휘슬 주전자 3.0L",
+  "brand": "키친플라워",
+  "subtitle": "3L 스테인리스 휘슬 주전자로, 가족이 마실 물과 라면 물을 한 번에 끓이기 좋습니다.",
+  "badges": [
+   "휘슬 기능",
+   "스테인리스",
+   "3L 용량"
+  ],
+  "highlights": [
+   "3L 용량으로 3~4인이 마실 물을 끓입니다.",
+   "물이 끓으면 휘슬 소리로 알려 줍니다.",
+   "스테인리스 재질로 세척과 관리가 간단합니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "3.0L"
+  },
+  "caution": [
+   "최대 표시선을 넘기지 마세요.",
+   "주전자가 뜨거울 때 뚜껑을 힘으로 열지 마세요.",
+   "빈 주전자를 불에 올려 두지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998014210.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0040"
+ },
+ {
+  "code": "8802998014234",
+  "name": "뉴하모니카 스테인리스 휘슬 주전자 5.0L",
+  "brand": "키친플라워",
+  "subtitle": "5L 스테인리스 휘슬 주전자로, 매장과 사무실에서 여러 사람이 마실 물을 한 번에 준비합니다.",
+  "badges": [
+   "5L 대용량",
+   "휘슬 기능",
+   "스테인리스"
+  ],
+  "highlights": [
+   "5L 용량으로 많은 물을 한 번에 끓입니다.",
+   "휘슬 소리가 나면 불을 끄면 됩니다.",
+   "스테인리스 바디로 오래 사용해도 위생적으로 관리할 수 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "5.0L"
+  },
+  "caution": [
+   "무거우므로 두 손으로 들어 옮기세요.",
+   "물을 가득 채우면 넘칠 수 있습니다.",
+   "사용 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998014234.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0040"
+ },
+ {
+  "code": "8802998048598",
+  "name": "한방 주전자 6.3L",
+  "brand": "키친플라워",
+  "subtitle": "한방 재료와 차를 달이는 6.3L 대용량 주전자로, 오래 끓이는 약재 달이기에 맞습니다.",
+  "badges": [
+   "6.3L 대용량",
+   "한방·약탕용"
+  ],
+  "highlights": [
+   "6.3L 용량으로 한 번에 많은 물을 끓입니다.",
+   "한방 재료나 말린 약초를 달이는 데 씁니다.",
+   "대량으로 물을 쓰는 업소와 가정에 맞는 크기입니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "6.3L"
+  },
+  "caution": [
+   "약재를 넣고 끓일 때는 물이 졸아드는 만큼 확인하세요.",
+   "손잡이가 뜨거울 수 있어 장갑을 끼고 다루세요.",
+   "빈 상태로 가열하지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998024301.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0041"
+ },
+ {
+  "code": "8802998049489",
+  "name": "뉴 한방 주전자 6.3L",
+  "brand": "키친플라워",
+  "subtitle": "6.3L 대용량 한방 주전자로, 쌍화탕과 대추차처럼 오래 달여야 하는 차를 끓입니다.",
+  "badges": [
+   "6.3L 대용량",
+   "한방·약탕용"
+  ],
+  "highlights": [
+   "6.3L 용량이라 여러 첩을 한 번에 달일 수 있습니다.",
+   "한방 재료를 넣고 오래 끓이는 용도에 맞습니다.",
+   "넉넉한 크기로 물을 자주 보충하지 않아도 됩니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "6.3L"
+  },
+  "caution": [
+   "달이는 동안 물의 양을 수시로 확인하세요.",
+   "뜨거운 주전자를 젖은 천 위에 바로 내려놓지 마세요.",
+   "사용 후 충분히 식힌 다음 씻으세요."
+  ],
+  "img": "assets/img/products/02/8802998024301.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0041"
+ },
+ {
+  "code": "8802998024301",
+  "name": "한방 주전자 6.3L",
+  "brand": "키친플라워",
+  "subtitle": "한방 재료를 오래 달이는 6.3L 대용량 주전자로, 약재를 넉넉히 넣고 끓일 수 있습니다.",
+  "badges": [
+   "6.3L 대용량",
+   "한방·약탕용"
+  ],
+  "highlights": [
+   "6.3L 용량으로 한 번에 많은 물을 끓입니다.",
+   "한방 재료나 말린 약초를 달이는 데 씁니다.",
+   "대량으로 물을 쓰는 업소와 가정에 맞는 크기입니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "6.3L"
+  },
+  "caution": [
+   "약재를 넣고 끓일 때는 물이 졸아드는 만큼 확인하세요.",
+   "손잡이가 뜨거울 수 있어 장갑을 끼고 다루세요.",
+   "빈 상태로 가열하지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998024301.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0041"
+ },
+ {
+  "code": "8802998043531",
+  "name": "스텐 휘슬 주전자 1.7L",
+  "brand": "키친플라워",
+  "subtitle": "가스레인지에서 쓰는 1.7L 스테인리스 휘슬 주전자로, 물이 끓으면 휘슬 소리가 납니다.",
+  "badges": [
+   "휘슬 기능",
+   "스테인리스"
+  ],
+  "highlights": [
+   "1.7L 용량으로 2~3인이 마실 물을 끓입니다.",
+   "물이 끓으면 휘슬 소리로 알려 줍니다.",
+   "지름 17.5cm, 높이 13cm로 수납공간을 적게 차지합니다.",
+   "스테인리스 재질로 가스레인지에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요."
+  ],
+  "specs": {
+   "size": "지름 17.5cm / 높이 13cm",
+   "material": "스테인리스",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1.7L"
+  },
+  "caution": [
+   "물을 최대선 위로 채우지 마세요.",
+   "휘슬이 울 때 뚜껑을 바로 열지 마세요.",
+   "빈 주전자를 가열하지 마세요."
+  ],
+  "img": "assets/img/products/02/8802998043531.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0042"
+ },
+ {
+  "code": "8802998001500",
+  "name": "스텐 쌀함박 26cm",
+  "brand": "키친플라워",
+  "subtitle": "쌀을 씻고 물을 따라내는 스테인리스 함박으로, 26cm 크기라 1~2인분 쌀을 다루기 좋습니다.",
+  "badges": [
+   "스테인리스",
+   "26cm"
+  ],
+  "highlights": [
+   "지름 26cm로 한두 끼 쌀을 씻기에 맞습니다.",
+   "스테인리스 재질이라 냄새가 배지 않고 오래 씁니다.",
+   "쌀뜨물을 따라내기 좋은 둥근 형태입니다."
+  ],
+  "specs": {
+   "size": "지름 26cm",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "쌀을 씻은 뒤 물기를 말려 보관하세요.",
+   "철수세미로 문지르면 흠집이 생길 수 있습니다.",
+   "불에 직접 올리지 마세요."
+  ],
+  "img": "assets/img/products/23/db-04-ricebowl.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0043"
+ },
+ {
+  "code": "8802998001517",
+  "name": "스텐 쌀함박 31cm",
+  "brand": "키친플라워",
+  "subtitle": "31cm 스테인리스 쌀함박으로, 3~4인 가족이 먹을 쌀을 한 번에 씻고 헹굽니다.",
+  "badges": [
+   "스테인리스",
+   "31cm"
+  ],
+  "highlights": [
+   "지름 31cm로 3~4인분 쌀을 씻기 좋습니다.",
+   "스테인리스 재질로 김을 빨리 식히고 세척이 쉽습니다.",
+   "주방 대야로도 함께 쓰기 좋은 크기입니다."
+  ],
+  "specs": {
+   "size": "지름 31cm",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "사용 후 물기를 닦아 보관하세요.",
+   "바닥이 긁히지 않도록 부드러운 수세미를 쓰세요.",
+   "불에 직접 올리지 마세요."
+  ],
+  "img": "assets/img/products/23/db-04-ricebowl.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0043"
+ },
+ {
+  "code": "8802998001524",
+  "name": "스텐 쌀함박 34cm",
+  "brand": "키친플라워",
+  "subtitle": "34cm 대형 스테인리스 쌀함박으로, 업소에서 많은 양의 쌀을 씻고 채소를 헹굴 때 씁니다.",
+  "badges": [
+   "스테인리스",
+   "34cm 대형"
+  ],
+  "highlights": [
+   "지름 34cm로 많은 양의 쌀을 한 번에 씻습니다.",
+   "스테인리스 재질이라 채소 헹굼과 조리 볼로도 씁니다.",
+   "넓은 입구로 손을 넣어 씻기 편합니다."
+  ],
+  "specs": {
+   "size": "지름 34cm",
+   "material": "스테인리스",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "무거운 쌀물을 들 때는 두 손으로 받치세요.",
+   "사용 후 물기를 말려 보관하세요.",
+   "불에 직접 올리지 마세요."
+  ],
+  "img": "assets/img/products/23/db-04-ricebowl.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0043"
+ },
+ {
+  "code": "8802998015712",
+  "name": "다용도 멀티뚜껑 26~30cm",
+  "brand": "키친플라워",
+  "subtitle": "26·28·30cm 냄비와 팬에 폭이 맞는 덮개로, 냄비마다 뚜껑을 따로 두지 않아도 됩니다.",
+  "badges": [
+   "26·28·30cm 겸용",
+   "다용도 덮개"
+  ],
+  "highlights": [
+   "지름이 다른 26·28·30cm 조리기구에 함께 쓸 수 있습니다.",
+   "뚜껑을 여러 개 두지 않아도 되어 수납이 간단해집니다.",
+   "조리 중 냄비 위에 덮어 기름이 튀는 것을 줄입니다."
+  ],
+  "specs": {
+   "size": "26·28·30cm 공용",
+   "material": "상세 라벨 표기 참조",
+   "heat_source": "직접 가열하지 않음",
+   "origin": "",
+   "capacity": "26·28·30cm 냄비 겸용"
+  },
+  "caution": [
+   "불에 직접 닿지 않게 하세요.",
+   "뜨거운 뚜껑을 맨손으로 잡지 마세요.",
+   "세척 후 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/b14_multicooker.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0045"
+ },
+ {
+  "code": "8802998039237",
+  "name": "뉴 고화력 휴대용 가스레인지",
+  "brand": "키친플라워",
+  "subtitle": "캠핑과 낚시에서 센 불로 조리하는 부탄가스 1구 버너입니다.",
+  "badges": [
+   "부탄가스 1구",
+   "자동 가스 차단"
+  ],
+  "highlights": [
+   "부탄가스를 쓰는 1구 휴대용 버너입니다.",
+   "가스압이 높아지면 자동으로 가스를 끊는 안전장치가 있습니다.",
+   "피에조 방식으로 점화합니다.",
+   "화력이 세서 볶음과 국물 요리를 빠르게 합니다."
+  ],
+  "specs": {
+   "size": "1구",
+   "material": "스테인리스",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "1구"
+  },
+  "caution": [
+   "반드시 환기가 되는 곳에서 사용하세요.",
+   "부탄가스 캔이 과열되지 않았는지 확인한 뒤 사용하세요.",
+   "사용 후에는 가스 밸브를 잠그고 보관하세요."
+  ],
+  "img": "assets/img/products/02/8802998039237.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0046"
+ },
+ {
+  "code": "8802998034300",
+  "name": "뉴 안심설계 골드 휴대용 가스레인지",
+  "brand": "키친플라워",
+  "subtitle": "화력 2,160kcal/h의 1구 부탄가스 버너로, 가스압 자동 차단 장치와 피에조 점화를 갖췄습니다.",
+  "badges": [
+   "부탄가스 1구",
+   "자동 가스 차단"
+  ],
+  "highlights": [
+   "화력은 2,160kcal/h로 캠핑 조리에 충분합니다.",
+   "가스압이 높아지면 자동으로 가스를 끊습니다.",
+   "피에조 방식으로 점화하며 무게는 1.57kg입니다."
+  ],
+  "specs": {
+   "size": "1구",
+   "material": "스테인리스",
+   "heat_source": "가스 전용 · IH 인덕션 미지원",
+   "origin": "",
+   "capacity": "1구"
+  },
+  "caution": [
+   "밀폐된 공간에서는 사용하지 마세요.",
+   "사용 전 가스 캔 장착 상태를 확인하세요.",
+   "불꽃이 새면 즉시 사용을 멈추고 밸브를 잠그세요."
+  ],
+  "img": "assets/img/products/02/b14_gas2.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0047"
+ },
+ {
+  "code": "8802998039770",
+  "name": "알파 스텐 전기주전자 1.5L",
+  "brand": "키친플라워",
+  "subtitle": "무선으로 들고 따르는 1.5L 스테인리스 전기주전자로, 1,500W 출력으로 물을 빠르게 끓입니다.",
+  "badges": [
+   "무선 포트",
+   "스테인리스",
+   "1500W"
+  ],
+  "highlights": [
+   "1.5L 용량을 1,500W 출력으로 끓입니다.",
+   "내부가 스테인리스로 되어 있습니다.",
+   "이물질 거름망과 전원 표시램프, 코드 수납이 있습니다.",
+   "안전뚜껑과 원터치 열림 방식을 갖췄습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "1.5L"
+  },
+  "caution": [
+   "본체를 물에 담그지 마세요.",
+   "받침대와 코드에 물이 닿지 않게 하세요.",
+   "물을 최대선 위로 채우지 마세요."
+  ],
+  "img": "assets/img/products/02/b13_tp1501.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0048"
+ },
+ {
+  "code": "8802998039787",
+  "name": "알파 스텐 전기주전자 1.8L",
+  "brand": "키친플라워",
+  "subtitle": "1.8L 큰 용량의 스테인리스 전기주전자로, 가족이 함께 마실 물을 한 번에 끓입니다.",
+  "badges": [
+   "무선 포트",
+   "스테인리스"
+  ],
+  "highlights": [
+   "1.8L 용량으로 3~4인이 마실 물을 끓입니다.",
+   "내부가 스테인리스로 되어 있습니다.",
+   "무선 방식이라 컵에 따를 때 본체만 들어 옮기면 됩니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "스테인리스",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "1.8L"
+  },
+  "caution": [
+   "본체와 받침대를 물에 담그지 마세요.",
+   "물을 최대선 위로 채우지 마세요.",
+   "사용 후 전원 코드를 빼 두세요."
+  ],
+  "img": "assets/img/products/02/b13_tp1801.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0049"
+ },
+ {
+  "code": "8802998039732",
+  "name": "펭귄 전기주전자 1.5L",
+  "brand": "키친플라워",
+  "subtitle": "펭귄 모양 플라스틱 바디의 1.5L 무선 전기주전자로, 가볍게 들고 따를 수 있습니다.",
+  "badges": [
+   "무선 포트",
+   "수위 표시창",
+   "1500W"
+  ],
+  "highlights": [
+   "1.5L 용량을 1,500W 출력으로 끓입니다.",
+   "옆면 수위 표시창으로 남은 물의 양을 확인합니다.",
+   "이물질 거름망과 안전뚜껑이 있습니다.",
+   "플라스틱 바디라 가볍게 들어 옮길 수 있습니다."
+  ],
+  "specs": {
+   "size": "카탈로그 규격 미기재 — 상세 라벨 표기 참조",
+   "material": "플라스틱",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "1.5L"
+  },
+  "caution": [
+   "본체를 물에 담그지 마세요.",
+   "물을 최대선 위로 채우지 마세요.",
+   "플라스틱 바디가 뜨거울 수 있어 손잡이만 잡으세요."
+  ],
+  "img": "assets/img/products/02/b13_kk1500.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-0050"
+ },
+ {
+  "code": "NY-2583",
+  "name": "플래티나 누보 통3중 냄비 16cm 편수",
+  "brand": "키친플라워",
+  "subtitle": "혼자 먹는 라면과 즉석국을 끓이는 16cm 편수냄비로, 통3중 스테인리스 구조입니다.",
+  "badges": [
+   "통3중",
+   "냄비"
+  ],
+  "highlights": [
+   "스테인리스·알루미늄·스테인리스 3겹 구조로 열이 고르게 퍼집니다.",
+   "가스레인지·하이라이트·오븐에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "스팀홀이 있는 스텐 뚜껑으로 끓어 넘침을 줄입니다.",
+   "한쪽 손잡이 편수 형태라 국물을 따르기 좋습니다."
+  ],
+  "specs": {
+   "size": "지름 16cm 편수",
+   "material": "통3중 스테인리스(18-8 스테인리스·알루미늄 합금)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "처음 사용 전 중성세제로 씻어 사용하세요.",
+   "전자레인지에는 넣지 마세요.",
+   "철수세미와 연마제는 표면 광택을 줄이므로 피하세요."
+  ],
+  "img": "assets/img/products/02/a11_nubo.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1283"
+ },
+ {
+  "code": "NY-2584",
+  "name": "플래티나 누보 통3중 냄비 18cm 양수",
+  "brand": "키친플라워",
+  "subtitle": "2인용 국과 찌개를 끓이는 18cm 양수냄비로, 양쪽 손잡이로 국물이 담긴 냄비를 옮기기 쉽습니다.",
+  "badges": [
+   "통3중",
+   "냄비"
+  ],
+  "highlights": [
+   "3겹 구조로 바닥과 벽면에 열이 고르게 전달됩니다.",
+   "양쪽 손잡이로 무거운 국물도 안정적으로 옮깁니다.",
+   "가스레인지·하이라이트·오븐에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "스팀홀 뚜껑과 용량 눈금이 있습니다."
+  ],
+  "specs": {
+   "size": "지름 18cm 양수",
+   "material": "통3중 스테인리스(18-8 스테인리스·알루미늄 합금)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "빈 냄비를 오래 가열하지 마세요.",
+   "전자레인지 사용은 피하세요.",
+   "세척 후 물기를 말려 보관하세요."
+  ],
+  "img": "assets/img/products/02/a11_nubo.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1283"
+ },
+ {
+  "code": "NY-2585",
+  "name": "플래티나 누보 통3중 냄비 20cm 양수",
+  "brand": "키친플라워",
+  "subtitle": "3~4인분 국과 찌개를 끓이는 20cm 양수냄비로, 통3중 스테인리스 바닥이 열을 고르게 전합니다.",
+  "badges": [
+   "통3중",
+   "냄비"
+  ],
+  "highlights": [
+   "20cm 크기로 3~4인분 국물 요리에 맞습니다.",
+   "스테인리스와 알루미늄을 겹친 바닥으로 열전도가 좋습니다.",
+   "가스레인지·하이라이트·오븐에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "냄비 안쪽 용량 눈금으로 물의 양을 맞추기 쉽습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm 양수",
+   "material": "통3중 스테인리스(18-8 스테인리스·알루미늄 합금)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "충격으로 변형되지 않도록 다루세요.",
+   "전자레인지에는 넣지 마세요.",
+   "염분과 물때가 남지 않도록 씻은 뒤 물기를 닦으세요."
+  ],
+  "img": "assets/img/products/02/a11_nubo.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1283"
+ },
+ {
+  "code": "NY-2586",
+  "name": "플래티나 누보 통3중 냄비 24cm 양수",
+  "brand": "키친플라워",
+  "subtitle": "찌개와 조림을 넉넉히 끓이는 24cm 양수냄비로, 통3중 스테인리스 구조라 오래 끓여도 열이 고릅니다.",
+  "badges": [
+   "통3중",
+   "냄비"
+  ],
+  "highlights": [
+   "24cm 크기로 4인 가족 찌개와 조림에 맞습니다.",
+   "3겹 바닥이 열을 고르게 전해 국물이 눋는 일이 적습니다.",
+   "가스레인지·하이라이트·오븐에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "스팟 용접 손잡이라 이음새에 음식물이 끼지 않습니다."
+  ],
+  "specs": {
+   "size": "지름 24cm 양수",
+   "material": "통3중 스테인리스(18-8 스테인리스·알루미늄 합금)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": ""
+  },
+  "caution": [
+   "처음 사용 전 깨끗이 씻어 사용하세요.",
+   "전자레인지에는 넣지 마세요.",
+   "표면 변색 시 부드러운 천에 스텐클리너를 묻혀 닦으세요."
+  ],
+  "img": "assets/img/products/02/a11_nubo.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1283"
+ },
+ {
+  "code": "NY-2587",
+  "name": "플래티나 누보 통3중 냄비 20cm 전골",
+  "brand": "키친플라워",
+  "subtitle": "전골과 샤브샤브를 담는 20cm 전골냄비로, 1,800ml 용량에 뚜껑을 걸어 둘 수 있습니다.",
+  "badges": [
+   "통3중",
+   "냄비"
+  ],
+  "highlights": [
+   "용량 1,800ml로 2~3인 전골에 맞습니다.",
+   "뚜껑을 냄비에 걸쳐 둘 수 있어 국물을 젓기 편합니다.",
+   "가스레인지·하이라이트·오븐에서 사용합니다. 인덕션 사용 여부는 상세 라벨 표기를 확인하세요.",
+   "냄비 안쪽 용량 표시로 육수 양을 맞추기 쉽습니다."
+  ],
+  "specs": {
+   "size": "지름 20cm 전골(높이 6.5cm)",
+   "material": "통3중 스테인리스(18-8 스테인리스·알루미늄 합금)",
+   "heat_source": "가스·전기 사용",
+   "origin": "",
+   "capacity": "1,800ml"
+  },
+  "caution": [
+   "전골을 끓일 때 국물이 넘치지 않도록 양을 조절하세요.",
+   "전자레인지에는 넣지 마세요.",
+   "세척 후 물기를 닦아 보관하세요."
+  ],
+  "img": "assets/img/products/02/a11_nubo.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1283"
+ },
+ {
+  "code": "KCJ-350ZN",
+  "name": "쿠킨 맘스쿡 전기보온밥솥 3인용 0.54L",
+  "brand": "키친플라워",
+  "subtitle": "3인용 0.54L 소형 전기보온밥솥으로, 1~2인 가구가 한 끼 분량을 짓고 보온합니다.",
+  "badges": [
+   "3인용",
+   "0.54L",
+   "보온 기능"
+  ],
+  "highlights": [
+   "0.54L 용량으로 1~2인분 밥을 짓습니다.",
+   "기계식 조작으로 취사와 보온을 간단히 씁니다.",
+   "작은 크기라 원룸이나 사무실 탕비실에 놓기 좋습니다."
+  ],
+  "specs": {
+   "size": "0.54L",
+   "material": "테프론 코팅 내솥(본체 재질은 상세 규격 참조)",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "0.54L(3인용)"
+  },
+  "caution": [
+   "내솥은 부드러운 수세미로 씻으세요.",
+   "취사 중에는 뚜껑을 열지 마세요.",
+   "전원 코드가 물에 닿지 않게 하세요."
+  ],
+  "img": "assets/img/products/02/b11_kcj350.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1301"
+ },
+ {
+  "code": "KCJ-600ZN",
+  "name": "쿠킨 전기보온밥솥 6인용 1.2L",
+  "brand": "키친플라워",
+  "subtitle": "6인용 1.2L 전기보온밥솥으로, 4~5인 가정에서 매일 밥을 짓고 보온해 두기 좋습니다.",
+  "badges": [
+   "6인용",
+   "1.2L",
+   "테프론 내솥"
+  ],
+  "highlights": [
+   "1.2L(6인용) 용량으로 4~5인 가정에 맞습니다.",
+   "테프론 코팅 내솥을 쓰며 소비전력은 500W입니다.",
+   "취사와 보온을 기계식으로 조작합니다.",
+   "계량컵이 함께 들어 있습니다."
+  ],
+  "specs": {
+   "size": "1.2L",
+   "material": "테프론 코팅 내솥(본체 재질은 상세 규격 참조)",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "1.2L(6인용)"
+  },
+  "caution": [
+   "내솥 코팅이 상하지 않도록 금속 주걱을 쓰지 마세요.",
+   "완전히 식힌 뒤 내솥을 씻으세요.",
+   "전원 코드가 물에 닿지 않게 하세요."
+  ],
+  "img": "assets/img/products/02/b11_kcj600.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1302"
+ },
+ {
+  "code": "KCJ-1000ZN",
+  "name": "쿠킨 전기보온밥솥 10인용 1.8L",
+  "brand": "키친플라워",
+  "subtitle": "10인용 1.8L 전기보온밥솥으로, 대가족이나 소규모 식당에서 밥을 짓고 보온합니다.",
+  "badges": [
+   "10인용",
+   "1.8L",
+   "테프론 내솥"
+  ],
+  "highlights": [
+   "1.8L(10인용) 용량으로 많은 인원의 밥을 짓습니다.",
+   "3중 입체보온 방식으로 보온 온도를 일정하게 유지합니다.",
+   "과열방지 온도퓨즈가 들어 있어 이상 발열을 막습니다.",
+   "소비전력은 730W, 정격은 220V입니다."
+  ],
+  "specs": {
+   "size": "1.8L",
+   "material": "테프론 코팅 내솥(본체 재질은 상세 규격 참조)",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "1.8L(10인용)"
+  },
+  "caution": [
+   "내솥은 부드러운 수세미로 씻으세요.",
+   "취사 중 뚜껑을 열면 뜨거운 증기에 데일 수 있습니다.",
+   "장기간 쓰지 않을 때는 전원을 빼고 보관하세요."
+  ],
+  "img": "assets/img/products/02/b11_kcj1000.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1302"
+ },
+ {
+  "code": "KJ-GB3000Z",
+  "name": "업소용 보온밥통 55인용 20L",
+  "brand": "키친플라워",
+  "subtitle": "지은 밥을 담아 보온만 하는 55인용 20L 업소용 밥통으로, 식당과 급식소 보온용입니다.",
+  "badges": [
+   "보온 전용",
+   "55인용 20L",
+   "테프론 내솥"
+  ],
+  "highlights": [
+   "20L(55인용) 대용량으로 밥을 담아 두고 보온합니다.",
+   "보온 전용 제품이라 취사 기능은 없습니다.",
+   "테프론 코팅 내솥과 맞춤 보온 기능이 있습니다.",
+   "크기는 480×380×480mm, 무게는 7.3kg입니다."
+  ],
+  "specs": {
+   "size": "480×380×480mm",
+   "material": "테프론 코팅 내솥(본체 재질은 상세 규격 참조)",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "20L(55인용)"
+  },
+  "caution": [
+   "보온 전용 제품으로 쌀을 넣고 취사할 수 없습니다.",
+   "정격 전압과 콘센트 용량을 확인한 뒤 사용하세요.",
+   "내솥 코팅이 상하지 않도록 금속 주걱을 쓰지 마세요."
+  ],
+  "img": "assets/img/products/02/b11_gb3000.jpg",
+  "shipping_policy_key": "bulky_freight",
+  "id": "gc-1303"
+ },
+ {
+  "code": "KCJ-GB2500ZN",
+  "name": "업소용 전기보온밥솥 25인용 4L",
+  "brand": "키친플라워",
+  "subtitle": "25인용 4L 업소용 전기보온밥솥으로, 작은 식당과 매장에서 밥을 짓고 보온해 둡니다.",
+  "badges": [
+   "업소용",
+   "25인용 4L",
+   "테프론 내솥"
+  ],
+  "highlights": [
+   "4L(25인용) 용량으로 매장에서 하루 쓸 밥을 짓습니다.",
+   "테프론 코팅 내솥으로 밥이 눌어붙는 양을 줄입니다.",
+   "업소용 크기라 주방 작업대에 올려 두고 쓰기 좋습니다."
+  ],
+  "specs": {
+   "size": "4L",
+   "material": "테프론 코팅 내솥(본체 재질은 상세 규격 참조)",
+   "heat_source": "전기 전용(220V)",
+   "origin": "",
+   "capacity": "4L(25인용)"
+  },
+  "caution": [
+   "내솥은 부드러운 수세미로 씻으세요.",
+   "정격 전압과 콘센트 용량을 확인한 뒤 사용하세요.",
+   "뜨거운 내솥을 맨손으로 들어내지 마세요."
+  ],
+  "img": "assets/img/products/02/b11_gb2500.jpg",
+  "shipping_policy_key": "standard_parcel",
+  "id": "gc-1304"
+ }
+]
