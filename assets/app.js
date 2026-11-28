@@ -742,6 +742,13 @@
   }
 
   /* ── 슬롯 이미지 해석 (6번 item_preset_map → 7번 manifest) ── */
+  /* 고른 규격의 레코드에 슬롯 매핑이 없으면 같은 카드의 다른 규격 레코드 매핑을 쓴다 */
+  function v2MapRecOf(it, rec) {
+    if (rec && rec._img) return rec;
+    var list = (it && DETAIL_BY_CARD[it.id]) || [];
+    for (var i = 0; i < list.length; i++) { if (list[i]._img) return list[i]; }
+    return rec || null;
+  }
   function v2SceneFor(rec, it) {
     var map = (rec && rec._img) || null;
     var cat = (it && it.cat) || (map && map.category) || '';
@@ -958,14 +965,16 @@
     pdpState.oi = Math.max(0, Math.min(d.options.length - 1, pdpState.oi));
     var op = d.options[pdpState.oi] || d.options[0];
     var rec = d.rec || {};
+    var mapRec = v2MapRecOf(it, rec);
     var priced = typeof op.price === 'number';
     var total = priced ? op.price * pdpState.qty : null;
     var quoteMode = !priced || op.inquiry_only;
     var preset = v2PresetOf(rec, it, d);
 
     /* 슬롯 이미지 */
-    var scene = v2SceneFor(rec, it);
+    var scene = v2SceneFor(mapRec, it);
     var details = v2DetailFor(rec);
+    if (!details.length) details = v2DetailFor(mapRec);
     d.options.forEach(function (o) {
       var r = optionDetail(it, o);
       v2DetailFor(r).forEach(function (p) { if (details.indexOf(p) < 0 && details.length < 2) details.push(p); });
