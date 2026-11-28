@@ -386,7 +386,8 @@
 
     var band = '<section class="band">' +
       '<div class="wrap band-in">' +
-        '<img class="band-mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="300" loading="lazy" decoding="async">' +
+        '<div class="band-figure"><img class="band-mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="300" loading="lazy" decoding="async">' +
+          '<span class="band-name">' + esc(BRAND.mascotName) + '</span></div>' +
         '<div class="band-txt">' +
           '<h2>처음 주문하시나요?</h2>' +
           '<p>' + esc(BRAND.name) + '은 업소 납품과 가정 주문을 같은 창구에서 처리합니다. 규격·수량만 알려주시면 담당자가 단가와 납기를 확인해 회신드립니다.</p>' +
@@ -447,10 +448,10 @@
   }
 
   /* ── 상품 상세 ─────────────────────────────────────────── */
-  function mascotCard(text, alt) {
+  function mascotCard(text, title) {
     return '<div class="mascot-card">' +
-      '<img class="mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(alt || BRAND.mascotAlt) + '" width="240" height="240" loading="lazy" decoding="async">' +
-      '<p class="mascot-body">' + text + '</p>' +
+      '<img class="mascot" src="' + BRAND.mascotSmall + '" alt="' + esc(BRAND.mascotAlt) + '" width="240" height="240" loading="lazy" decoding="async">' +
+      '<p class="mascot-body">' + (title ? '<b class="mascot-title">' + esc(title) + '</b>' : '') + text + '</p>' +
     '</div>';
   }
   function policyBox(title, body, open) {
@@ -581,7 +582,7 @@
               : '<p class="price-sale is-quote">판매가 별도 안내</p>' +
                 '<p class="price-sub">규격과 수량을 알려주시면 단가와 납기를 안내드립니다.<br>대표전화 051-892-8930</p>') +
           '</div>' +
-          mascotCard(esc(BRAND.name) + '이 고른 주방용품입니다. 규격·수량을 확인해 견적으로 안내드립니다.') +
+          mascotCard(esc(BRAND.name) + '이 고른 주방용품입니다. 규격·수량을 확인해 견적으로 안내드립니다.', BRAND.mascotSubject + ' 고른 상품') +
         '</section>' +
 
         /* ③ 규격·수량 */
@@ -621,7 +622,7 @@
           '<h2 class="sec-title">사용 시 주의사항</h2>' +
           '<ul class="caution-list">' + d.caution.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
           policyBox('세척 · 보관 요령', '<p>사용 후 중성세제로 씻고 물기를 완전히 말린 뒤 보관해 주세요. 겹쳐 보관할 때는 젖은 상태로 두지 마세요.</p><p>제품에 동봉된 설명서가 우선합니다.</p>', true) +
-          mascotCard('주방 도구는 씻고 말리는 것만으로도 수명이 크게 달라집니다.') +
+          mascotCard('주방 도구는 씻고 말리는 것만으로도 수명이 크게 달라집니다.', BRAND.mascotName + '의 관리 팁') +
         '</section>' +
 
         /* ⑦ 배송·교환·B2B */
@@ -630,7 +631,7 @@
           policyBox('배송 안내', shipRows, true) +
           policyBox('교환 · 환불 안내', returnBody, false) +
           policyBox('B2B 대량 · 정기 납품', b2bBody, false) +
-          mascotCard('전화 051-892-8930 · 평일 08:30–17:30<br>' + esc(BRAND.email)) +
+          mascotCard('전화 051-892-8930 · 평일 08:30–17:30<br>' + esc(BRAND.email), BRAND.mascotName + '에게 문의하기') +
         '</section>' +
 
         (related.length ? '<section class="section"><h2 class="sec-title">함께 보는 상품</h2><div class="pgrid pgrid-4">' +

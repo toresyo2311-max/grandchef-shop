@@ -192,7 +192,9 @@ button{font:inherit;color:inherit}
 /* ── 안내 밴드 (캐릭터) ────────────────────────────────── */
 .band{border-bottom:1px solid var(--line);background:var(--surface-2)}
 .band-in{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding-block:clamp(18px,2.6vw,30px);flex-wrap:wrap}
-.band-mascot{width:clamp(88px,10vw,124px);height:auto;flex:0 0 auto}
+.band-figure{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto}
+.band-mascot{width:clamp(88px,10vw,124px);height:auto}
+.band-name{font-size:11.5px;font-weight:700;color:var(--bronze-dp);letter-spacing:.02em}
 .band-txt{flex:1 1 280px;min-width:0}
 .band-txt h2{font-size:clamp(17px,2vw,21px);letter-spacing:-.04em;margin:0 0 6px}
 .band-txt p{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.65}
@@ -310,6 +312,7 @@ body.on-pdp{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .mascot-card{display:flex;align-items:center;gap:11px;border:1px solid var(--line-soft);background:var(--surface);border-radius:8px;padding:10px 12px;margin-top:12px}
 .mascot{width:56px;height:56px;object-fit:contain;flex:0 0 56px}
 .mascot-body{margin:0;font-size:12px;line-height:1.55;color:var(--ink-soft)}
+.mascot-title{display:block;font-size:11.5px;font-weight:800;color:var(--ink);margin-bottom:2px}
 
 .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .opt-chip{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 13px;min-height:56px;cursor:pointer;transition:border-color .18s,background .18s}
