@@ -489,7 +489,8 @@
     }).join('');
 
     /* ⑤ 비교표 */
-    var cols = d.options.slice(0, 4);
+    var maxCols = ((window.innerWidth || 1280) < 480) ? 3 : 4;
+    var cols = d.options.slice(0, maxCols);
     var compare = '';
     if (cols.length > 1) {
       compare = '<div class="compare-wrap"><table class="compare-table">' +
@@ -509,7 +510,7 @@
             (o.inquiry_only ? '재고 확인' : '판매') + '</td>';
         }).join('') + '</tr>' +
         '</tbody></table></div>' +
-        (d.options.length > 4 ? '<p class="pnote">규격 ' + d.options.length + '종 가운데 4종만 표시했습니다. 전체 규격은 위 선택 목록에서 확인하실 수 있습니다.</p>' : '');
+        (d.options.length > maxCols ? '<p class="pnote">규격 ' + d.options.length + '종 가운데 ' + maxCols + '종만 표시했습니다. 전체 규격은 위 선택 목록에서 확인하실 수 있습니다.</p>' : '');
     }
 
     /* ⑤ 스펙 표 */
