@@ -915,6 +915,9 @@
   }
   function v2DetailSections(list, d, it, preset) {
     if (!list || !list.length) return '';
+    /* 치수 섹션은 아래 '규격·치수' 도해 카드가 이미 그리므로 중복해서 그리지 않는다 */
+    list = list.filter(function (s) { return s && s.kind !== 'dimension'; });
+    if (!list.length) return '';
     return list.map(function (s) {
       var body = '';
       if (s.lead) body += '<p class="ds-lead">' + esc(s.lead) + '</p>';
@@ -1089,7 +1092,7 @@
     /* ⑫ 비교표 + 스펙표 */
     var cmp = v2CompareRows(d, it);
     var compare = cmp.cols.length > 1
-      ? '<div class="compare-wrap"><table class="compare-table"><caption class="sr">규격별 비교</caption>' +
+      ? '<div class="sub-title">규격별 비교</div><div class="compare-wrap"><table class="compare-table"><caption class="sr">규격별 비교</caption>' +
         '<thead><tr><th scope="col"><span class="sr">항목</span></th>' + cmp.cols.map(function (o, i) {
           return '<th scope="col" class="' + (i === pdpState.oi ? 'is-pick' : '') + '">' + esc(optLabel(o)) + '</th>';
         }).join('') + '</tr></thead><tbody>' +
@@ -1114,7 +1117,7 @@
     if (sp.material) specRows.push(['재질', sp.material]);
     if (sp.heat_source) specRows.push(['사용 열원', sp.heat_source]);
     if (sp.origin) specRows.push(['제조국', sp.origin]);
-    var specTable = '<div class="sub-title">상세 스펙</div><table class="spec-table"><caption class="sr">상품 정보</caption><tbody>' +
+    var specTable = '<div class="sub-title">제품 정보</div><table class="spec-table"><caption class="sr">상품 정보</caption><tbody>' +
       specRows.map(function (r) {
         return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
       }).join('') + '</tbody></table>' +
