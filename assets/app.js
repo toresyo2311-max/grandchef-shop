@@ -328,7 +328,9 @@
   function renderHome() {
     var featured = ITEMS.filter(function (it) { return it.img; }).slice(0, 12);
     var topBrands = brandOptions().slice(0, 14);
-    var withPhoto = ITEMS.filter(function (it) { return it.img; }).length;
+    var shots = {};
+    ITEMS.forEach(function (it) { (it.gallery || []).forEach(function (g) { shots[g] = 1; }); });
+    var withPhoto = Object.keys(shots).length;
 
     var hero = '<section class="hero">' +
       '<div class="wrap hero-grid">' +
@@ -896,7 +898,7 @@
           '<div><dt>배송 방법</dt><dd>' + esc(o.shipLabel) + '</dd></div>' +
           '<div class="wide"><dt>주소</dt><dd>' + esc((o.customer.zip ? '(' + o.customer.zip + ') ' : '') + o.customer.addr + ' ' + (o.customer.addr2 || '')) + '</dd></div>' +
           (o.customer.due ? '<div><dt>희망 납기</dt><dd>' + esc(o.customer.due) + '</dd></div>' : '') +
-          '<div><dt>계산</dt><dd>' + esc(o.priced ? o.payLabel : '견적 후 확정') + '</dd></div>' +
+          '<div class="wide"><dt>계산</dt><dd>' + esc(o.priced ? o.payLabel : '견적 후 확정') + '</dd></div>' +
         '</dl>' +
         '<div class="done-items">' + items + '</div>' +
         (o.priced
