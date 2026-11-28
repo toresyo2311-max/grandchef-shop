@@ -74,7 +74,8 @@
   }
   function photoTag(path, alt, cls, lazy, sizes) {
     var jpg = imgUrl(path);
-    var webp = /\.jpe?g$/i.test(path) ? imgUrl(path.replace(/\.jpe?g$/i, '-400.webp')) : '';
+    var webp = /^assets\/img\/products\//.test(path) && /\.jpe?g$/i.test(path)
+      ? imgUrl(path.replace(/\.jpe?g$/i, '-400.webp')) : '';
     var src = webp || jpg;
     var srcset = webp ? webp + ' 400w, ' + jpg + ' 800w' : '';
     return '<img class="' + (cls || '') + '" src="' + src + '"' +
@@ -282,7 +283,7 @@
         '<div class="filter-row">' +
           '<div class="filter-top">' +
             '<button class="filter-toggle" type="button" data-act="filter-toggle" aria-expanded="false" aria-controls="filterBody">분류·브랜드 필터</button>' +
-            '<p class="filter-sum">' + (active.length ? esc(active.join(' · ')) : '전체 ' + num(ITEMS.length) + '개 품목') + '</p>' +
+            '<p class="filter-sum">' + (active.length ? esc(active.join(' · ')) : '전체 ' + num(DATA.sourceItems || ITEMS.length) + '개 품목') + '</p>' +
           '</div>' +
           '<div class="filter-body" id="filterBody">' +
             '<div class="chips" role="group" aria-label="분류">' +
@@ -334,7 +335,7 @@
         '<div class="hero-copy">' +
           '<p class="kicker">주방용품 도소매 · 부산 강서</p>' +
           '<h1>주방에 필요한 것,<br>한 곳에서 갖춥니다.</h1>' +
-          '<p class="hero-lead">식당·급식소 조리기물부터 집에서 쓰는 냄비·식기까지 ' + num(ITEMS.length) + '개 품목을 취급합니다. 규격과 수량을 알려주시면 단가와 납기를 정리해 안내드립니다.</p>' +
+          '<p class="hero-lead">식당·급식소 조리기물부터 집에서 쓰는 냄비·식기까지 ' + num(DATA.sourceItems || ITEMS.length) + '개 품목을 취급합니다. 규격과 수량을 알려주시면 단가와 납기를 정리해 안내드립니다.</p>' +
           '<div class="hero-actions">' +
             '<a class="btn btn-dark" href="#/c/all">상품 보기</a>' +
             '<a class="btn btn-line" href="#/guide?sec=b2b">납품·견적 문의</a>' +

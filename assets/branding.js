@@ -15,7 +15,7 @@
       logo: { type: 'image', src: 'assets/logo-lockup.png', alt: '그랑쉐프 GRANDCHEF' },
       mascot: 'assets/img/character/grandchef-480.webp',
       mascotSmall: 'assets/img/character/grandchef-240.webp',
-      mascotAlt: '그랑쉐프 요리사 캐릭터',
+      mascotAlt: '그랑쉐프 스텐 들통 요정',
       email: 'grandchef@naver.com',
       supplierLabel: '그랑쉐프 엄선',
       title: '그랑쉐프몰 | 업소·가정용 주방용품 공식 판매몰',
