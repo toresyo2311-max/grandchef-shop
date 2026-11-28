@@ -90,6 +90,7 @@
   "assets/img/products/16/8809105117604.jpg",
   "assets/img/products/16/8809870750044-320.webp",
   "assets/img/products/16/8809870750044-400.webp",
+  "assets/img/products/16/8809870750044.jpg",
   "assets/img/products/16/8809870751058-320.webp",
   "assets/img/products/16/8809870751058-400.webp",
   "assets/img/products/16/8809870751058.jpg",
@@ -104,13 +105,12 @@
   "assets/img/products/26/hs_11.jpg"
  ],
  "held": [
-  "assets/img/presets/override/happycall_hp-starry-pot-20_lid-rim.webp",
-  "assets/img/products/16/8809870750044.jpg"
+  "assets/img/presets/override/happycall_hp-starry-pot-20_lid-rim.webp"
  ],
  "counts": {
   "scene": 53,
   "detail": 24,
-  "product": 17
+  "product": 18
  },
- "held_count": 2
+ "held_count": 1
 }
