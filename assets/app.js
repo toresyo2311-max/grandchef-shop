@@ -169,8 +169,18 @@
   }
   function optionDetail(it, opt) {
     if (!opt) return null;
-    if (opt.code && DETAILS[opt.code]) return DETAILS[opt.code];
     var recs = DETAIL_BY_CARD[it.id] || [];
+    if (opt.code && DETAILS[opt.code]) {
+      /* 같은 상품코드를 쓰는 규격이 여럿이면(예: 브러쉬 타일/핸디) 규격 사진으로 가른다 */
+      var same = recs.filter(function (r) { return r.code === opt.code; });
+      if (same.length > 1) {
+        var want = detailImgKey(opt.img);
+        for (var k = 0; k < same.length; k++) {
+          if (want && detailImgKey(same[k].img) === want) return same[k];
+        }
+      }
+      return DETAILS[opt.code];
+    }
     if (!recs.length) return null;
     var want = detailTokens([opt.label, opt.size_note].join(' '));
     var need = want.filter(function (t) { return !/^\d/.test(t); });
