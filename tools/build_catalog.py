@@ -112,9 +112,15 @@ def main():
     for c in cats:
         c['count'] = counts.get(c['k'], 0)
 
+    raw = open(os.path.join(COMPANY, 'assets/catalog.js'), encoding='utf-8').read()
+    raw = raw[raw.index('window.GC_CATALOG ='):]
+    raw = raw[raw.index('{'):raw.rindex('}') + 1]
+    total_items = len(json.loads(raw)['products'])
+
     data = {
         'generated': '2026-11-28',
-        'sourceItems': sum(len(g['variants']) for g in groups),
+        'sourceItems': total_items,
+        'sourceRows': sum(len(g['variants']) for g in groups),
         'categories': [{'k': c['k'], 'label': c['label'], 'desc': c['desc'],
                         'count': c['count']} for c in cats],
         'items': items,

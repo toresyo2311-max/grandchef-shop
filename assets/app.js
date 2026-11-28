@@ -126,7 +126,7 @@
     return {
       name: d.name || it.name,
       brand: brandLabel(d.brand || it.brand),
-      subtitle: d.subtitle || CAT_DESC[it.cat] || '',
+      subtitle: d.subtitle || '',
       badges: badges,
       highlights: hl,
       specs: d.specs || {},
