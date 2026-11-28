@@ -969,7 +969,8 @@
     var rows = function (r) { return '<div class="srow"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; };
     return '<div class="guide">' +
       '<div class="guide-head">' +
-        '<img class="guide-mascot" src="' + BRAND.mascot + '" alt="' + esc(BRAND.mascotAlt) + '" width="480" height="600" loading="lazy" decoding="async">' +
+        '<div class="guide-figure"><img class="guide-mascot" src="' + BRAND.mascot + '" alt="' + esc(BRAND.mascotAlt) + '" width="480" height="600" loading="lazy" decoding="async">' +
+          '<span class="band-name">' + esc(BRAND.mascotName) + '</span></div>' +
         '<div><p class="kicker">' + esc(BRAND.nameEn) + '</p>' +
         '<h1>배송 · 교환 · 결제 안내</h1>' +
         '<p class="lead">' + esc(BRAND.name) + '에서 주문하실 때 확인하실 내용을 정리했습니다.</p></div>' +
