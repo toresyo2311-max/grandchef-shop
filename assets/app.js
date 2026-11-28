@@ -231,7 +231,7 @@
     }
     return {
       name: (multi ? '' : (d.name || '')) || it.name,
-      brand: brandOf(it, d.brand || it.brand),
+      brand: brandOf(it, d.brand) || brandLabel(it.brand),
       subtitle: d.subtitle || '',
       badges: badges,
       highlights: hl,
