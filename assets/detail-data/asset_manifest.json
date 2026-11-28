@@ -12,8 +12,6 @@
   "assets/img/presets/cutlery/lacquer-spoon/scene.webp",
   "assets/img/presets/cutlery/lacquer/scene.webp",
   "assets/img/presets/cutlery/ss/scene.webp",
-  "assets/img/presets/kettle/default/scene.webp",
-  "assets/img/presets/kettle/ss/scene.webp",
   "assets/img/presets/living/charcoal-fuel/scene.webp",
   "assets/img/presets/living/cleaning-cloth/scene.webp",
   "assets/img/presets/living/default/scene.webp",
@@ -41,7 +39,6 @@
   "assets/img/presets/pot/ss-single/scene.webp",
   "assets/img/presets/pot/ss-tall/scene.webp",
   "assets/img/presets/pot/ss-two-handle/scene.webp",
-  "assets/img/presets/pot/steamer/scene.webp",
   "assets/img/presets/pot/ttukbaegi/scene.webp",
   "assets/img/presets/pro/default/scene.webp",
   "assets/img/presets/pro/tray/scene.webp",
@@ -105,12 +102,15 @@
   "assets/img/products/26/hs_11-400.webp",
   "assets/img/products/16/8809870750044.jpg",
   "assets/img/products/16/8809870750044-320.webp",
-  "assets/img/products/16/8809870750044-400.webp"
+  "assets/img/products/16/8809870750044-400.webp",
+  "assets/img/presets/pot/steamer/scene.webp",
+  "assets/img/presets/kettle/ss/scene.webp",
+  "assets/img/presets/kettle/default/scene.webp"
  ],
  "counts": {
-  "scene": 53,
+  "scene": 50,
   "detail": 24,
   "product": 12
  },
- "held_count": 7
+ "held_count": 10
 }

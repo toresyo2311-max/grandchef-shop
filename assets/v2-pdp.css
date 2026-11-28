@@ -238,6 +238,7 @@ body.on-pdp .opt-chip b { font-size: 13.5px; font-weight: 800; letter-spacing: -
 body.on-pdp .opt-chip small { font-size: 11.5px; color: var(--pdp-ink-mute); font-variant-numeric: tabular-nums; }
 body.on-pdp .opt-chip small s { text-decoration: line-through; margin-right: 4px; }
 body.on-pdp .opt-chip small.soldout { color: var(--pdp-danger); font-weight: 800; }
+body.on-pdp .opt-chip small.quote { color: var(--pdp-accent); font-weight: 700; }
 body.on-pdp .opt-chip[aria-pressed="true"] {
   border-color: var(--pdp-accent);
   background: var(--pdp-accent-soft);

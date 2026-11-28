@@ -92,3 +92,6 @@ V1.1의 11개 필드를 그대로 두고, 아래 필드를 더할 수 있습니�
 - 로더 순서: `item_preset_map.json` → `image_preset` → `slot_key` → `{category}/default` → `preset_manifest.json`/`asset_manifest.json` 에 있는 파일만 사용.
 - 파일을 추가·교체하면 `python3 tools/build_v2_asset_manifest.py` 로 `asset_manifest.json`을 다시 만듭니다.
 - 보류(`image_holdlist.json`)에 올린 경로는 매니페스트에서 빠지고, 6번 매핑에 남아 있어도 화면에 나오지 않습니다.
+- 2026-11-29 보류 8건: 트랙 A `a04`(→`pot/steamer`)·`a09`(→`kettle/ss`·`kettle/default`)·`a30`·`a31`·`a35`,
+  트랙 B `#1027`, Step 0 `hs_11`·`8809870750044`. a04·a09 파생 슬롯이 빠지면 해당 품목은
+  `{category}/default`로, 그것도 없으면 연출 컷 없이 상품 사진만 보여 줍니다(케이틀 21품목).

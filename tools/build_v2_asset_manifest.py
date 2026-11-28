@@ -54,7 +54,7 @@ def main():
     scene_files = set(walk(os.path.join(IMG, 'presets'), ('.webp',)))
     detail_files = sorted(p for p in walk(os.path.join(IMG, 'presets', 'override'), ('.webp',)) if p not in hold)
     # 연출 컷은 scene.webp 만 (override 폴더 제외)
-    scene_files = sorted(p for p in scene_files if '/override/' not in p)
+    scene_files = sorted(p for p in scene_files if '/override/' not in p and p not in hold)
 
     # 7번 매니페스트와 교차 확인
     declared = []

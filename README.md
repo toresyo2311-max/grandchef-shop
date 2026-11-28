@@ -135,3 +135,5 @@ python3 tools/build_v2_asset_manifest.py
 - `assets/img/products/{16,26}/…` — Step 0 보정 사진(있으면 로컬, 없으면 회사소개 사이트 원본)
 
 보류 컷은 `image_holdlist.json`에 경로와 사유를 적으면 매니페스트에서 빠지고 화면에도 나오지 않습니다.
+2026-11-29 5번 QA 2차 기준 보류 8건: 트랙 A `a04`·`a09`(파생 슬롯 포함)·`a30`·`a31`·`a35`,
+트랙 B `#1027`(hp-starry-pot-20), Step 0 `hs_11`·`8809870750044`.

@@ -1003,7 +1003,7 @@
     var opts = d.options.map(function (o, i) {
       var st = typeof o.price === 'number'
         ? (discountRate(o) ? '<small><s>' + money(o.original_price) + '</s> ' + money(o.price) + '</small>' : '<small>' + money(o.price) + '</small>')
-        : '<small class="soldout">' + (o.inquiry_only ? '견적' : '별도 안내') + '</small>';
+        : '<small class="quote">' + (o.inquiry_only ? '견적' : '별도 안내') + '</small>';
       return '<button type="button" class="opt-chip" data-act="optv" data-i="' + i + '" aria-pressed="' + (i === pdpState.oi) + '">' +
         '<b>' + esc(optLabel(o)) + '</b>' + st + '</button>';
     }).join('');

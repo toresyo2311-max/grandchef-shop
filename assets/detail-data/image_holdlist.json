@@ -1,7 +1,7 @@
 {
-  "version": "2026-11-29",
-  "source": "5번(@jin_5) QA팀 1차 검수 · 2번(@jin_2) 경유 전달",
-  "note": "실물 확인·재생성 전까지 이번 배포에서 노출하지 않는 이미지. 파일은 남겨 두되 로더가 쓰지 않는다.",
+  "version": "2026-11-29b",
+  "source": "5번(@jin_5) QA팀 1·2차 픽셀 검수 · 2번(@jin_2) 경유 전달",
+  "note": "실물 확인·재생성 전까지 이번 배포에서 노출하지 않는 이미지. 파일은 남겨 두되 로더가 쓰지 않는다. 트랙 A a04·a09는 파생 슬롯 파일까지 함께 보류.",
   "hold": [
     {
       "path": "assets/img/presets/override/happycall_hp-starry-pot-20_lid-rim.webp",
@@ -44,11 +44,45 @@
       "kind": "step0",
       "reason": "Step 0 8809870750044 파생 — 7번 재보정 중",
       "release_when": "7번 수정본 도착"
+    },
+    {
+      "path": "assets/img/presets/pot/steamer/scene.webp",
+      "kind": "track_a",
+      "reason": "트랙 A a04(pot_steam) — 2차 픽셀 검수 보류",
+      "release_when": "7번 재생성본 도착"
+    },
+    {
+      "path": "assets/img/presets/kettle/ss/scene.webp",
+      "kind": "track_a",
+      "reason": "트랙 A a09(kettle_tea) — 2차 픽셀 검수 보류",
+      "release_when": "7번 재생성본 도착"
+    },
+    {
+      "path": "assets/img/presets/kettle/default/scene.webp",
+      "kind": "track_a",
+      "reason": "트랙 A a09(kettle_tea) 파생(카테고리 기본) — 2차 픽셀 검수 보류",
+      "release_when": "7번 재생성본 도착"
     }
   ],
   "checked_no_occurrence": [
-    { "id": "a30", "result": "46+7 scene 패키지에서 사용되지 않음(visual_slots·item_preset_map 참조 0건)" },
-    { "id": "a31", "result": "사용되지 않음" },
-    { "id": "a35", "result": "사용되지 않음" }
+    {
+      "id": "a30",
+      "result": "46+7 scene 패키지에서 사용되지 않음(visual_slots·item_preset_map 참조 0건)"
+    },
+    {
+      "id": "a31",
+      "result": "사용되지 않음"
+    },
+    {
+      "id": "a35",
+      "result": "사용되지 않음"
+    }
+  ],
+  "excluded_track_a_ids": [
+    "a04",
+    "a09",
+    "a30",
+    "a31",
+    "a35"
   ]
 }
