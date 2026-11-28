@@ -1,7 +1,57 @@
 {
-  "version": "2026-11-29b",
-  "source": "5번(@jin_5) QA팀 1·2차 픽셀 검수 · 2번(@jin_2) 경유 전달",
-  "note": "실물 확인·재생성 전까지 이번 배포에서 노출하지 않는 이미지. 파일은 남겨 두되 로더가 쓰지 않는다. 트랙 A a04·a09는 파생 슬롯 파일까지 함께 보류.",
+  "version": "2026-11-29c",
+  "source": "5번(@jin_5) QA팀 1·2차 픽셀 검수 · 2번(@jin_2) 경유 전달 · 3번(@jin_3) V3 패치 반영",
+  "note": "실물 확인·재생성 전까지 이번 배포에서 노출하지 않는 이미지. 파일은 남겨 두되 로더가 쓰지 않는다. 2026-11-29 V3 최종 QA 조건부 PASS에 따라 수정본 9경로를 해제했고, 7번 재터치 대기 중인 0044 800 대표 1건과 트랙 B #1027 override 1건만 남긴다.",
+  "released": [
+    {
+      "path": "assets/img/presets/pot/steamer/scene.webp",
+      "id": "a04",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA PASS — 오른쪽 손잡이 겹침 해소(좌우 각 2개=정상 4개)"
+    },
+    {
+      "path": "assets/img/presets/kettle/ss/scene.webp",
+      "id": "a09",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA PASS — 주둥이 구스넥 재생성·주둥이 입에서 출수"
+    },
+    {
+      "path": "assets/img/presets/kettle/default/scene.webp",
+      "id": "a09",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA PASS — a09 파생 슬롯"
+    },
+    {
+      "path": "assets/img/products/26/hs_11.jpg",
+      "id": "hs_11",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA PASS — 낱개 포장 (주)화성연탄 2곳 완전 제거"
+    },
+    {
+      "path": "assets/img/products/26/hs_11-400.webp",
+      "id": "hs_11",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA PASS — 새 800 기원 파생본"
+    },
+    {
+      "path": "assets/img/products/26/hs_11-320.webp",
+      "id": "hs_11",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA PASS — 새 800 기원 파생본"
+    },
+    {
+      "path": "assets/img/products/16/8809870750044-400.webp",
+      "id": "8809870750044",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA 조건부 PASS — 배경 AI 재생성 해소. 카드용 파생본만 해제(800 대표는 계속 보류)"
+    },
+    {
+      "path": "assets/img/products/16/8809870750044-320.webp",
+      "id": "8809870750044",
+      "released_at": "2026-11-29",
+      "basis": "5번 V3 최종 QA 조건부 PASS — 카드용 파생본만 해제(800 대표는 계속 보류)"
+    }
+  ],
   "hold": [
     {
       "path": "assets/img/presets/override/happycall_hp-starry-pot-20_lid-rim.webp",
@@ -10,79 +60,28 @@
       "release_when": "7번 재촬영본 도착"
     },
     {
-      "path": "assets/img/products/26/hs_11.jpg",
-      "kind": "step0",
-      "reason": "Step 0 hs_11 — 7번 재보정 중",
-      "release_when": "7번 수정본 도착"
-    },
-    {
-      "path": "assets/img/products/26/hs_11-320.webp",
-      "kind": "step0",
-      "reason": "Step 0 hs_11 파생 — 7번 재보정 중",
-      "release_when": "7번 수정본 도착"
-    },
-    {
-      "path": "assets/img/products/26/hs_11-400.webp",
-      "kind": "step0",
-      "reason": "Step 0 hs_11 파생 — 7번 재보정 중",
-      "release_when": "7번 수정본 도착"
-    },
-    {
       "path": "assets/img/products/16/8809870750044.jpg",
       "kind": "step0",
-      "reason": "Step 0 8809870750044 — 7번 재보정 중",
-      "release_when": "7번 수정본 도착"
-    },
-    {
-      "path": "assets/img/products/16/8809870750044-320.webp",
-      "kind": "step0",
-      "reason": "Step 0 8809870750044 파생 — 7번 재보정 중",
-      "release_when": "7번 수정본 도착"
-    },
-    {
-      "path": "assets/img/products/16/8809870750044-400.webp",
-      "kind": "step0",
-      "reason": "Step 0 8809870750044 파생 — 7번 재보정 중",
-      "release_when": "7번 수정본 도착"
-    },
-    {
-      "path": "assets/img/presets/pot/steamer/scene.webp",
-      "kind": "track_a",
-      "reason": "트랙 A a04(pot_steam) — 2차 픽셀 검수 보류",
-      "release_when": "7번 재생성본 도착"
-    },
-    {
-      "path": "assets/img/presets/kettle/ss/scene.webp",
-      "kind": "track_a",
-      "reason": "트랙 A a09(kettle_tea) — 2차 픽셀 검수 보류",
-      "release_when": "7번 재생성본 도착"
-    },
-    {
-      "path": "assets/img/presets/kettle/default/scene.webp",
-      "kind": "track_a",
-      "reason": "트랙 A a09(kettle_tea) 파생(카테고리 기본) — 2차 픽셀 검수 보류",
-      "release_when": "7번 재생성본 도착"
+      "reason": "Step 0 8809870750044 800 상세 대표 — V3에서 배경 재생성은 해소됐으나 스티커 자리 흰 띠·카운터 잔여 그림자가 800 확대에서 보임. 400/320 카드용만 노출",
+      "release_when": "7번 로컬 재터치 1회 도착"
     }
   ],
   "checked_no_occurrence": [
     {
       "id": "a30",
-      "result": "46+7 scene 패키지에서 사용되지 않음(visual_slots·item_preset_map 참조 0건)"
+      "result": "사용 중 — pot/ss-tall 6품목(item_preset_map.json 1,317건 실측, 2026-11-29 3번 재확인). 이전 '미사용' 표기는 visual_slots 기준 집계 오기",
+      "checked_at": "2026-11-29"
     },
     {
       "id": "a31",
-      "result": "사용되지 않음"
+      "result": "사용 중 — pan/fry-large 31품목(item_preset_map.json 실측, 2026-11-29 3번 재확인)",
+      "checked_at": "2026-11-29"
     },
     {
       "id": "a35",
-      "result": "사용되지 않음"
+      "result": "사용 중 — appliance/electric-kettle 12품목(item_preset_map.json 실측, 2026-11-29 3번 재확인)",
+      "checked_at": "2026-11-29"
     }
   ],
-  "excluded_track_a_ids": [
-    "a04",
-    "a09",
-    "a30",
-    "a31",
-    "a35"
-  ]
+  "excluded_track_a_ids": []
 }

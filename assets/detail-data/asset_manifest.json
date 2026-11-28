@@ -12,6 +12,8 @@
   "assets/img/presets/cutlery/lacquer-spoon/scene.webp",
   "assets/img/presets/cutlery/lacquer/scene.webp",
   "assets/img/presets/cutlery/ss/scene.webp",
+  "assets/img/presets/kettle/default/scene.webp",
+  "assets/img/presets/kettle/ss/scene.webp",
   "assets/img/presets/living/charcoal-fuel/scene.webp",
   "assets/img/presets/living/cleaning-cloth/scene.webp",
   "assets/img/presets/living/default/scene.webp",
@@ -39,6 +41,7 @@
   "assets/img/presets/pot/ss-single/scene.webp",
   "assets/img/presets/pot/ss-tall/scene.webp",
   "assets/img/presets/pot/ss-two-handle/scene.webp",
+  "assets/img/presets/pot/steamer/scene.webp",
   "assets/img/presets/pot/ttukbaegi/scene.webp",
   "assets/img/presets/pro/default/scene.webp",
   "assets/img/presets/pro/tray/scene.webp",
@@ -85,6 +88,8 @@
   "assets/img/products/16/8809105117604-320.webp",
   "assets/img/products/16/8809105117604-400.webp",
   "assets/img/products/16/8809105117604.jpg",
+  "assets/img/products/16/8809870750044-320.webp",
+  "assets/img/products/16/8809870750044-400.webp",
   "assets/img/products/16/8809870751058-320.webp",
   "assets/img/products/16/8809870751058-400.webp",
   "assets/img/products/16/8809870751058.jpg",
@@ -93,24 +98,19 @@
   "assets/img/products/16/8809870751195.jpg",
   "assets/img/products/26/hs_02-320.webp",
   "assets/img/products/26/hs_02-400.webp",
-  "assets/img/products/26/hs_02.jpg"
+  "assets/img/products/26/hs_02.jpg",
+  "assets/img/products/26/hs_11-320.webp",
+  "assets/img/products/26/hs_11-400.webp",
+  "assets/img/products/26/hs_11.jpg"
  ],
  "held": [
   "assets/img/presets/override/happycall_hp-starry-pot-20_lid-rim.webp",
-  "assets/img/products/26/hs_11.jpg",
-  "assets/img/products/26/hs_11-320.webp",
-  "assets/img/products/26/hs_11-400.webp",
-  "assets/img/products/16/8809870750044.jpg",
-  "assets/img/products/16/8809870750044-320.webp",
-  "assets/img/products/16/8809870750044-400.webp",
-  "assets/img/presets/pot/steamer/scene.webp",
-  "assets/img/presets/kettle/ss/scene.webp",
-  "assets/img/presets/kettle/default/scene.webp"
+  "assets/img/products/16/8809870750044.jpg"
  ],
  "counts": {
-  "scene": 50,
+  "scene": 53,
   "detail": 24,
-  "product": 12
+  "product": 17
  },
- "held_count": 10
+ "held_count": 2
 }

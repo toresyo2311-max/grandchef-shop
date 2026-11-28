@@ -1,6 +1,8 @@
 {
   "version": "v2.0-presets-53",
   "count": 53,
+  "generated_at": "2026-11-29 (KST)",
+  "note": "트랙 A 28컷이 46개 프리셋 슬롯을 채우고, 추가 7컷이 7개 슬롯을 채운다(46+7=53). 모든 값은 track_a_scenes/*.webp(900x600 q86) 사본이다.",
   "paths": [
     "assets/img/presets/appliance/airfryer/scene.webp",
     "assets/img/presets/appliance/default/scene.webp",
@@ -55,5 +57,272 @@
     "assets/img/presets/tool/ladle/scene.webp",
     "assets/img/presets/tool/turner-tongs/scene.webp",
     "assets/img/presets/tool/utensil-etc/scene.webp"
+  ],
+  "files": [
+    {
+      "path": "assets/img/presets/appliance/airfryer/scene.webp",
+      "bytes": 45968,
+      "md5": "6526fa2bcec3bcfb8a303e958411c4e2"
+    },
+    {
+      "path": "assets/img/presets/appliance/default/scene.webp",
+      "bytes": 45968,
+      "md5": "6526fa2bcec3bcfb8a303e958411c4e2"
+    },
+    {
+      "path": "assets/img/presets/appliance/electric-kettle/scene.webp",
+      "bytes": 29550,
+      "md5": "5b2008ce476f8e716534fc1a7f6bb891"
+    },
+    {
+      "path": "assets/img/presets/appliance/ricecooker/scene.webp",
+      "bytes": 25772,
+      "md5": "22e2a71dcec6e76253efb8ac16cbbecd"
+    },
+    {
+      "path": "assets/img/presets/cutlery/default/scene.webp",
+      "bytes": 83680,
+      "md5": "bbbe3dbabb8594e6a4209fe6f9c40ff6"
+    },
+    {
+      "path": "assets/img/presets/cutlery/lacquer-spoon/scene.webp",
+      "bytes": 81452,
+      "md5": "e78558559828c6ff5dc05ae4042a33e9"
+    },
+    {
+      "path": "assets/img/presets/cutlery/lacquer/scene.webp",
+      "bytes": 81452,
+      "md5": "e78558559828c6ff5dc05ae4042a33e9"
+    },
+    {
+      "path": "assets/img/presets/cutlery/ss/scene.webp",
+      "bytes": 83680,
+      "md5": "bbbe3dbabb8594e6a4209fe6f9c40ff6"
+    },
+    {
+      "path": "assets/img/presets/kettle/default/scene.webp",
+      "bytes": 58992,
+      "md5": "cc5094a91b7e77149f58154bb3f94615"
+    },
+    {
+      "path": "assets/img/presets/kettle/ss/scene.webp",
+      "bytes": 58992,
+      "md5": "cc5094a91b7e77149f58154bb3f94615"
+    },
+    {
+      "path": "assets/img/presets/living/charcoal-fuel/scene.webp",
+      "bytes": 68054,
+      "md5": "329f3109ec88ce2c50e79dd3de44e738"
+    },
+    {
+      "path": "assets/img/presets/living/cleaning-cloth/scene.webp",
+      "bytes": 49834,
+      "md5": "d040cea4bd2f45fd90ce25c9e0968e0d"
+    },
+    {
+      "path": "assets/img/presets/living/default/scene.webp",
+      "bytes": 115794,
+      "md5": "755f28d3ddb4bdd0872cec7017c63f7a"
+    },
+    {
+      "path": "assets/img/presets/living/grill-torch/scene.webp",
+      "bytes": 68054,
+      "md5": "329f3109ec88ce2c50e79dd3de44e738"
+    },
+    {
+      "path": "assets/img/presets/living/home-organize/scene.webp",
+      "bytes": 59148,
+      "md5": "44c1e76607af3e9b6f9bc9041ba3fc99"
+    },
+    {
+      "path": "assets/img/presets/living/kitchen-rack/scene.webp",
+      "bytes": 59148,
+      "md5": "44c1e76607af3e9b6f9bc9041ba3fc99"
+    },
+    {
+      "path": "assets/img/presets/living/life-etc/scene.webp",
+      "bytes": 115794,
+      "md5": "755f28d3ddb4bdd0872cec7017c63f7a"
+    },
+    {
+      "path": "assets/img/presets/mug/default/scene.webp",
+      "bytes": 37874,
+      "md5": "108b360998f7ec48f49f1d4b7f9dea2d"
+    },
+    {
+      "path": "assets/img/presets/mug/glass-cup/scene.webp",
+      "bytes": 54450,
+      "md5": "e2e6502793c55c3f9ccee962d38818f3"
+    },
+    {
+      "path": "assets/img/presets/mug/ss/scene.webp",
+      "bytes": 37874,
+      "md5": "108b360998f7ec48f49f1d4b7f9dea2d"
+    },
+    {
+      "path": "assets/img/presets/pan/default/scene.webp",
+      "bytes": 43582,
+      "md5": "a712ad6d5e039daba3dd44f923cfc404"
+    },
+    {
+      "path": "assets/img/presets/pan/fry-coated/scene.webp",
+      "bytes": 54756,
+      "md5": "cf59e9d7e470ae739f066c32de8a65fa"
+    },
+    {
+      "path": "assets/img/presets/pan/fry-large/scene.webp",
+      "bytes": 102872,
+      "md5": "2f04ad1439da1e3f63ea72f7fc3a773a"
+    },
+    {
+      "path": "assets/img/presets/pan/fry-ss/scene.webp",
+      "bytes": 43582,
+      "md5": "a712ad6d5e039daba3dd44f923cfc404"
+    },
+    {
+      "path": "assets/img/presets/pan/grill-plate/scene.webp",
+      "bytes": 70646,
+      "md5": "2f1b6baac8f9ece22057685d67388797"
+    },
+    {
+      "path": "assets/img/presets/pan/square-grill/scene.webp",
+      "bytes": 70646,
+      "md5": "2f1b6baac8f9ece22057685d67388797"
+    },
+    {
+      "path": "assets/img/presets/pan/wok/scene.webp",
+      "bytes": 69328,
+      "md5": "d49ea1ddd832ff06ce490f08bf09ae2a"
+    },
+    {
+      "path": "assets/img/presets/plate/default/scene.webp",
+      "bytes": 56510,
+      "md5": "7d35ffe14687d9ebeb9ada99a749b06f"
+    },
+    {
+      "path": "assets/img/presets/plate/ss/scene.webp",
+      "bytes": 79578,
+      "md5": "f76e260e4448a0d1f12b0adf383e3cf2"
+    },
+    {
+      "path": "assets/img/presets/pot/ceramic-pot/scene.webp",
+      "bytes": 59544,
+      "md5": "51db4508b34041ca318b61267339d198"
+    },
+    {
+      "path": "assets/img/presets/pot/default/scene.webp",
+      "bytes": 52984,
+      "md5": "e2834038cf0432cb3ab4a1f9ac86a7da"
+    },
+    {
+      "path": "assets/img/presets/pot/jeongol/scene.webp",
+      "bytes": 59616,
+      "md5": "50698a269a299f7c1ff4960cc63c1812"
+    },
+    {
+      "path": "assets/img/presets/pot/pressure/scene.webp",
+      "bytes": 36486,
+      "md5": "98b8e0417dd653b47856f7879dcc18d4"
+    },
+    {
+      "path": "assets/img/presets/pot/ramen/scene.webp",
+      "bytes": 43114,
+      "md5": "6116f17fec7d173c6dc26cbe65c6dbd8"
+    },
+    {
+      "path": "assets/img/presets/pot/ss-single/scene.webp",
+      "bytes": 43114,
+      "md5": "6116f17fec7d173c6dc26cbe65c6dbd8"
+    },
+    {
+      "path": "assets/img/presets/pot/ss-tall/scene.webp",
+      "bytes": 55266,
+      "md5": "26048fde65808b4872cff99ef778610f"
+    },
+    {
+      "path": "assets/img/presets/pot/ss-two-handle/scene.webp",
+      "bytes": 52984,
+      "md5": "e2834038cf0432cb3ab4a1f9ac86a7da"
+    },
+    {
+      "path": "assets/img/presets/pot/steamer/scene.webp",
+      "bytes": 45130,
+      "md5": "4ba0ad89b347e3f5c15fab1689636e30"
+    },
+    {
+      "path": "assets/img/presets/pot/ttukbaegi/scene.webp",
+      "bytes": 81348,
+      "md5": "ebf8bf26f2ccecac78fbe0668e5e4531"
+    },
+    {
+      "path": "assets/img/presets/pro/default/scene.webp",
+      "bytes": 85014,
+      "md5": "d621a8bcdbeeb49c5d4555f392a0fd21"
+    },
+    {
+      "path": "assets/img/presets/pro/tray/scene.webp",
+      "bytes": 85014,
+      "md5": "d621a8bcdbeeb49c5d4555f392a0fd21"
+    },
+    {
+      "path": "assets/img/presets/pro/utensils/scene.webp",
+      "bytes": 79578,
+      "md5": "f76e260e4448a0d1f12b0adf383e3cf2"
+    },
+    {
+      "path": "assets/img/presets/storage/default/scene.webp",
+      "bytes": 62230,
+      "md5": "818637b80f8b04c891036d5afc0b82c4"
+    },
+    {
+      "path": "assets/img/presets/storage/plastic-silicone/scene.webp",
+      "bytes": 62230,
+      "md5": "818637b80f8b04c891036d5afc0b82c4"
+    },
+    {
+      "path": "assets/img/presets/storage/ss/scene.webp",
+      "bytes": 49190,
+      "md5": "2cd8f0bfd9ed8516ad18bb39562324b6"
+    },
+    {
+      "path": "assets/img/presets/tool/board/scene.webp",
+      "bytes": 74132,
+      "md5": "f66432f3ba0b0cf12deef6fa1b8c4d00"
+    },
+    {
+      "path": "assets/img/presets/tool/bowl/scene.webp",
+      "bytes": 47350,
+      "md5": "1e7d953950dfdb6ba9fcec645e13a14a"
+    },
+    {
+      "path": "assets/img/presets/tool/colander/scene.webp",
+      "bytes": 80890,
+      "md5": "a8b52b2b480b5dc4425ee4ba8980e020"
+    },
+    {
+      "path": "assets/img/presets/tool/default/scene.webp",
+      "bytes": 62814,
+      "md5": "973622b6d7de93847e04cbfb9b8196d8"
+    },
+    {
+      "path": "assets/img/presets/tool/knife-scissors/scene.webp",
+      "bytes": 74132,
+      "md5": "f66432f3ba0b0cf12deef6fa1b8c4d00"
+    },
+    {
+      "path": "assets/img/presets/tool/ladle/scene.webp",
+      "bytes": 80890,
+      "md5": "a8b52b2b480b5dc4425ee4ba8980e020"
+    },
+    {
+      "path": "assets/img/presets/tool/turner-tongs/scene.webp",
+      "bytes": 62814,
+      "md5": "973622b6d7de93847e04cbfb9b8196d8"
+    },
+    {
+      "path": "assets/img/presets/tool/utensil-etc/scene.webp",
+      "bytes": 66892,
+      "md5": "fa22c1ce33e2c0cfda22d01fbc450de7"
+    }
   ]
 }
